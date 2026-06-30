@@ -42,7 +42,7 @@ class ProjectArchiveExporter
     private function exportZip($dir)
     {
         $environment = $this->environmentSlug();
-        $file = $dir . '/glpi_project_' . $environment . '_' . date('Ymd_His') . '.zip';
+        $file = $dir . '/auto_project_' . $environment . '_' . date('Ymd_His') . '.zip';
         $zip = new ZipArchive();
         $opened = $zip->open($file, ZipArchive::CREATE | ZipArchive::OVERWRITE);
         if ($opened !== true) {
@@ -129,7 +129,7 @@ class ProjectArchiveExporter
     private function exportTarGz($dir)
     {
         $environment = $this->environmentSlug();
-        $base = $dir . '/glpi_project_' . $environment . '_' . date('Ymd_His');
+        $base = $dir . '/auto_project_' . $environment . '_' . date('Ymd_His');
         $tarFile = $base . '.tar';
         $gzFile = $base . '.tar.gz';
 
@@ -259,18 +259,19 @@ class ProjectArchiveExporter
 
     private function environmentSlug()
     {
+        // Localhost tem prioridade absoluta — independente do AppSettings/construtor.
+        $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? ''));
+        $host = trim(explode(':', $host)[0], '[] ');
+        if (in_array($host, array('localhost', '127.0.0.1', '::1'), true)) {
+            return 'local';
+        }
+
         if ($this->environmentSlug !== null) {
             return $this->environmentSlug;
         }
 
         if (function_exists('app_environment_name')) {
             return $this->slug((string)app_environment_name());
-        }
-
-        $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? ''));
-        $host = trim(explode(':', $host)[0], '[] ');
-        if (in_array($host, array('localhost', '127.0.0.1', '::1'), true)) {
-            return 'localhost';
         }
 
         return $host !== '' ? $this->slug($host) : 'producao';

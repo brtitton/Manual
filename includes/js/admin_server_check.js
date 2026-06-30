@@ -1630,7 +1630,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <button type="button"
                                 class="server-export-download"
                                 data-url="${escapeHtml(data.download_url || "#")}"
-                                data-filename="${escapeHtml(data.filename || "glpi_project.zip")}"
+                                data-filename="${escapeHtml(data.filename || "auto_project.zip")}"
                                 data-mime="${data.format === "tar.gz" ? "application/gzip" : "application/zip"}">
                                 <span class="material-symbols-outlined">download</span>
                                 Salvar projeto

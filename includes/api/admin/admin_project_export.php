@@ -20,7 +20,7 @@ if (isset($_GET['download'])) {
     security_require_technical_export_json();
 
     $filename = basename((string)$_GET['download']);
-    if (!preg_match('/^glpi_project_[a-z0-9_\\-]+_\d{8}_\d{6}\.(zip|tar\.gz)$/i', $filename)) {
+    if (!preg_match('/^(?:auto|glpi)_project_[a-z0-9_\\-]+_\d{8}_\d{6}\.(zip|tar\.gz)$/i', $filename)) {
         http_response_code(400);
         exit('Arquivo inválido');
     }

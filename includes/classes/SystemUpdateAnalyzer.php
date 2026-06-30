@@ -463,9 +463,12 @@ class SystemUpdateAnalyzer
             $zip->close();
         }
 
-        $projectArchives = glob($officialDir . '/project/glpi_project_*.zip') ?: [];
+        $projectArchives = array_merge(
+            glob($officialDir . '/project/auto_project_*.zip') ?: [],
+            glob($officialDir . '/project/glpi_project_*.zip') ?: []
+        );
         if (!$projectArchives) {
-            throw new RuntimeException('Pacote oficial não contém project/glpi_project_*.zip.');
+            throw new RuntimeException('Pacote oficial não contém project/{auto,glpi}_project_*.zip.');
         }
 
         $systemManifestFile = $officialDir . '/manifest/system_manifest.json';

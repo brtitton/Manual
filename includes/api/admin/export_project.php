@@ -19,7 +19,7 @@ security_start_session();
 header('Content-Type: application/json; charset=utf-8');
 
 function isValidProjectExportFilename(string $filename): bool {
-    return preg_match('/^glpi_project_[A-Za-z0-9_-]+_\d{8}_\d{6}\.(zip|tar\.gz)$/', $filename) === 1;
+    return preg_match('/^(?:auto|glpi)_project_[A-Za-z0-9_-]+_\d{8}_\d{6}\.(zip|tar\.gz)$/', $filename) === 1;
 }
 
 function legacyProjectExportDir(): string {
@@ -141,6 +141,8 @@ try {
             }
 
             $files = array_merge(
+                glob($exportDir . '/auto_project_*_*.zip') ?: [],
+                glob($exportDir . '/auto_project_*_*.tar.gz') ?: [],
                 glob($exportDir . '/glpi_project_*_*.zip') ?: [],
                 glob($exportDir . '/glpi_project_*_*.tar.gz') ?: []
             );

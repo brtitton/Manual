@@ -32,18 +32,37 @@ try {
     );
     $intervalSql = isset($periodMap[$period]) ? $periodMap[$period] : 'INTERVAL 24 HOUR';
 
+    // Escopo do app atual: base web (ex.: "/auto") derivada de DOCUMENT_ROOT.
+    // Evita que rotas de outra instalação (ex.: "/glpi", URL antiga) apareçam.
+    $__appRoot = str_replace('\\', '/', (string)realpath(__DIR__ . '/../../..'));
+    $__docRoot = str_replace('\\', '/', (string)realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
+    $appBase = ($__docRoot !== '' && strpos($__appRoot, $__docRoot) === 0)
+        ? rtrim(substr($__appRoot, strlen($__docRoot)), '/')
+        : '';
+
     $where = "WHERE created_at >= (NOW() - $intervalSql)";
     $params = array();
+    if ($appBase !== '') { $where .= " AND route LIKE ?";  $params[] = $appBase . '/%'; }
     if ($userId)         { $where .= " AND user_id = ?";   $params[] = $userId; }
     if ($route !== '')   { $where .= " AND route LIKE ?";  $params[] = '%' . $route . '%'; }
 
     // ── STATUS (badge no accordion — rápido, sem filtros) ───────────────────
     if ($action === 'status') {
         try {
-            $stCount = $conn->query("SELECT COUNT(*) FROM performance_log");
-            $total = $stCount ? (int)$stCount->fetchColumn() : 0;
-            $stRecent = $conn->query("SELECT COUNT(*) FROM performance_log WHERE created_at >= NOW() - INTERVAL 1 HOUR");
-            $recent = $stRecent ? (int)$stRecent->fetchColumn() : 0;
+            $baseCond = $appBase !== '' ? ' WHERE route LIKE ?' : '';
+            $baseArgs = $appBase !== '' ? array($appBase . '/%') : array();
+
+            $stCount = $conn->prepare("SELECT COUNT(*) FROM performance_log" . $baseCond);
+            $stCount->execute($baseArgs);
+            $total = (int)$stCount->fetchColumn();
+
+            $recentCond = $appBase !== ''
+                ? ' WHERE route LIKE ? AND created_at >= NOW() - INTERVAL 1 HOUR'
+                : ' WHERE created_at >= NOW() - INTERVAL 1 HOUR';
+            $stRecent = $conn->prepare("SELECT COUNT(*) FROM performance_log" . $recentCond);
+            $stRecent->execute($baseArgs);
+            $recent = (int)$stRecent->fetchColumn();
+
             echo json_encode(array('success' => true, 'total_rows' => $total, 'recent_rows' => $recent));
         } catch (Exception $e) {
             echo json_encode(array('success' => false, 'error' => 'Tabela não inicializada'));
