@@ -98,8 +98,10 @@ try {
         try {
           var selected = localStorage.getItem('AUTO-banner-color') || 'blue';
           var scheme = schemes[selected] || schemes.blue;
+          var primaryRgb = hexToRgb(scheme[1]);
           document.documentElement.style.setProperty('--custom-gradient', scheme[0]);
           document.documentElement.style.setProperty('--custom-primary', scheme[1]);
+          document.documentElement.style.setProperty('--custom-primary-rgb', primaryRgb.r + ', ' + primaryRgb.g + ', ' + primaryRgb.b);
           document.documentElement.style.setProperty('--custom-primary-dark', scheme[2]);
           document.documentElement.style.setProperty('--custom-primary-soft', rgbaFromHex(scheme[1], '0.10'));
           document.documentElement.style.setProperty('--custom-primary-soft-2', rgbaFromHex(scheme[1], '0.16'));
@@ -115,9 +117,11 @@ try {
     <script src="includes/js/custom-colors.js?v=<?= ver('includes/js/custom-colors.js') ?>"></script>
     <script>
       (function() {
-        var temaSalvo = 'light';
+        // A tela de login usa visual "full dark glass" por padrão.
+        // Respeita a escolha do usuário se ele já tiver alternado o tema.
+        var temaSalvo = 'dark';
+        try { temaSalvo = localStorage.getItem('AUTO-theme') || 'dark'; } catch (e) {}
         var acessibilidadeSalva = '';
-        try { temaSalvo = localStorage.getItem('AUTO-theme') || 'light'; } catch (e) {}
         try { acessibilidadeSalva = localStorage.getItem('AUTO-a11y-mode') || ''; } catch (e) {}
         document.documentElement.setAttribute('data-theme', temaSalvo);
         document.documentElement.setAttribute('data-a11y', acessibilidadeSalva);
@@ -132,6 +136,11 @@ try {
   </button>
 
   <div class="login-bg" aria-hidden="true"></div>
+  <div class="login-aurora" aria-hidden="true">
+    <span class="login-orb login-orb-1"></span>
+    <span class="login-orb login-orb-2"></span>
+    <span class="login-orb login-orb-3"></span>
+  </div>
 
   <main class="login-stage">
     <section class="login-glass" aria-labelledby="loginTitle">
@@ -180,6 +189,12 @@ try {
         </div>
 
         <button type="submit" class="login-glass-submit">Entrar</button>
+
+        <p class="login-secure" aria-hidden="true">
+          <span class="login-secure-dot"></span>
+          <span class="material-symbols-outlined">lock</span>
+          Conexão segura · acesso criptografado
+        </p>
       </form>
     </section>
   </main>

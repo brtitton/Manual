@@ -193,7 +193,13 @@ if (!defined('GLPI_SCRIPTS_INJECTED')) {
     if (is_file(__DIR__ . '/config/.perf_deep_profiling')) {
         define('PERF_DEEP_ENABLED', true);
     }
-    $__base = (strpos($_SERVER['REQUEST_URI'] ?? '', '/glpi/') !== false ? '/glpi' : '');
+    // Base web do app (ex.: "/auto" localmente, "" se instalado na raiz).
+    // Deriva de DOCUMENT_ROOT para funcionar em qualquer subpasta (local/produção).
+    $__appRoot = str_replace('\\', '/', (string)realpath(__DIR__ . '/..'));
+    $__docRoot = str_replace('\\', '/', (string)realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
+    $__base = ($__docRoot !== '' && strpos($__appRoot, $__docRoot) === 0)
+        ? rtrim(substr($__appRoot, strlen($__docRoot)), '/')
+        : '';
     $__loaderSrc = $__base . '/includes/js/page-loader.js?v='
                  . (@filemtime(__DIR__ . '/js/page-loader.js') ?: time());
     $__beaconSrc = $__base . '/includes/js/performance-beacon.js?v='
@@ -207,7 +213,7 @@ if (!defined('GLPI_SCRIPTS_INJECTED')) {
         }
         return str_ireplace('</body>', $inject . '</body>', $buf);
     });
-    unset($__base, $__loaderSrc, $__beaconSrc, $__perfFlag);
+    unset($__base, $__appRoot, $__docRoot, $__loaderSrc, $__beaconSrc, $__perfFlag);
 }
 
 function security_apply_headers(): void {
