@@ -1027,6 +1027,12 @@ html[data-theme="light"] .login-bg {
 html[data-theme="light"] .login-bg::before,
 html[data-theme="light"] .login-bg::after { display: none; }
 
+/* O <main> herda superfície VERDE do app; força o cinza neumórfico aqui
+   (alta especificidade + !important) para o fundo do claro ficar uniforme. */
+html[data-theme="light"] main.login-stage {
+  background: radial-gradient(circle at 50% 38%, #eef2f8 0%, #e0e5ee 60%, #d6dce8 100%) !important;
+}
+
 /* Neumorfismo é monocromático — sem aurora/orbes. */
 html[data-theme="light"] .login-aurora { display: none; }
 
