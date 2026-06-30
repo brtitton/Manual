@@ -49,11 +49,8 @@
     function send() {
         try {
             var data = JSON.stringify(metrics);
-            var url  = '/glpi/includes/api/admin/performance_metrics.php?action=rum';
-            // Adapta para o basePath do projeto se diferente
-            if (location.pathname.indexOf('/glpi/') === -1) {
-                url = '/includes/api/admin/performance_metrics.php?action=rum';
-            }
+            var base = (typeof window.APP_BASE === 'string') ? window.APP_BASE : '';
+            var url  = base + '/includes/api/admin/performance_metrics.php?action=rum';
             if (navigator.sendBeacon) {
                 navigator.sendBeacon(url, new Blob([data], { type: 'application/json' }));
             } else {

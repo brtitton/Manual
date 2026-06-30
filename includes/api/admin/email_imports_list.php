@@ -112,7 +112,7 @@ try {
             'token_preview'=> $activeToken !== '' ? substr($activeToken, 0, 8) . '...' : '',
             'endpoint_url' => (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http')
                               . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost')
-                              . '/glpi/includes/api/n8n/n8n_email_tickets.php',
+                              . app_base_path() . '/includes/api/n8n/n8n_email_tickets.php',
         ),
     ));
 } catch (Throwable $e) {

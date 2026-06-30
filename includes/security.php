@@ -205,9 +205,11 @@ if (!defined('GLPI_SCRIPTS_INJECTED')) {
     $__beaconSrc = $__base . '/includes/js/performance-beacon.js?v='
                  . (@filemtime(__DIR__ . '/js/performance-beacon.js') ?: time());
     $__perfFlag  = __DIR__ . '/config/.perf_deep_profiling';
-    ob_start(function ($buf) use ($__loaderSrc, $__beaconSrc, $__perfFlag) {
+    ob_start(function ($buf) use ($__base, $__loaderSrc, $__beaconSrc, $__perfFlag) {
         if (stripos($buf, '</body>') === false) return $buf;
-        $inject = '<script src="' . htmlspecialchars($__loaderSrc, ENT_QUOTES, 'UTF-8') . '" defer></script>';
+        // Base web do app exposta ao JS (evita caminhos hardcoded /glpi).
+        $inject = '<script>window.APP_BASE=' . json_encode($__base) . ';</script>';
+        $inject .= '<script src="' . htmlspecialchars($__loaderSrc, ENT_QUOTES, 'UTF-8') . '" defer></script>';
         if (is_file($__perfFlag)) {
             $inject .= '<script src="' . htmlspecialchars($__beaconSrc, ENT_QUOTES, 'UTF-8') . '" defer></script>';
         }

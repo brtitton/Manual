@@ -1924,7 +1924,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // ─── Variáveis comuns para templates de e-mail de abertura ───
         require_once __DIR__ . '/includes/classes/SystemMailer.php';
         $emailLinkBase = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://')
-                       . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/glpi/chamados.php?ver=' . $novo_id;
+                       . ($_SERVER['HTTP_HOST'] ?? 'localhost') . app_base_path() . '/chamados.php?ver=' . $novo_id;
         $primaryColor = '#2f86d3';
 
         // ─── (C) Abertura: notifica usuário + suporte via helper centralizado ───

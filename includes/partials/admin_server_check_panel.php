@@ -156,6 +156,10 @@
                                                         Exportar dados
                                                     </button>
                                                 </div>
+                                                <label class="export-include-data-opt" for="chkIncludeDataTechnical">
+                                                    <input type="checkbox" id="chkIncludeDataTechnical">
+                                                    <span>Projeto completo — incluir pastas de dados (<code>uploads/</code> e imagens da Base de Conhecimento)</span>
+                                                </label>
                                                 <div class="server-check-export" id="serverCheckExport" style="display:none;"></div>
                                                 <div class="server-check-export" id="serverTechnicalProjectExport" style="display:none;"></div>
                                                 <div class="server-check-export" id="serverTechnicalDataExport" style="display:none;"></div>
@@ -307,6 +311,10 @@
                                                         <div class="sua-info">
                                                             <strong>Exportar projeto atual (completo)</strong>
                                                             <p>Gere uma cópia compactada de todo o projeto antes de criar o pacote oficial.</p>
+                                                            <label class="export-include-data-opt" for="chkIncludeDataUpdate">
+                                                                <input type="checkbox" id="chkIncludeDataUpdate">
+                                                                <span>Projeto completo — incluir pastas de dados (<code>uploads/</code> e imagens da Base de Conhecimento)</span>
+                                                            </label>
                                                         </div>
                                                         <button type="button" class="btn-add-type btn-project-export" id="btnExportProjectUpdate">
                                                             <span class="material-symbols-outlined">inventory_2</span>

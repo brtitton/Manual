@@ -27,7 +27,8 @@ $_edOn = function ($k) use ($_edCfg) { return ((string)($_edCfg[$k] ?? '1') === 
 // URL do endpoint webhook
 $_etProto   = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? 'https' : 'http';
 $_etHost    = $_SERVER['HTTP_HOST'] ?? 'localhost';
-$_etEndpoint = $_etProto . '://' . $_etHost . '/glpi/includes/api/n8n/n8n_email_tickets.php';
+$_etBase    = function_exists('app_base_path') ? app_base_path() : '';
+$_etEndpoint = $_etProto . '://' . $_etHost . $_etBase . '/includes/api/n8n/n8n_email_tickets.php';
 
 // Estatísticas de importação
 $_etStats = array('total' => 0, 'hoje' => 0);

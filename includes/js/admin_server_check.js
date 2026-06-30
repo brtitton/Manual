@@ -1585,6 +1585,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const formData = new FormData();
             formData.append("csrf_token", window.CSRF_TOKEN || "");
 
+            // "Projeto completo": inclui pastas de dados (uploads/, imagens da KB).
+            const includeChk = triggerButton === btnExportProjectTechnical
+                ? document.getElementById("chkIncludeDataTechnical")
+                : document.getElementById("chkIncludeDataUpdate");
+            formData.append("include_data", includeChk && includeChk.checked ? "1" : "0");
+
             const data = await fetchJson("includes/api/admin/admin_project_export.php", {
                 method: "POST",
                 body: formData
@@ -1604,6 +1610,7 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <span>Arquivo</span>
                                     <code>${escapeHtml(data.filename || "-")}</code>
                                 </div>
+                                ${data.include_data ? `<div class="exp-res-meta-row"><span>Conteúdo</span><span>Projeto completo (com pastas de dados)</span></div>` : ""}
                                 <div class="exp-res-meta-row">
                                     <span>Gerado em</span>
                                     <span>${escapeHtml(data.generated_at || "-")}</span>

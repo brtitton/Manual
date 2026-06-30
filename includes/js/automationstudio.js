@@ -1804,7 +1804,7 @@
         canvas.scrollLeft = Math.max(0, ((workflowWidth() * state.zoom) - canvas.clientWidth) / 2);
         canvas.scrollTop = 0;
         renderEdges();
-        renderWorkflowStatus();
+        renderWorkflowStatus();
         renderContextMenu();
     }
 
@@ -2660,7 +2660,7 @@
         if (type === 'cohab.camg_guard') { return { target_directory: '{{directory}}', unsafe_actions: ['disable', 'lock', 'block'], policy: 'CAMG nunca deve ser bloqueado/desativado' }; }
         if (type === 'cohab.secret_mask') { return { fields: ['password', 'new_password', 'token', 'secret'], mode: 'mask' }; }
         if (type === 'cohab.audit_note') { return { message: 'Evento auditado pela automacao.', severity: 'info' }; }
-        if (type === 'http.internal_webhook') { return { method: 'POST', url: '/glpi/includes/api/webhook/receive.php?slug=', timeout: 20, mask_response_fields: ['password', 'token'] }; }
+        if (type === 'http.internal_webhook') { return { method: 'POST', url: (window.APP_BASE || '') + '/includes/api/webhook/receive.php?slug=', timeout: 20, mask_response_fields: ['password', 'token'] }; }
         if (type === 'glpi.ticket_assume') { return { ticket_id: '{{ticket_id}}', status_on_assume: 'EM ANDAMENTO' }; }
         if (type === 'glpi.ticket_reply') { return { ticket_id: '{{ticket_id}}', message: 'Atualizacao automatica registrada por N8n.' }; }
         if (type === 'glpi.ticket_status') { return { ticket_id: '{{ticket_id}}', status: 'EM ANDAMENTO', reason: 'Status alterado pela automacao N8n.' }; }

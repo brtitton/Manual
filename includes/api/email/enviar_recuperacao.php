@@ -52,8 +52,11 @@ try {
 
     $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
-    // 4 níveis de dirname pois o arquivo está em includes/api/email/
-    $basePath = rtrim(str_replace('\\', '/', dirname(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/glpi/includes/api/email/enviar_recuperacao.php'))))), '/');
+    // Base web do app (/auto). app_base_path() é derivada de DOCUMENT_ROOT;
+    // fallback: 4 níveis de dirname pois o arquivo está em includes/api/email/.
+    $basePath = function_exists('app_base_path')
+        ? app_base_path()
+        : rtrim(str_replace('\\', '/', dirname(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? ''))))), '/');
     $link = $scheme . '://' . $host . $basePath . '/redefinir_senha.php?token=' . urlencode($token);
 
     $nome     = htmlspecialchars((string)$usuario['nome'], ENT_QUOTES, 'UTF-8');

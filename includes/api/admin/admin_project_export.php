@@ -61,12 +61,19 @@ try {
         $environment = '';
     }
 
-    $exporter = new ProjectArchiveExporter($root, array(), $environment);
+    // "Projeto completo": inclui pastas de dados (uploads/, imagens da KB).
+    // (int) === 1 porque isset() retorna true mesmo quando o JS envia "0".
+    $includeData = isset($_POST['include_data']) && (int)$_POST['include_data'] === 1;
+
+    $exporter = new ProjectArchiveExporter($root, array(), $environment, $includeData);
     $result = $exporter->export();
 
     security_json(array(
         'success' => true,
-        'message' => 'Diretório do projeto exportado com sucesso.',
+        'message' => $includeData
+            ? 'Projeto completo (com pastas de dados) exportado com sucesso.'
+            : 'Diretório do projeto exportado com sucesso.',
+        'include_data' => $includeData,
         'filename' => $result['filename'],
         'relative_path' => $result['relative_path'],
         'size' => $result['size'],

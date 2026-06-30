@@ -127,6 +127,26 @@ function app_environment_body_class(string $extraClasses = ''): string {
     return implode(' ', array_unique($classes));
 }
 
+/**
+ * Base web do app (ex.: "/auto" localmente, "" se instalado na raiz).
+ * Derivada de DOCUMENT_ROOT — funciona em qualquer subpasta (local/produção)
+ * e NUNCA aponta para outra instalação (ex.: /glpi).
+ */
+function app_base_path(): string {
+    static $base = null;
+    if ($base !== null) {
+        return $base;
+    }
+
+    $appRoot = str_replace('\\', '/', (string)realpath(__DIR__ . '/..'));
+    $docRoot = str_replace('\\', '/', (string)realpath($_SERVER['DOCUMENT_ROOT'] ?? ''));
+    $base = ($docRoot !== '' && strpos($appRoot, $docRoot) === 0)
+        ? rtrim(substr($appRoot, strlen($docRoot)), '/')
+        : '';
+
+    return $base;
+}
+
 function app_environment_name(): string {
     // Retorna nome curto do ambiente para uso em exportações, logs, etc
     $env = app_environment_value();

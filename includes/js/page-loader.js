@@ -66,17 +66,28 @@
     /* ── Contador de operações pendentes ── */
     var _pending = 0;
     var _chipTimer = null;
+    var _maxTimer = null;
 
     function show() {
         bar.style.display = 'block';
         clearTimeout(_chipTimer);
         _chipTimer = setTimeout(function () { chip.classList.add('visible'); }, 80);
+        // Watchdog: nunca deixa o loader preso (fetch que nunca resolve,
+        // navegação/submit interceptados por JS sem done()). Libera após 15s.
+        clearTimeout(_maxTimer);
+        _maxTimer = setTimeout(forceHide, 15000);
     }
 
     function hide() {
         bar.style.display = 'none';
         chip.classList.remove('visible');
         clearTimeout(_chipTimer);
+        clearTimeout(_maxTimer);
+    }
+
+    function forceHide() {
+        _pending = 0;
+        hide();
     }
 
     function start(label) {
@@ -104,13 +115,22 @@
             e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
             a.hasAttribute('data-no-loader')
         ) return;
-        start('Carregando...');
-        // A página descarrega — loader some naturalmente com a navegação
+        // Decide no próximo tick: se o app interceptou o link (preventDefault),
+        // NÃO há navegação — não mostra o loader (evita "Carregando..." preso).
+        setTimeout(function () {
+            if (e.defaultPrevented) return;
+            start('Carregando...');
+        }, 0);
     }, true);
 
     /* ── Submissão de formulários ── */
     document.addEventListener('submit', function (e) {
-        if (!e.defaultPrevented) start('Processando...');
+        // Aguarda o handler da app (bubble) p/ saber se é form AJAX (preventDefault).
+        // Sem isso o "Processando..." fica preso em formulários que não navegam.
+        setTimeout(function () {
+            if (e.defaultPrevented) return;
+            start('Processando...');
+        }, 0);
     }, true);
 
     /* ── Interceptor de fetch (threshold 400ms anti-flicker) ── */

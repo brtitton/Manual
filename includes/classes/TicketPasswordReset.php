@@ -117,8 +117,12 @@ function ticket_password_reset_base_url()
     $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
     $scheme = $https ? 'https' : 'http';
     $host = isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
-    $script = isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '/glpi/openticket.php';
-    $basePath = rtrim(str_replace('\\', '/', dirname($script)), '/');
+    if (function_exists('app_base_path')) {
+        $basePath = app_base_path();
+    } else {
+        $script = isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '/openticket.php';
+        $basePath = rtrim(str_replace('\\', '/', dirname($script)), '/');
+    }
     return $scheme . '://' . $host . ($basePath === '' ? '' : $basePath);
 }
 

@@ -5,8 +5,9 @@ class ProjectArchiveExporter
     private $root;
     private $extraExcludedPrefixes = array();
     private $environmentSlug = null;
+    private $includeDataDirs = false;
 
-    public function __construct($root, array $extraExcludedPrefixes = array(), $environmentSlug = null)
+    public function __construct($root, array $extraExcludedPrefixes = array(), $environmentSlug = null, $includeDataDirs = false)
     {
         $real = realpath((string)$root);
         if (!$real || !is_dir($real)) {
@@ -17,6 +18,9 @@ class ProjectArchiveExporter
             return rtrim(str_replace('\\', '/', trim((string)$prefix, '/')), '/') . '/';
         }, $extraExcludedPrefixes);
         $this->environmentSlug = trim((string)$environmentSlug) !== '' ? $this->slug($environmentSlug) : null;
+        // Quando true ("projeto completo"), inclui as pastas de dados de usuário
+        // (uploads/, imagens da KB) que normalmente ficam fora do pacote de código.
+        $this->includeDataDirs = (bool)$includeDataDirs;
     }
 
     public function export($targetDir = null)
@@ -214,7 +218,7 @@ class ProjectArchiveExporter
 
     private function defaultExcludedPaths()
     {
-        return array(
+        $paths = array(
             '.git/',
             '.github/',
             '.gitlab/',
@@ -242,10 +246,16 @@ class ProjectArchiveExporter
             'includes/reports/',
             'includes/exports/scheduled_reports/',
             'node_modules/',
-            // Dados de usuário/conteúdo (NÃO são código — engordam o pacote sem necessidade):
-            'uploads/',                    // anexos enviados nos chamados/KB
-            'base_conhecimento/imagens/',  // imagens/PDFs da Base de Conhecimento
         );
+
+        // Dados de usuário/conteúdo (NÃO são código). Ficam de fora no export
+        // normal; no modo "projeto completo" ($includeDataDirs) são incluídos.
+        if (!$this->includeDataDirs) {
+            $paths[] = 'uploads/';                   // anexos de chamados/KB
+            $paths[] = 'base_conhecimento/imagens/'; // imagens/PDFs da Base de Conhecimento
+        }
+
+        return $paths;
     }
 
     /** Lista efetiva de exclusões (padrão + extras do construtor), para o manifesto. */
