@@ -1558,6 +1558,7 @@ CREATE TABLE `sgh_boleto_webhook_recebidos` (
   `user_agent` varchar(255) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `cidade` varchar(120) NOT NULL DEFAULT '',
+  `numero_prestacao` varchar(30) NOT NULL DEFAULT '',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_sgh_boleto_json_id` (`json_id`),
   UNIQUE KEY `uk_sgh_boleto_payload_hash` (`payload_hash`),
@@ -2481,4 +2482,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-06-30 11:51:15
+-- Dump completed on 2026-06-30 11:52:09
