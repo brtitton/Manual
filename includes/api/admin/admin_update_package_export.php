@@ -17,7 +17,7 @@ if (isset($_GET['download'])) {
     security_require_system_update_json();
 
     $filename = basename((string)$_GET['download']);
-    if (!preg_match('/^(glpi_update_package|glpi_pacote_oficial_atualizacao_v[A-Za-z0-9_]+)_\d{8}_\d{6}\.zip$/', $filename)) {
+    if (!preg_match('/^((?:auto|glpi)_update_package|(?:auto|glpi)_pacote_oficial_atualizacao_v[A-Za-z0-9_]+)_\d{8}_\d{6}\.zip$/', $filename)) {
         http_response_code(400);
         exit('Arquivo inválido');
     }

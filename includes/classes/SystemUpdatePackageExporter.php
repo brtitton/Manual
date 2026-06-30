@@ -99,7 +99,7 @@ class SystemUpdatePackageExporter
         $this->writeReadme($workDir . '/docs/README_ATUALIZACAO.txt', $packageManifest);
         $this->writeChecksums($workDir . '/docs/checksums.sha256', $workDir);
 
-        $packageFile = $dir . '/glpi_pacote_oficial_atualizacao_v' . $this->slug((string)$version['version']) . '_' . $stamp . '.zip';
+        $packageFile = $dir . '/auto_pacote_oficial_atualizacao_v' . $this->slug((string)$version['version']) . '_' . $stamp . '.zip';
         $this->zipDirectory($workDir, $packageFile);
         $this->removeDirectory($workDir);
 

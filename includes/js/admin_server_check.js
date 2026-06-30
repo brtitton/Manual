@@ -2730,7 +2730,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <button type="button"
                                 class="server-export-download"
                                 data-url="${escapeHtml(data.download_url || "#")}"
-                                data-filename="${escapeHtml(data.filename || "glpi_pacote_oficial_atualizacao.zip")}"
+                                data-filename="${escapeHtml(data.filename || "auto_pacote_oficial_atualizacao.zip")}"
                                 data-mime="application/zip">
                                 <span class="material-symbols-outlined">download</span>
                                 Salvar pacote oficial
