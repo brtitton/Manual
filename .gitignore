@@ -27,6 +27,7 @@
 *.sql
 !/includes/config/sql/*.sql
 !/database/migrations/*.sql
+!/database/schema.sql
 
 # OS/editor noise
 Thumbs.db
