@@ -1,0 +1,7 @@
+# Exemplo para o servidor Linux de produção.
+# Ajuste o caminho do PHP e do projeto conforme o ambiente.
+#
+# Editar com: crontab -e
+#
+# Executa a fila de tarefas agendadas a cada minuto.
+* * * * * /usr/bin/php /var/www/html/glpi/includes/tasks/run_scheduled_tasks.php >> /var/log/glpi-scheduled-tasks.log 2>&1

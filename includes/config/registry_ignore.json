@@ -1,0 +1,41 @@
+{
+    "_comment": "Paths/padrões ignorados pelo ModuleRegistryAuditor. Use prefixos relativos à raiz do projeto.",
+    "prefixes": [
+        "backup/",
+        "backups/",
+        "database/backups/",
+        "database/migrations/",
+        "database/dumps/",
+        "docs/",
+        "vendor/",
+        "uploads/",
+        "logs/",
+        "tmp/",
+        "temp/",
+        "includes/exports/",
+        "includes/fonts/",
+        "includes/css/cropper/",
+        "includes/js/tinymce/",
+        "includes/js/cropper/",
+        ".claude/",
+        ".git/"
+    ],
+    "suffixes": [
+        ".min.js",
+        ".min.css",
+        ".map",
+        ".lock",
+        ".log",
+        ".bak",
+        ".old",
+        ".tmp"
+    ],
+    "exact_paths": [],
+    "table_prefixes": [
+        "information_schema",
+        "performance_schema",
+        "mysql",
+        "sys"
+    ],
+    "ignored_tables": []
+}

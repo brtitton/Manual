@@ -1,0 +1,252 @@
+/* ============================================================
+   COHAB-MG · TI — Estilo base para procedimentos GLPI
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 11pt;
+  color: #1a1a2e;
+  background: #fff;
+  padding: 0;
+}
+
+/* ── CABEÇALHO ── */
+.doc-header {
+  display: flex;
+  align-items: stretch;
+  background: #1e2d4a;
+  color: #fff;
+  margin-bottom: 24px;
+  min-height: 72px;
+}
+.doc-header-badge {
+  background: #16243a;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: 90px;
+  font-size: 9pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.6;
+  border-right: 1px solid #2a3f5f;
+}
+.doc-header-content {
+  padding: 14px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.doc-header-content h1 {
+  font-size: 20pt;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 2px;
+}
+.doc-header-content .subtitle {
+  font-size: 9.5pt;
+  opacity: 0.85;
+  margin-bottom: 3px;
+}
+.doc-header-content .url {
+  font-size: 8.5pt;
+  color: #7eb3f5;
+}
+
+/* ── ANTES DE COMEÇAR ── */
+.before-start {
+  border: 1.5px solid #b6cce8;
+  border-radius: 4px;
+  padding: 12px 16px;
+  background: #f5f9ff;
+  margin-bottom: 22px;
+}
+.before-start-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 10.5pt;
+  margin-bottom: 6px;
+}
+.before-start-title .icon {
+  width: 14px; height: 14px;
+  background: #1e2d4a;
+  display: inline-block;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.before-start p { font-size: 10pt; line-height: 1.6; color: #333; }
+
+/* ── PASSO ── */
+.step {
+  margin-bottom: 28px;
+  page-break-inside: avoid;
+}
+.step-header {
+  display: flex;
+  align-items: center;
+  background: #dde9f5;
+  border-radius: 4px 4px 0 0;
+  padding: 10px 14px;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.step-number {
+  background: #1e2d4a;
+  color: #fff;
+  font-weight: 800;
+  font-size: 13pt;
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.step-header-text {}
+.step-title {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #1e2d4a;
+}
+.step-subtitle {
+  font-size: 9.5pt;
+  color: #4a6080;
+}
+
+/* ── FIGURA ── */
+.figure-box {
+  border: 1px solid #d0dce8;
+  border-top: none;
+  padding: 18px 24px 10px;
+  background: #fafcff;
+  text-align: center;
+  margin-bottom: 0;
+}
+.figure-placeholder {
+  background: #eef3f9;
+  border: 2px dashed #b6cce8;
+  border-radius: 6px;
+  padding: 28px 20px;
+  margin: 0 auto 10px;
+  max-width: 520px;
+  color: #4a6080;
+  font-size: 9.5pt;
+  font-style: italic;
+}
+.figure-caption {
+  font-size: 9pt;
+  font-style: italic;
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ── INSTRUÇÃO (seta) ── */
+.instruction {
+  background: #f0f5fb;
+  border-left: 3px solid #3a78c9;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 0 4px 4px 0;
+}
+.instruction .arrow {
+  font-size: 10pt;
+  color: #1e2d4a;
+}
+.instruction .arrow strong {
+  color: #1e4a8a;
+}
+.instruction .detail {
+  font-size: 9.5pt;
+  color: #444;
+  margin-top: 3px;
+  padding-left: 16px;
+}
+
+/* ── CAIXA DE REQUISITOS / INFO ── */
+.info-box {
+  border: 1.5px solid #b6cce8;
+  border-left: 4px solid #1e2d4a;
+  border-radius: 4px;
+  padding: 11px 14px;
+  background: #f5f9ff;
+  margin-bottom: 10px;
+}
+.info-box-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #1e2d4a;
+  font-size: 10pt;
+  margin-bottom: 7px;
+}
+.info-box-title .icon {
+  width: 12px; height: 12px;
+  background: #1e2d4a;
+  display: inline-block;
+  border-radius: 2px;
+}
+.info-box ul { padding-left: 18px; }
+.info-box li { font-size: 9.5pt; color: #333; line-height: 1.7; }
+
+/* ── CAIXA DE SUCESSO ── */
+.success-box {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 4px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.success-box .check {
+  color: #16a34a;
+  font-size: 16pt;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.success-box p {
+  font-size: 10pt;
+  color: #15803d;
+  font-weight: 600;
+}
+
+/* ── CAIXA DE ATENÇÃO ── */
+.warning-box {
+  background: #fffbeb;
+  border: 1.5px solid #fcd34d;
+  border-left: 4px solid #f59e0b;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 9.5pt;
+  color: #78350f;
+}
+
+/* ── RODAPÉ ── */
+.doc-footer {
+  margin-top: 32px;
+  border-top: 1px solid #d0dce8;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 8pt;
+  color: #666;
+}
+
+/* ── IMPRESSÃO ── */
+@media print {
+  body { padding: 0; }
+  .step { page-break-inside: avoid; }
+  .doc-footer { position: fixed; bottom: 0; width: 100%; }
+}
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+}

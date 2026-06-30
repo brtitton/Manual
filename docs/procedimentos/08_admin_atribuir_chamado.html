@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Atribuir Chamados — GLPI</title>
+<link rel="stylesheet" href="_template.css">
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-header-badge">GLPI<br>ADMIN<br>ATRIBUIR</div>
+  <div class="doc-header-content">
+    <h1>Atribuição de Chamados — GLPI</h1>
+    <div class="subtitle">Procedimento Administrativo — COHAB-MG · TI</div>
+    <div class="url">https://ti.cohab.mg.gov.br/glpi/admin.php → Chamados → Atribuir Chamado</div>
+  </div>
+</div>
+
+<div class="before-start">
+  <div class="before-start-title"><span class="icon"></span> Antes de começar:</div>
+  <p>Acesso restrito a usuários com nível <strong>Técnico</strong>, <strong>Administrador</strong> ou superior.</p>
+  <p>A atribuição designa um técnico responsável pelo atendimento de um chamado aberto.</p>
+</div>
+
+<!-- PASSO 1 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-header-text">
+      <div class="step-title">Acesse a seção "Atribuir Chamado"</div>
+      <div class="step-subtitle">Painel Admin → aba "Chamados" → subtab "Atribuir Chamado"</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Tela de atribuição com painel de chamados não atribuídos à esquerda e técnicos disponíveis à direita ]</div>
+    <div class="figure-caption">Figura 01 — Tela de atribuição de chamados</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>A seção exibe chamados aguardando atribuição e a lista de técnicos disponíveis.</strong></div>
+  <div class="detail">Chamados sem técnico responsável são exibidos com status "Aberto" em destaque.</div>
+</div>
+
+<!-- PASSO 2 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-header-text">
+      <div class="step-title">Selecione o chamado a atribuir</div>
+      <div class="step-subtitle">Localize o chamado na lista e clique para selecioná-lo</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Lista de chamados com número, assunto, tipo, urgência e data de abertura ]</div>
+    <div class="figure-caption">Figura 02 — Lista de chamados aguardando atribuição</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique no chamado desejado para visualizar seus detalhes antes de atribuir.</strong></div>
+  <div class="detail">Verifique o tipo, urgência e descrição para identificar o técnico mais adequado.</div>
+</div>
+
+<!-- PASSO 3 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-header-text">
+      <div class="step-title">Atribua o técnico responsável</div>
+      <div class="step-subtitle">Selecione o técnico e confirme a atribuição</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Modal de atribuição com seletor de técnico e botão "Atribuir" ]</div>
+    <div class="figure-caption">Figura 03 — Seleção do técnico responsável</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>No seletor de técnico, escolha o responsável pelo atendimento.</strong></div>
+  <div class="detail">A lista exibe apenas usuários com nível Técnico, Administrador ou Desenvolvedor.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique em "Atribuir" para confirmar.</strong></div>
+  <div class="detail">O técnico receberá uma notificação no sistema e por e-mail informando sobre o novo chamado.</div>
+</div>
+
+<!-- PASSO 4 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-header-text">
+      <div class="step-title">Acompanhe os chamados atribuídos</div>
+      <div class="step-subtitle">A tabela "Chamados atribuídos" exibe o status de cada atendimento em andamento</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Tabela de chamados atribuídos com colunas: Chamado, Técnico, Status, Urgência e Data ]</div>
+    <div class="figure-caption">Figura 04 — Tabela de chamados atribuídos</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Monitore o andamento pelos status exibidos na tabela.</strong></div>
+  <div class="detail">Chamados com prazo de SLA próximo do vencimento serão destacados com alerta visual.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Para reatribuir um chamado, clique no ícone de edição na linha correspondente.</strong></div>
+  <div class="detail">A reatribuição altera o técnico responsável e notifica ambos os técnicos (anterior e novo).</div>
+</div>
+
+<div class="success-box">
+  <span class="check">✔</span>
+  <p>Chamado atribuído! O técnico responsável foi notificado e o status foi atualizado para "Em Andamento".</p>
+</div>
+
+<div class="doc-footer">
+  <span>COHAB-MG · Setor de TI · tihelpdesk@cohab.mg.gov.br</span>
+  <span>Página 1 de 1</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Tipos de Chamado — GLPI</title>
+<link rel="stylesheet" href="_template.css">
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-header-badge">GLPI<br>ADMIN<br>TIPOS</div>
+  <div class="doc-header-content">
+    <h1>Tipos de Chamado — GLPI</h1>
+    <div class="subtitle">Procedimento Administrativo — COHAB-MG · TI</div>
+    <div class="url">https://ti.cohab.mg.gov.br/glpi/admin.php → Chamados → Tipos de Chamado</div>
+  </div>
+</div>
+
+<div class="before-start">
+  <div class="before-start-title"><span class="icon"></span> Antes de começar:</div>
+  <p>Acesso restrito a usuários com nível <strong>Administrador</strong> ou superior.</p>
+  <p>Os Tipos de Chamado definem as categorias disponíveis para os usuários ao abrir uma nova solicitação.</p>
+</div>
+
+<!-- PASSO 1 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-header-text">
+      <div class="step-title">Acesse Tipos de Chamado no Painel Admin</div>
+      <div class="step-subtitle">Painel Admin → aba "Chamados" → subtab "Tipos de Chamado"</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Tela de Tipos de Chamado com lista de tipos cadastrados, ícones, nomes e ações ]</div>
+    <div class="figure-caption">Figura 01 — Lista de tipos de chamado</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>A lista exibe todos os tipos de chamado ativos com ícone, nome e motivos vinculados.</strong></div>
+  <div class="detail">Cada tipo pode ter vários motivos (subcategorias) associados a ele.</div>
+</div>
+
+<!-- PASSO 2 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-header-text">
+      <div class="step-title">Crie um novo tipo de chamado</div>
+      <div class="step-subtitle">Clique em "+ Novo Tipo" para abrir o formulário de cadastro</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Modal "+ Novo tipo" com campos Nome, Ícone (seletor), Descrição, Cor e Catálogo ]</div>
+    <div class="figure-caption">Figura 02 — Formulário de novo tipo de chamado</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Nome":</strong> informe o nome do tipo de chamado (ex: "Suporte de Rede").</div>
+  <div class="detail">O nome aparecerá para todos os usuários na tela de abertura de chamado.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Ícone":</strong> selecione um ícone representativo para o tipo.</div>
+  <div class="detail">O preview do ícone é exibido ao lado do campo de seleção.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Catálogo":</strong> defina se o tipo aparece no catálogo público de abertura de chamados.</div>
+  <div class="detail">Tipos não listados no catálogo só podem ser usados internamente pela equipe de TI.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique em "Salvar" para criar o tipo.</strong></div>
+  <div class="detail">O novo tipo já estará disponível para os usuários na tela de abertura de chamado.</div>
+</div>
+
+<!-- PASSO 3 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-header-text">
+      <div class="step-title">Gerencie os Motivos do tipo</div>
+      <div class="step-subtitle">Adicione subcategorias (motivos) ao tipo de chamado</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Modal "Motivos do tipo" com lista de motivos cadastrados e botão "+ Adicionar motivo" ]</div>
+    <div class="figure-caption">Figura 03 — Gerenciamento de motivos do tipo de chamado</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique no ícone de motivos (lista) ao lado do tipo para gerenciar suas subcategorias.</strong></div>
+  <div class="detail">Cada tipo pode ter múltiplos motivos. Os motivos ajudam a categorizar melhor a solicitação do usuário.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique em "+ Adicionar motivo", informe o nome e salve.</strong></div>
+  <div class="detail">Motivos podem ser reordenados, editados ou excluídos individualmente.</div>
+</div>
+
+<!-- PASSO 4 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-header-text">
+      <div class="step-title">Edite ou exclua um tipo existente</div>
+      <div class="step-subtitle">Use os ícones de ação na linha do tipo desejado</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Linha do tipo com ícones de editar (lápis), motivos (lista) e excluir (lixeira) ]</div>
+    <div class="figure-caption">Figura 04 — Ações disponíveis por tipo de chamado</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique no lápis (✏) para editar ou na lixeira para excluir o tipo.</strong></div>
+  <div class="detail">A exclusão exigirá confirmação. Tipos com chamados vinculados não podem ser excluídos.</div>
+</div>
+
+<div class="doc-footer">
+  <span>COHAB-MG · Setor de TI · tihelpdesk@cohab.mg.gov.br</span>
+  <span>Página 1 de 1</span>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Runtime uploads and generated files
+/uploads/
+/backup/
+/includes/backups/
+/includes/exports/
+/includes/logs/
+# Documentos/anexos da KB (dados — não versionar). Cobre subpastas por aplicação.
+/base_conhecimento/imagens/
+
+# Local or sensitive configuration
+/includes/config/database.php
+/includes/config/database.local.php
+/includes/config/ticketdb.php
+/includes/config/email_config.php
+/includes/config/n8n_config.php
+/includes/config/system_manifest.json
+.env
+.env.*
+!.env.example
+
+# Archives and dumps
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+*.sql
+!/includes/config/sql/*.sql
+!/database/migrations/*.sql
+
+# OS/editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+
+# PHP/editor temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Vendor (Composer)
+/vendor/
+
+# Temp de atualizações modulares
+/temp/
+
+# Uploads KB
+/uploads/
+
+# Node
+node_modules/

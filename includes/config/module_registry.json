@@ -1,0 +1,290 @@
+{
+    "version": "1.0",
+    "description": "Registro de módulos do sistema GLPI — mapeia arquivos para módulos para atualização seletiva",
+    "modules": {
+        "core": {
+            "label": "Núcleo",
+            "description": "Segurança, permissões, auditoria e fundação do sistema",
+            "sensitivity": "critical",
+            "icon": "shield",
+            "exact_paths": [
+                "includes/security.php",
+                "includes/audit.php",
+                "includes/environment.php",
+                "includes/sla.php",
+                "includes/scheduled_tickets.php",
+                "includes/classes/Auth.php",
+                "includes/classes/Permissions.php",
+                "includes/classes/AppSettings.php",
+                "includes/classes/TicketPasswordReset.php",
+                "includes/classes/ConfidentialTickets.php"
+            ]
+        },
+        "config": {
+            "label": "Configurações",
+            "description": "Arquivos de configuração do sistema",
+            "sensitivity": "critical",
+            "icon": "settings",
+            "prefix": "includes/config/"
+        },
+        "session": {
+            "label": "Sessão",
+            "description": "Gerenciamento de sessão e timeout",
+            "sensitivity": "high",
+            "icon": "timer",
+            "prefix": "includes/api/session/"
+        },
+        "auth": {
+            "label": "Autenticação",
+            "description": "Login, recuperação e redefinição de senha",
+            "sensitivity": "high",
+            "icon": "login",
+            "prefixes": [
+                "includes/api/auth/"
+            ],
+            "exact_paths": [
+                "Index.php",
+                "logout.php",
+                "redefinir_senha.php",
+                "senha_chamado.php"
+            ]
+        },
+        "email": {
+            "label": "E-mail",
+            "description": "Envio de e-mails transacionais",
+            "sensitivity": "medium",
+            "icon": "email",
+            "prefixes": [
+                "includes/api/email/"
+            ],
+            "exact_paths": [
+                "includes/classes/SystemMailer.php"
+            ]
+        },
+        "notificacoes": {
+            "label": "Notificações",
+            "description": "Notificações e anúncios do sistema",
+            "sensitivity": "low",
+            "icon": "notifications",
+            "prefixes": [
+                "includes/api/notificacoes/"
+            ],
+            "exact_paths": [
+                "notify.php",
+                "includes/js/notify.js",
+                "includes/css/notify.css"
+            ]
+        },
+        "usuarios": {
+            "label": "Usuários",
+            "description": "Cadastro, perfil e gerenciamento de usuários",
+            "sensitivity": "medium",
+            "icon": "group",
+            "prefixes": [
+                "includes/api/usuarios/"
+            ],
+            "exact_paths": [
+                "users.php",
+                "gerar_senha.php",
+                "profile.php",
+                "includes/js/users.js",
+                "includes/js/profile.js",
+                "includes/css/users.css",
+                "includes/css/profile.css"
+            ]
+        },
+        "tipos_chamado": {
+            "label": "Tipos de Chamado",
+            "description": "Tipos, motivos e catálogo de solicitações",
+            "sensitivity": "low",
+            "icon": "category",
+            "prefix": "includes/api/tipos_chamado/"
+        },
+        "formularios": {
+            "label": "Formulários Dinâmicos",
+            "description": "Formulários dinâmicos e lookup de assets",
+            "sensitivity": "low",
+            "icon": "dynamic_form",
+            "prefixes": [
+                "includes/api/formularios/"
+            ],
+            "exact_paths": [
+                "includes/js/admin_dynamic_forms.js",
+                "includes/partials/admin_dynamic_forms_panel.php"
+            ]
+        },
+        "chamados": {
+            "label": "Chamados",
+            "description": "Abertura, acompanhamento e gestão de chamados",
+            "sensitivity": "medium",
+            "icon": "support_agent",
+            "prefixes": [
+                "includes/api/chamados/"
+            ],
+            "exact_paths": [
+                "chamados.php",
+                "openticket.php",
+                "get_motivos.php",
+                "includes/js/chamados.js",
+                "includes/js/openticket.js",
+                "includes/css/chamados.css",
+                "includes/css/openticket.css",
+                "includes/classes/ConfidentialTickets.php",
+                "includes/handlers/get_ticket_details.php",
+                "includes/handlers/ticket_actions.php"
+            ]
+        },
+        "admin": {
+            "label": "Administração",
+            "description": "Painel admin, SLA, auditoria, atualização e exportações",
+            "sensitivity": "high",
+            "icon": "admin_panel_settings",
+            "prefixes": [
+                "includes/api/admin/",
+                "includes/partials/"
+            ],
+            "exact_paths": [
+                "admin.php",
+                "analytic.php",
+                "includes/js/admin.js",
+                "includes/js/admin_audit.js",
+                "includes/js/admin_sla.js",
+                "includes/js/admin_server_check.js",
+                "includes/js/admin_scheduled_tasks.js",
+                "includes/css/admin.css",
+                "includes/css/analytics.css",
+                "includes/classes/ServerCheck.php",
+                "includes/classes/SystemCalendar.php",
+                "includes/classes/ScheduledTasks.php",
+                "includes/classes/SystemManifest.php",
+                "includes/classes/SystemUpdateAnalyzer.php",
+                "includes/classes/SystemUpdatePackageExporter.php",
+                "includes/classes/SystemUpdatePreparation.php",
+                "includes/classes/ProjectArchiveExporter.php",
+                "includes/classes/DatabaseSchemaDiff.php",
+                "includes/classes/DatabaseSchemaExporter.php",
+                "includes/classes/DatabaseSqlExporter.php",
+                "includes/classes/DatabaseUsageInventory.php",
+                "includes/classes/ModuleMapper.php",
+                "includes/classes/ModuleExporter.php",
+                "includes/classes/EnvComparator.php",
+                "includes/api/admin/module_export.php",
+                "includes/api/admin/module_download.php",
+                "includes/api/admin/database_dump_compare.php",
+                "includes/api/admin/performance_metrics.php",
+                "includes/api/admin/env_compare.php",
+                "includes/api/admin/env_patch_export.php",
+                "includes/classes/PerformanceProfiler.php",
+                "includes/classes/ProfiledPDO.php",
+                "includes/js/performance-beacon.js",
+                "includes/config/sql/20260610_performance_log.sql",
+                "includes/partials/admin_module_export_panel.php",
+                "includes/partials/admin_env_compare_panel.php"
+            ]
+        },
+        "automacao": {
+            "label": "Automação",
+            "description": "Motor de automação, fila de jobs, agentes Python/n8n e webhooks",
+            "sensitivity": "high",
+            "icon": "settings_ethernet",
+            "prefixes": [
+                "includes/api/automation/",
+                "includes/api/n8n/"
+            ],
+            "exact_paths": [
+                "includes/classes/AutomationAgent.php",
+                "includes/classes/AutomationEngine.php",
+                "includes/classes/AutomationQueue.php",
+                "includes/classes/N8nClient.php",
+                "includes/api/admin/admin_automation.php",
+                "includes/api/admin/admin_webhook_receiver.php",
+                "includes/api/admin/testar_n8n.php",
+                "includes/js/admin_automation.js",
+                "includes/partials/admin_automation_panel.php",
+                "includes/partials/admin_n8n_webhooks_panel.php",
+                "includes/config/automation_config.json",
+                "includes/config/n8n_config.php",
+                "includes/config/sql/20260612_python_agent_automation_queue.sql",
+                "database/migrations/20260617_create_automation_agents.sql",
+                "database/migrations/20260617_alter_automation_agents_mask_size.sql"
+            ],
+            "tables": [
+                "automation_jobs",
+                "automation_job_logs",
+                "automation_agents"
+            ]
+        },
+        "webhook_manager": {
+            "label": "Webhooks de Entrada",
+            "description": "Gerenciador de endpoints de recebimento de dados de sistemas externos",
+            "sensitivity": "high",
+            "icon": "webhook",
+            "prefixes": [
+                "includes/api/webhook/",
+                "includes/classes/webhook_handlers/"
+            ],
+            "exact_paths": [
+                "includes/classes/WebhookManager.php",
+                "includes/classes/WebhookHandlerInterface.php",
+                "includes/api/admin/admin_webhook_manager.php",
+                "includes/api/admin/admin_webhook_logs.php",
+                "includes/partials/admin_webhook_manager_panel.php",
+                "includes/js/admin_webhook_manager.js",
+                "database/migrations/20260620_0000_create_webhook_manager.sql"
+            ],
+            "tables": [
+                "webhook_endpoints",
+                "webhook_logs",
+                "sgh_boleto_webhook_recebidos"
+            ]
+        },
+        "n8n": {
+            "label": "Integrações N8N",
+            "description": "Endpoints de integração com N8N",
+            "sensitivity": "medium",
+            "icon": "integration_instructions",
+            "prefix": "includes/api/n8n/"
+        },
+        "frontend": {
+            "label": "Frontend / Tema",
+            "description": "CSS global, tokens de design e tema",
+            "sensitivity": "low",
+            "icon": "palette",
+            "exact_paths": [
+                "includes/css/_tokens.css",
+                "includes/css/theme.css",
+                "includes/css/login.css",
+                "includes/css/home.css",
+                "includes/css/fonts-local.css",
+                "includes/css/material-icons-local.css",
+                "includes/css/material-symbols-local.css",
+                "includes/js/theme.js",
+                "includes/js/script.js",
+                "includes/js/sidebar-toggle.js",
+                "includes/js/chart.js",
+                "includes/js/home.js"
+            ]
+        },
+        "bi": {
+            "label": "Analytics / BI",
+            "description": "Motor de BI, gráficos e exportações analíticas",
+            "sensitivity": "low",
+            "icon": "bar_chart",
+            "prefix": "includes/bi/"
+        },
+        "pages": {
+            "label": "Páginas",
+            "description": "Páginas PHP na raiz não classificadas em outro módulo",
+            "sensitivity": "medium",
+            "icon": "web",
+            "exact_paths": [
+                "home.php"
+            ]
+        }
+    },
+    "priority_order": [
+        "core", "config", "auth", "session", "email",
+        "usuarios", "chamados", "tipos_chamado", "formularios",
+        "notificacoes", "admin", "automacao", "webhook_manager", "n8n", "frontend", "bi", "pages"
+    ]
+}

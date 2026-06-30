@@ -1,0 +1,39 @@
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" "expr=%{HTTPS} == 'on'"
+
+    <FilesMatch "\.(php|html?)$">
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header always set Pragma "no-cache"
+        Header always set Expires "Thu, 01 Jan 1970 00:00:00 GMT"
+    </FilesMatch>
+
+    <FilesMatch "\.(css|js)$">
+        Header always set Cache-Control "no-cache, must-revalidate"
+        Header always set Pragma "no-cache"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.git|\.claude|\.codex|backup|backups|database|vendor|novo|temp|logs)(/|$) - [F,L]
+</IfModule>
+
+# debug_console.php é um arquivo legítimo do sistema — permitido explicitamente
+<Files "debug_console.php">
+    Require all granted
+</Files>
+
+<FilesMatch "^(test.*|teste.*|testar_.*|debug_(?!console\.php$).*|fix_.*|update_enum_.*|migrar_.*|gerar_senha|verifica_senha|old_users|.* - Copia|[0-9]+_chamados)\.(php|html)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|bak|backup|env|ini|log|md|lock|json)$">
+    Require all denied
+</FilesMatch>

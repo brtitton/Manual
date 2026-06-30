@@ -1,0 +1,77 @@
+/* ===== MATERIAL SYMBOLS LOCAL =====
+   Estado em 17/06/2026: o arquivo MaterialSymbolsOutlined.woff2 estava
+   vazio (0 bytes — nunca foi baixado). Até alguém baixar a font NOVA
+   do Google, fica usando MaterialIcons-Regular.woff2 (84 KB, glyphs
+   cobrem todos os ícones que o projeto usa).
+   TODO: baixar MaterialSymbolsOutlined.woff2 real e trocar o src. */
+@font-face {
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 400;
+    src: url('../webfonts/MaterialIcons-Regular.woff2') format('woff2');
+    font-display: block;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined', 'Material Icons';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'liga';
+}
+
+/* Variações de tamanho */
+.material-symbols-outlined.md-18 { font-size: 18px; }
+.material-symbols-outlined.md-20 { font-size: 20px; }
+.material-symbols-outlined.md-24 { font-size: 24px; }
+.material-symbols-outlined.md-36 { font-size: 36px; }
+.material-symbols-outlined.md-48 { font-size: 48px; }
+
+/* Variações de cor */
+.material-symbols-outlined.md-dark { color: rgba(0, 0, 0, 0.87); }
+.material-symbols-outlined.md-light { color: rgba(255, 255, 255, 1); }
+
+/* Ícones com gradiente (opcional) */
+.material-symbols-outlined.gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Ícones com sombra */
+.material-symbols-outlined.shadow {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+/* Animações */
+.material-symbols-outlined.spin {
+    animation: spin 2s infinite linear;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(359deg); }
+}
+
+.material-symbols-outlined.pulse {
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Nao sobrescreve .material-icons: ela usa Material Icons local em material-icons-local.css. */

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Formulários Dinâmicos — GLPI</title>
+<link rel="stylesheet" href="_template.css">
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-header-badge">GLPI<br>ADMIN<br>FORM.</div>
+  <div class="doc-header-content">
+    <h1>Formulários Dinâmicos — GLPI</h1>
+    <div class="subtitle">Procedimento Administrativo — COHAB-MG · TI</div>
+    <div class="url">https://ti.cohab.mg.gov.br/glpi/admin.php → Formulários Dinâmicos</div>
+  </div>
+</div>
+
+<div class="before-start">
+  <div class="before-start-title"><span class="icon"></span> Antes de começar:</div>
+  <p>Acesso restrito a usuários com nível <strong>Administrador</strong> ou superior.</p>
+  <p>Formulários dinâmicos são campos adicionais exibidos ao usuário durante a abertura de chamado, conforme o tipo e motivo selecionados.</p>
+</div>
+
+<!-- PASSO 1 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-header-text">
+      <div class="step-title">Acesse Formulários Dinâmicos</div>
+      <div class="step-subtitle">No Painel Admin, localize a seção "Formulários Dinâmicos"</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Lista de formulários dinâmicos com nome, tipo de chamado vinculado e status ]</div>
+    <div class="figure-caption">Figura 01 — Lista de formulários dinâmicos</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>A lista exibe os formulários cadastrados, o tipo de chamado ao qual estão vinculados e se estão ativos.</strong></div>
+  <div class="detail">Um formulário ativo é exibido automaticamente ao usuário quando ele seleciona o tipo/motivo correspondente.</div>
+</div>
+
+<!-- PASSO 2 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-header-text">
+      <div class="step-title">Crie um novo formulário dinâmico</div>
+      <div class="step-subtitle">Clique em "+ Novo Formulário" para configurar campos extras</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Tela de criação de formulário com nome, tipo de chamado, motivos e lista de campos ]</div>
+    <div class="figure-caption">Figura 02 — Criação de formulário dinâmico</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Nome":</strong> dê um nome descritivo ao formulário (ex: "Dados para VPN").</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Tipo de chamado":</strong> selecione o tipo ao qual o formulário será vinculado.</div>
+  <div class="detail">O formulário só aparecerá quando o usuário selecionar este tipo específico.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Motivo":</strong> vincule o formulário a um ou mais motivos específicos (opcional).</div>
+  <div class="detail">Se nenhum motivo for selecionado, o formulário aparece para todos os motivos do tipo.</div>
+</div>
+
+<!-- PASSO 3 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-header-text">
+      <div class="step-title">Adicione campos ao formulário</div>
+      <div class="step-subtitle">Defina os campos que o usuário deverá preencher</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Lista de campos adicionados com tipo (texto, select, checkbox, data), rótulo e obrigatório ]</div>
+    <div class="figure-caption">Figura 03 — Configuração de campos do formulário</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique em "+ Adicionar campo" e configure o tipo, rótulo e se é obrigatório.</strong></div>
+  <div class="detail">Tipos de campo disponíveis: Texto · Número · Data · Seleção (select) · Múltipla escolha · Texto longo · Grid (tabela).</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Configure a lógica condicional se necessário (mostrar campo apenas quando outro campo tiver determinado valor).</strong></div>
+  <div class="detail">Use "Mostrar se campo X = valor Y" para campos que dependem de respostas anteriores.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique em "Salvar formulário" para ativar.</strong></div>
+  <div class="detail">O formulário passará a ser exibido automaticamente no fluxo de abertura de chamado.</div>
+</div>
+
+<div class="success-box">
+  <span class="check">✔</span>
+  <p>Formulário criado! Os campos adicionais serão exibidos ao usuário ao selecionar o tipo/motivo vinculado.</p>
+</div>
+
+<div class="doc-footer">
+  <span>COHAB-MG · Setor de TI · tihelpdesk@cohab.mg.gov.br</span>
+  <span>Página 1 de 1</span>
+</div>
+
+</body>
+</html>

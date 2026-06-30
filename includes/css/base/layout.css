@@ -1,0 +1,194 @@
+/* ================================================================
+ * SECAO: LAYOUT BASE — Reset, Sidebar, Main, Submenu, Badge
+ * Extraído de home.css (canônico). Válido para todas as páginas.
+ * ================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: var(--custom-primary, #2f86d3);
+  --primary-dark: var(--custom-primary-dark, #236db0);
+  --primary-soft: var(--custom-primary-soft, #eaf4fe);
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #6f7b8f;
+  --line: #e5edf5;
+  --shadow: 0 10px 30px rgba(23, 32, 51, 0.07);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fbff 0%, #f3f6fa 100%);
+  color: var(--text);
+}
+
+/* Scrollbar global */
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-thumb {
+  background-color: var(--primary);
+  border-radius: 6px;
+  border: 3px solid #f0f4f8;
+}
+::-webkit-scrollbar-track { background: #ffffff; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 85px;
+  display: flex;
+  overflow-x: hidden;
+  flex-direction: column;
+  background: #ffffff;
+  padding: 25px 20px;
+  transition: all 0.4s ease;
+  z-index: 100;
+  border-right: 1px solid #edf2f7;
+}
+
+.sidebar.fixa { width: 260px; }
+.sidebar:not(.fixa):hover { width: 260px; }
+
+/* .sidebar-links li a / hover / active — regras canônicas em base/sidebar.css */
+
+.sidebar .sidebar-header { display: flex; align-items: center; }
+
+/* Logo wrapper — recolore o ícone com a cor do tema (mix-blend luminosity sobre fundo primário) */
+.sidebar .sidebar-header .sidebar-logo-wrap {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--custom-primary, #2f86d3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden;
+}
+.sidebar .sidebar-header .sidebar-logo-wrap img {
+    width: 42px; height: 42px; border-radius: 50%;
+    mix-blend-mode: luminosity;
+    opacity: 0.92;
+}
+.sidebar .sidebar-header h2 {
+  color: #000000;
+  font-size: 1.55rem;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: 23px;
+}
+
+.sidebar-links {
+  list-style: none;
+  margin-top: 20px;
+  height: 80%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sidebar-links::-webkit-scrollbar { display: none; }
+
+.sidebar-links h4 {
+  color: #000000;
+  font-weight: 500;
+  white-space: nowrap;
+  margin: 10px 0;
+  position: relative;
+}
+.sidebar-links h4 span { opacity: 0; }
+.sidebar:hover .sidebar-links h4 span,
+.sidebar.fixa .sidebar-links h4 span { opacity: 1; }
+
+.sidebar-links .menu-separator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: var(--custom-primary, #2f86d3);
+  transform-origin: right;
+  transition-delay: 0.2s;
+}
+.sidebar:hover .sidebar-links .menu-separator,
+.sidebar.fixa .sidebar-links .menu-separator {
+  transition-delay: 0s;
+  transform: scaleX(0);
+}
+
+/* User account — regras canônicas em base/sidebar.css */
+
+/* Submenu */
+.sidebar-links .has-submenu > a {
+  position: relative; display: flex; align-items: center; gap: 0 20px; cursor: pointer;
+}
+.sidebar-links .submenu-caret {
+  margin-left: auto; font-size: 1em; transition: transform .2s; color: #000; display: flex; align-items: center;
+}
+.sidebar-links .has-submenu.open > a .submenu-caret { transform: rotate(180deg); }
+
+.sidebar-links .submenu {
+  display: block; overflow: hidden; max-height: 0; opacity: 0;
+  transition: max-height 0.35s cubic-bezier(.4,0,.2,1), opacity 0.25s linear, transform 0.35s;
+  transform: translateY(-16px);
+  width: 100%; margin: 0; padding: 0;
+  background: var(--custom-primary-soft, rgba(var(--custom-primary-rgb, 47, 134, 211),0.10));
+  border-radius: 0 0 4px 4px; pointer-events: none;
+}
+.sidebar-links .has-submenu.open > .submenu {
+  max-height: 500px; opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+.sidebar-links .submenu li a {
+  display: flex; align-items: center; gap: 0 12px;
+  padding: 11px 20px 11px 38px; color: #000; background: none;
+  font-size: 0.96em; border-radius: 4px; white-space: nowrap;
+  transition: background 0.15s, color 0.23s;
+}
+.sidebar-links .submenu li a:hover,
+.sidebar-links .submenu li.active a { color: #fff !important; }
+.sidebar-links .submenu li { margin: 0 !important; background: none !important; }
+.sidebar-links .has-submenu.open { background: none !important; }
+
+.sidebar-links li a:hover,
+.sidebar-links li.active a,
+.sidebar.fixa .sidebar-links li a:hover,
+.sidebar.fixa .sidebar-links li.active a,
+.sidebar:not(.fixa):hover .sidebar-links li a:hover,
+.sidebar:not(.fixa):hover .sidebar-links li.active a { color: #fff !important; border-radius: 10px; }
+
+.sidebar-links .submenu li a:hover,
+.sidebar-links .submenu li.active a,
+.sidebar.fixa .sidebar-links .submenu li a:hover,
+.sidebar.fixa .sidebar-links .submenu li.active a,
+.sidebar:not(.fixa):hover .sidebar-links .submenu li a:hover,
+.sidebar:not(.fixa):hover .sidebar-links .submenu li.active a { color: #fff !important; }
+
+/* Botão toggle sidebar: regras canônicas em base/sidebar.css (importado abaixo) */
+
+/* Badge de notificação no menu */
+.nav-icon-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.nav-notify-badge {
+  position: absolute; top: -7px; right: -10px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 999px; background: #ef4444; color: #fff;
+  font-size: 0.68rem; font-weight: 700; line-height: 18px;
+  text-align: center; box-shadow: 0 0 0 2px #fff;
+  pointer-events: none; z-index: 20;
+}
+
+/* MAIN content */
+main {
+  margin-left: 85px;
+  padding: 24px;
+  transition: margin-left 0.4s ease, width 0.4s ease;
+  width: calc(100vw - 85px);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.sidebar.fixa ~ main,
+.sidebar:hover ~ main { margin-left: 260px; width: calc(100vw - 260px); }
+
+/* Páginas sem sidebar (login, etc.) — não herdam margin da sidebar */
+main.page-center { margin-left: 0 !important; width: 100% !important; padding: 0 !important; min-height: unset !important; }

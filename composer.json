@@ -1,0 +1,6 @@
+{
+    "name": "titton/glpi",
+    "require": {
+        "phpoffice/phpspreadsheet": "^1.30"
+    }
+}

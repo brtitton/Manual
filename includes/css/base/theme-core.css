@@ -1,0 +1,93 @@
+/* ================================================================
+ * SECAO: THEME — Layout base, sidebar, dark mode, acessibilidade
+ * Fonte: includes/css/theme.css
+ * ================================================================ */
+:root {
+    --primary: #1464b0;
+    --secondary: #20976f;
+    --background: #f5f8fa;
+    --sidebar: #fff;
+    --text-dark: #22313b;
+    --text-light: #607D8B;
+    --danger: #D73925;
+    --success: #22BF4A;
+    --gray-badge: #e5eafe;
+    --font-main: 'Segoe UI', Arial, sans-serif;
+}
+body {
+    background: var(--background);
+    color: var(--text-dark);
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 0;
+}
+h1, h2 {
+    font-weight: 700;
+    margin: 0 0 12px 0;
+}
+a { color: var(--primary); text-decoration: none; }
+
+.theme-toggle {
+    position: fixed;
+    z-index: 1300;
+    display: none; /* SUBSTITUÍDO POR theme-widget.css */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 14px;
+    border: 1px solid var(--custom-primary-border, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.28));
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1f5f93;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 28px rgba(15, 32, 52, 0.12);
+    cursor: move;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    user-select: none;
+}
+
+.theme-toggle.minimized {
+    min-width: 42px;
+    padding: 10px;
+    gap: 0;
+}
+
+.theme-toggle.minimized [data-theme-label] {
+    display: none;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    background: var(--custom-primary-soft, #eef6ff);
+}
+
+.theme-toggle .material-icons,
+.theme-toggle i {
+    font-size: 1.08rem;
+}
+
+.theme-toggle-login {
+    top: 18px;
+    right: 18px;
+}
+
+.theme-toggle-home {
+    top: 22px;
+    right: 24px;
+    min-width: 112px;
+}
+
+.theme-toggle-global {
+    top: 22px;
+    right: 24px;
+    min-width: 112px;
+}
+
+.sidebar.fixa ~ #sidebar-toggle + .theme-toggle-home {
+    right: 24px;
+}
+
+
+/* === Dark mode extraído para módulo dedicado === */

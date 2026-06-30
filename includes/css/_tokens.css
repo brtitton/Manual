@@ -1,0 +1,146 @@
+/*
+ * _tokens.css — Design Tokens centralizados do GLPI 2026
+ *
+ * Fonte única de verdade para cores, tipografia, espaçamento,
+ * sombras e z-index. Importado pelo theme.css (presente em todas
+ * as páginas). Para alterar a identidade visual, edite apenas aqui.
+ */
+
+:root {
+
+  /* ── Cor primária ─────────────────────────────────────────────── */
+  --color-primary:        #2f86d3;
+  --color-primary-hover:  #256faf;
+  --color-primary-light:  #e8f1fb;
+  --color-primary-dark:   #1565c0;
+
+  /* ── Feedback ─────────────────────────────────────────────────── */
+  --color-success:        #16a34a;
+  --color-success-hover:  #15803d;
+  --color-success-light:  #dcfce7;
+
+  --color-danger:         #dc2626;
+  --color-danger-hover:   #b91c1c;
+  --color-danger-light:   #fee2e2;
+
+  --color-warning:        #f59e0b;
+  --color-warning-hover:  #d97706;
+  --color-warning-light:  #fef3c7;
+
+  --color-info:           #0891b2;
+  --color-info-light:     #e0f2fe;
+
+  /* ── Neutros ──────────────────────────────────────────────────── */
+  --color-white:          #ffffff;
+  --color-gray-50:        #f8fafc;
+  --color-gray-100:       #f1f5f9;
+  --color-gray-200:       #e5e7eb;
+  --color-gray-300:       #d1d5db;
+  --color-gray-400:       #9ca3af;
+  --color-gray-500:       #6b7280;
+  --color-gray-600:       #4b5563;
+  --color-gray-700:       #374151;
+  --color-gray-800:       #1f2937;
+  --color-gray-900:       #111827;
+
+  /* ── Superfícies ──────────────────────────────────────────────── */
+  --color-bg:             #f5f8fa;
+  --color-surface:        #ffffff;
+  --color-surface-muted:  #f8fafc;
+  --color-border:         #e5e7eb;
+  --color-border-strong:  #d1d5db;
+
+  /* ── Texto ────────────────────────────────────────────────────── */
+  --color-text:           #1f2937;
+  --color-text-muted:     #6b7280;
+  --color-text-subtle:    #9ca3af;
+  --color-text-inverse:   #ffffff;
+
+  /* ── Tipografia ───────────────────────────────────────────────── */
+  --font-family:          'Poppins', sans-serif;
+  --font-family-mono:     'Courier New', Courier, monospace;
+
+  --text-xs:   11px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-md:   15px;
+  --text-lg:   16px;
+  --text-xl:   18px;
+  --text-2xl:  20px;
+  --text-3xl:  24px;
+  --text-4xl:  28px;
+
+  --font-normal:    400;
+  --font-medium:    500;
+  --font-semibold:  600;
+  --font-bold:      700;
+
+  --leading-tight:  1.25;
+  --leading-normal: 1.5;
+  --leading-loose:  1.75;
+
+  /* ── Espaçamento ──────────────────────────────────────────────── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* ── Border-radius ────────────────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── Sombras ──────────────────────────────────────────────────── */
+  --shadow-xs:  0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-sm:  0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-md:  0 4px 12px rgba(15, 23, 42, 0.10);
+  --shadow-lg:  0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-xl:  0 16px 48px rgba(15, 23, 42, 0.18);
+
+  /* ── Transições ───────────────────────────────────────────────── */
+  --transition-fast:   0.12s ease;
+  --transition-base:   0.20s ease;
+  --transition-slow:   0.35s ease;
+
+  /* ── Z-index ──────────────────────────────────────────────────── */
+  --z-base:       1;
+  --z-dropdown:   100;
+  --z-sticky:     200;
+  --z-overlay:    300;
+  --z-modal:      400;
+  --z-toast:      500;
+  --z-tooltip:    600;
+
+  /* ── Breakpoints (referência — use em @media) ─────────────────── */
+  /* --bp-sm:  640px  */
+  /* --bp-md:  768px  */
+  /* --bp-lg:  1024px */
+  /* --bp-xl:  1280px */
+  /* --bp-2xl: 1536px */
+}
+
+/* ── Modo escuro ───────────────────────────────────────────────── */
+html[data-theme="dark"] {
+  --color-bg:            #0b1220;
+  --color-surface:       #172033;
+  --color-surface-muted: #101827;
+  --color-border:        #33445f;
+  --color-border-strong: #4a5a7a;
+
+  --color-text:          #f8fafc;
+  --color-text-muted:    #cbd5e1;
+  --color-text-subtle:   #94a3b8;
+
+  --color-primary:       #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-primary-light: #1e3a5f;
+}

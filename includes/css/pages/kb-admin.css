@@ -1,0 +1,985 @@
+/* === pages/kb-admin.css ==========================================
+   PAGINA: KB ADMIN — Base de conhecimento admin
+   Extraído de app.css em 17/06/2026.
+   ============================================================ */
+
+
+ * PAGINA: KB ADMIN — Base de conhecimento admin
+ * Fonte: includes/css/kb_admin.css
+ * ================================================================ */
+/* =====================================================
+   Gestão do Conhecimento — Gestão Profissional
+   ===================================================== */
+
+/* === SHELL === */
+.kb-admin-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* === HEADER — usa padrão page-header do sistema === */
+.kb-admin-header {
+    background: var(--custom-gradient);
+    color: #fff;
+    border-radius: 14px;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.kb-admin-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.kb-admin-title-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.18);
+    flex-shrink: 0;
+}
+
+.kb-admin-title-icon .material-icons { font-size: 24px; color: #fff; }
+
+.kb-admin-title h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.kb-admin-title p {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+/* Botões no header — padrão btn-back sobre gradiente */
+.kb-admin-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.kb-admin-actions a {
+    min-height: 38px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border-radius: 10px;
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+}
+
+.kb-admin-actions a:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.kb-admin-actions a .material-icons { font-size: 17px; }
+
+/* === DASHBOARD DE STATS === */
+.kb-admin-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.kb-admin-dashboard .stat-card {
+    min-height: 82px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    gap: 14px;
+}
+
+.kb-admin-dashboard .stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+.kb-admin-dashboard .stat-content h3 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.kb-admin-dashboard .stat-content p {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted, #64748b);
+    margin: 3px 0 0;
+}
+
+/* === TABS MODERNOS — substitui o accordion === */
+.kb-nav-shell {
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #dbe4ef);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.kb-nav-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+    background: var(--bg, #f8fafc);
+    padding: 0 6px;
+    overflow-x: auto;
+}
+
+.kb-nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    color: var(--muted, #6b7280);
+    transition: all 0.15s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+    flex-shrink: 0;
+}
+
+.kb-nav-tab .material-icons { font-size: 20px; flex-shrink: 0; }
+
+.kb-nav-tab-label {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 1px;
+}
+
+.kb-nav-tab-label strong { font-size: 13px; font-weight: 700; line-height: 1.2; }
+.kb-nav-tab-label small  { font-size: 11px; font-weight: 400; opacity: 0.75; }
+
+.kb-nav-tab:hover { color: var(--text, #1f2937); background: rgba(0,0,0,0.03); }
+
+.kb-nav-tab.active {
+    color: var(--custom-primary, #2f86d3);
+    border-bottom-color: var(--custom-primary, #2f86d3);
+    background: var(--card, #fff);
+}
+
+.kb-nav-tab.active .material-icons { color: var(--custom-primary, #2f86d3); }
+
+.kb-nav-panels { padding: 0; }
+.kb-nav-panel { display: none; }
+.kb-nav-panel.active { display: block; }
+
+/* Toolbar do painel */
+.kb-panel-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+}
+
+.kb-panel-toolbar-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.kb-panel-toolbar-info .material-icons { font-size: 18px; color: var(--custom-primary, #2f86d3); flex-shrink: 0; }
+.kb-panel-toolbar-info strong { display: block; font-size: 14px; font-weight: 700; color: var(--text, #1f2937); }
+.kb-panel-toolbar-info span   { font-size: 12px; color: var(--muted, #64748b); }
+
+.kb-nav-panel .table-container { border: none; border-radius: 0; box-shadow: none; }
+
+/* === ACCORDION (legado — mantido para compat) === */
+.kb-admin-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.kb-admin-section {
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #dbe4ef);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: box-shadow 0.2s;
+}
+
+.kb-admin-section:has(.kb-admin-section-header.active) {
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    border-color: var(--custom-primary, #2f86d3);
+    border-width: 1.5px;
+}
+
+/* === HEADER DA SEÇÃO (TAB BUTTON) === */
+.kb-admin-section-header {
+    width: 100%;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border: 0;
+    border-left: 3px solid transparent;
+    background: var(--card, #fff);
+    color: var(--text, #0f172a);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.kb-admin-section-header:hover {
+    background: var(--bg, #f8fafc);
+}
+
+/* Estado ATIVO: fundo suave + borda colorida — padrão do sistema */
+.kb-admin-section-header.active,
+.admin-kb-tab.kb-admin-section-header.active {
+    background: var(--bg, #f8fafc) !important;
+    color: var(--text, #0f172a) !important;
+    border-left: 3px solid var(--custom-primary, #2f86d3) !important;
+}
+
+.kb-admin-section-header.active .kb-admin-section-title h2 {
+    color: var(--custom-primary, #2f86d3);
+}
+
+/* === TÍTULO DA SEÇÃO === */
+.kb-admin-section-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.kb-admin-section-title > .material-icons {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--custom-primary, #2f86d3);
+    font-size: 20px;
+    flex-shrink: 0;
+    transition: background 0.15s;
+}
+
+.kb-admin-section-header.active .kb-admin-section-title > .material-icons {
+    background: var(--custom-primary-soft, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.10));
+}
+
+.kb-admin-section-title h2 {
+    margin: 0;
+    color: var(--text, #0f172a);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: color 0.15s;
+}
+
+.kb-admin-section-title p {
+    margin: 3px 0 0;
+    color: var(--muted, #64748b);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Caret */
+.kb-admin-section-caret {
+    color: var(--custom-primary, #2f86d3);
+    transition: transform 0.2s;
+    font-size: 22px !important;
+    flex-shrink: 0;
+    opacity: 0.6;
+}
+
+.kb-admin-section-header.active .kb-admin-section-caret {
+    opacity: 1;
+}
+
+.kb-admin-section-header:not(.active) .kb-admin-section-caret {
+    transform: rotate(-90deg);
+    opacity: 0.4;
+}
+
+/* === CONTEÚDO DA SEÇÃO === */
+.kb-admin-section .tab-content {
+    padding: 0 16px 20px;
+}
+
+.kb-admin-section .tab-content:not(.active) { display: none; }
+.kb-admin-section .tab-content.active       { display: block; }
+
+/* === TABLE CONTAINER === */
+.kb-admin-section .table-container {
+    border: 1px solid var(--line, #e5e7eb);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+/* === TABLE HEADER (título + botão Novo) === */
+.kb-admin-section .table-header {
+    padding: 14px 18px;
+    background: var(--card, #fff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+}
+
+.kb-admin-section .table-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.kb-admin-section .table-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text, #1f2937);
+    margin: 0;
+}
+
+.kb-admin-section .table-header p {
+    margin: 3px 0 0;
+    color: var(--muted, #64748b);
+    font-size: 12px;
+}
+
+/* === TABELA === */
+.kb-admin-section .articles-table th {
+    padding: 10px 14px;
+    background: var(--bg, #f8fafc);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted, #6b7280);
+    border-bottom: 1px solid var(--line, #e5e7eb);
+}
+
+.kb-admin-section .articles-table td {
+    padding: 12px 14px;
+    font-size: 13px;
+    vertical-align: middle;
+    border-top: 1px solid var(--line, #f1f5f9);
+}
+
+.kb-admin-section .articles-table tbody tr:hover {
+    background: var(--bg, #f8fafc);
+}
+
+/* === BADGES === */
+.kb-admin-section .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1;
+}
+
+.kb-admin-section .badge .material-icons { font-size: 13px; }
+
+/* === BOTÕES DE AÇÃO === */
+.kb-admin-section .action-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    color: var(--muted, #6b7280);
+    transition: all 0.15s;
+}
+
+.kb-admin-section .action-btn:hover {
+    background: var(--bg, #f1f5f9);
+    border-color: var(--line, #e2e8f0);
+    color: var(--text, #1f2937);
+}
+
+/* Botão primário dentro da seção */
+.kb-admin-section .btn-primary {
+    min-height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    background: var(--custom-gradient);
+    color: #fff;
+    transition: filter 0.2s, transform 0.15s;
+    white-space: nowrap;
+}
+
+.kb-admin-section .btn-primary:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.kb-admin-section .btn-primary .material-icons { font-size: 17px; }
+
+/* === MODAL PROFISSIONAL === */
+.kb-admin-modal .modal-content {
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden; /* mantido para border-radius */
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Para o novo modal estruturado */
+.kb-admin-modal .modal-content.kb-modal-pro {
+    overflow: hidden;
+}
+
+.kb-admin-modal .modal-content.kb-modal-pro form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* Header fixo — gradiente padrão */
+.kb-modal-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px 24px;
+    background: var(--custom-gradient, linear-gradient(135deg, #2f86d3 0%, #5ba4e8 100%));
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.kb-modal-header-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kb-modal-header-icon .material-icons { font-size: 22px; color: #fff; }
+
+.kb-modal-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff !important;
+    line-height: 1.2;
+    background: transparent !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.kb-modal-header p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.4;
+}
+
+.kb-modal-header > div:nth-child(2) { flex: 1; }
+
+.kb-modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.kb-modal-close:hover { background: rgba(255,255,255,0.28); }
+.kb-modal-close .material-icons { font-size: 18px; }
+
+/* Corpo scrollável */
+.kb-modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 24px;
+    min-height: 0;
+}
+
+.kb-modal-body::-webkit-scrollbar { width: 5px; }
+.kb-modal-body::-webkit-scrollbar-thumb { background: var(--line, #e2e8f0); border-radius: 3px; }
+
+/* Título de seção interna */
+.kb-modal-section-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--custom-primary, #2f86d3);
+    margin: 20px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+}
+
+.kb-modal-section-title:first-child { margin-top: 0; }
+.kb-modal-section-title .material-icons { font-size: 15px; }
+
+/* Grid de campos lado a lado */
+.kb-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+@media (max-width: 600px) {
+    .kb-form-row { grid-template-columns: 1fr; }
+}
+
+/* Campo required star */
+.kb-required { color: #ef4444; margin-left: 2px; }
+
+/* Hint label */
+.kb-hint {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted, #9ca3af);
+    margin-left: 4px;
+}
+
+/* Checkbox estilizado */
+.kb-form-group-center label { display: flex; align-items: flex-end; }
+
+.kb-checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--line, #e5e7eb);
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--bg, #f8fafc);
+    transition: all 0.15s;
+    height: 42px;
+}
+
+.kb-checkbox-row:hover {
+    border-color: var(--custom-primary, #2f86d3);
+    background: var(--card, #fff);
+}
+
+.kb-checkbox-row .material-icons {
+    font-size: 16px;
+    color: #f59e0b;
+}
+
+.kb-checkbox-row label {
+    margin: 0 !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text, #374151);
+}
+
+.kb-checkbox { accent-color: var(--custom-primary, #2f86d3); width: 16px; height: 16px; }
+
+/* Footer fixo */
+.kb-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--line, #e5e7eb);
+    background: var(--card, #fff);
+    flex-shrink: 0;
+}
+
+.kb-modal-footer .btn-primary,
+.kb-modal-footer .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+}
+
+.kb-modal-footer .btn-primary {
+    background: var(--custom-gradient);
+    color: #fff;
+}
+
+.kb-modal-footer .btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+.kb-modal-footer .btn-secondary {
+    background: var(--bg, #f1f5f9);
+    color: var(--text, #374151);
+    border: 1px solid var(--line, #e2e8f0);
+}
+
+.kb-modal-footer .btn-secondary:hover { background: var(--line, #e2e8f0); }
+.kb-modal-footer .material-icons { font-size: 16px; }
+
+/* Campos do formulário dentro do modal */
+.kb-modal-body .form-group { margin-bottom: 14px; }
+
+.kb-modal-body .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text, #374151);
+}
+
+.kb-modal-body .form-group input,
+.kb-modal-body .form-group select,
+.kb-modal-body .form-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 8px;
+    font-size: 13px;
+    background: var(--card, #fff);
+    color: var(--text, #1f2937);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-sizing: border-box;
+}
+
+.kb-modal-body .form-group input:focus,
+.kb-modal-body .form-group select:focus,
+.kb-modal-body .form-group textarea:focus {
+    outline: none;
+    border-color: var(--custom-primary, #2f86d3);
+    box-shadow: 0 0 0 3px var(--custom-primary-hover, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.1));
+}
+
+.kb-modal-body .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.5;
+}
+
+/* === ANEXOS NO MODAL === */
+.kb-attachments-new-msg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: var(--bg, #f8fafc);
+    border: 1px dashed var(--line, #e2e8f0);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--muted, #64748b);
+}
+
+.kb-attachments-new-msg .material-icons { font-size: 18px; color: var(--custom-primary, #2f86d3); }
+
+.kb-attachments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.kb-attachment-modal-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--bg, #f8fafc);
+    border: 1px solid var(--line, #e2e8f0);
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.kb-attachment-modal-item .material-icons {
+    font-size: 18px;
+    color: var(--custom-primary, #2f86d3);
+    flex-shrink: 0;
+}
+
+.kb-attachment-modal-item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text, #374151);
+}
+
+.kb-attachment-modal-item-size {
+    font-size: 11px;
+    color: var(--muted, #9ca3af);
+    flex-shrink: 0;
+}
+
+.kb-attachment-delete-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--muted, #9ca3af);
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+}
+
+.kb-attachment-delete-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.kb-attachment-delete-btn .material-icons { font-size: 16px; }
+
+.kb-attachment-upload {
+    margin-top: 4px;
+}
+
+.kb-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1.5px dashed var(--custom-primary, #2f86d3);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--custom-primary, #2f86d3);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+    justify-content: center;
+}
+
+.kb-upload-btn:hover {
+    background: var(--custom-primary-soft, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.06));
+}
+
+.kb-upload-btn .material-icons { font-size: 18px; }
+.kb-upload-btn .kb-hint {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted, #9ca3af);
+    margin-left: 4px;
+}
+
+.kb-upload-progress {
+    margin-top: 8px;
+    height: 4px;
+    background: var(--line, #e2e8f0);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.kb-upload-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--custom-gradient);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* Link de ajuda abaixo do campo */
+.kb-field-hint {
+    display: block;
+    font-size: 11px;
+    color: var(--muted, #9ca3af);
+    margin-top: 4px;
+}
+
+.kb-field-hint a {
+    color: var(--custom-primary, #2f86d3);
+    text-decoration: none;
+}
+
+.kb-field-hint a:hover { text-decoration: underline; }
+
+/* Compat.: modal antigo que ainda usa form-actions */
+.kb-admin-modal .modal-content > h2 {
+    margin: 0;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+    background: var(--bg, #f8fafc);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text, #1f2937);
+}
+
+.kb-admin-modal .modal-content form:not(#article-form) {
+    padding: 20px 24px 24px;
+}
+
+.kb-admin-modal .form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 14px 24px;
+    border-top: 1px solid var(--line, #e5e7eb);
+    background: var(--card, #fff);
+    margin: 20px -24px -24px;
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 900px) {
+    .kb-admin-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+    }
+
+    .kb-admin-actions {
+        justify-content: flex-start;
+    }
+
+    .kb-admin-dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .kb-admin-dashboard {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .kb-admin-section .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .kb-admin-section .btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* === PADRÃO PAGE-HEADER (compat.) === */
+.kb-admin-shell .kb-admin-page-header {
+    margin-bottom: 0;
+}
+
+.kb-admin-shell .kb-admin-page-header .page-header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.kb-admin-shell .kb-admin-page-header .btn-back {
+    min-height: 40px;
+    white-space: nowrap;
+}
+
+/* ===== GRID ADMIN KB 20260605 ===== */
+.kb-admin-shell .kb-admin-section .table-container {
+    background: var(--card, #fff);
+    border: 1px solid var(--line, #dbe4ef);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.kb-admin-shell .kb-admin-section .table-header {
+    min-height: 72px;
+    padding: 16px 18px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-bottom: 1px solid var(--line, #dbe4ef);
+}
+
+.kb-admin-shell .kb-admin-section .table-header h2 {
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+.kb-admin-shell .kb-admin-section .table-header p {
+    max-width: 720px;
+}
+
+.kb-admin-shell .kb-admin-section .articles-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.kb-admin-shell .kb-admin-section .articles-table th {
+    height: 44px;
+    padding: 0 14px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    white-space: nowrap;
+}
+
+.kb-admin-shell .kb-admin-section .articles-table td {
+    padding: 12px 14px;
+    border-top: 1px solid #eef2f7;
+}
+
+.kb-admin-shell .kb-admin-section .articles-table tbody tr:hover {
+    background: var(--custom-primary-soft, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.06));
+}
+
+
+/* ================================================================

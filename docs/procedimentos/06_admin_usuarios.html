@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Gerenciar Usuários — GLPI</title>
+<link rel="stylesheet" href="_template.css">
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-header-badge">GLPI<br>ADMIN<br>USUÁRIOS</div>
+  <div class="doc-header-content">
+    <h1>Gerenciar Usuários — GLPI</h1>
+    <div class="subtitle">Procedimento Administrativo — COHAB-MG · TI</div>
+    <div class="url">https://ti.cohab.mg.gov.br/glpi/users.php</div>
+  </div>
+</div>
+
+<div class="before-start">
+  <div class="before-start-title"><span class="icon"></span> Antes de começar:</div>
+  <p>Acesso restrito a usuários com nível <strong>Administrador</strong> ou superior.</p>
+  <p>Esta tela permite criar, editar, ativar/desativar e excluir usuários do sistema.</p>
+</div>
+
+<!-- PASSO 1 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-header-text">
+      <div class="step-title">Acesse o Gerenciamento de Usuários</div>
+      <div class="step-subtitle">No menu lateral (Admin), clique em "Usuários"</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Tela de listagem de usuários com tabela: Nome, Matrícula, Nível, Status e ações ]</div>
+    <div class="figure-caption">Figura 01 — Tela de gerenciamento de usuários</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>A tabela exibe todos os usuários cadastrados no sistema.</strong></div>
+  <div class="detail">Colunas: Nome, Matrícula, E-mail, Nível de acesso, Status (ativo/inativo) e ações disponíveis.</div>
+</div>
+
+<!-- PASSO 2 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-header-text">
+      <div class="step-title">Cadastre um novo usuário</div>
+      <div class="step-subtitle">Clique em "+ Novo Usuário" para abrir o formulário de cadastro</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Modal de cadastro com campos Nome, Matrícula, CPF, E-mail, Cargo, Nível e Senha ]</div>
+    <div class="figure-caption">Figura 02 — Formulário de cadastro de novo usuário</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Preencha os campos obrigatórios do formulário de cadastro.</strong></div>
+  <div class="detail">Campos obrigatórios: Nome completo, Matrícula (4 dígitos), E-mail corporativo, Cargo e Nível de acesso.</div>
+</div>
+
+<div class="info-box">
+  <div class="info-box-title"><span class="icon"></span> Regras de preenchimento:</div>
+  <ul>
+    <li><strong>Matrícula:</strong> exatamente 4 dígitos numéricos.</li>
+    <li><strong>CPF:</strong> formato 000.000.000-00 (CPF 000.000.000-00 é aceito para casos especiais).</li>
+    <li><strong>Nível:</strong> Usuário · Técnico · Administrador · Desenvolvedor.</li>
+    <li><strong>Senha:</strong> mínimo 10 caracteres, com maiúscula, minúscula, número e caractere especial.</li>
+  </ul>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique em "Salvar" para criar o usuário no sistema.</strong></div>
+  <div class="detail">O usuário receberá um e-mail de boas-vindas com as instruções de primeiro acesso.</div>
+</div>
+
+<!-- PASSO 3 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-header-text">
+      <div class="step-title">Edite um usuário existente</div>
+      <div class="step-subtitle">Localize o usuário na lista e clique no ícone de edição</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Linha da tabela com ícone de lápis (editar) e ícone de lixeira (excluir) à direita ]</div>
+    <div class="figure-caption">Figura 03 — Ações disponíveis por usuário</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique no ícone de lápis (✏) para editar os dados do usuário.</strong></div>
+  <div class="detail">O mesmo formulário de cadastro será exibido com os dados atuais preenchidos. Altere o necessário e salve.</div>
+</div>
+
+<!-- PASSO 4 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">4</div>
+    <div class="step-header-text">
+      <div class="step-title">Ative ou desative um usuário</div>
+      <div class="step-subtitle">Altere o status do usuário sem excluí-lo do sistema</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Toggle de ativo/inativo na coluna Status da tabela de usuários ]</div>
+    <div class="figure-caption">Figura 04 — Controle de status do usuário</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique no toggle de status para ativar ou desativar o usuário.</strong></div>
+  <div class="detail">Usuários inativos não conseguem fazer login, mas seus dados e histórico de chamados são preservados.</div>
+</div>
+
+<div class="warning-box">
+  ⚠ <strong>Atenção ao excluir:</strong> a exclusão de um usuário é permanente. Prefira desativar o usuário em vez de excluir, para preservar o histórico de chamados.
+</div>
+
+<div class="doc-footer">
+  <span>COHAB-MG · Setor de TI · tihelpdesk@cohab.mg.gov.br</span>
+  <span>Página 1 de 1</span>
+</div>
+
+</body>
+</html>

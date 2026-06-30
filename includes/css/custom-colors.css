@@ -1,0 +1,397 @@
+/* Sistema de Personalização Visual GLPI */
+/* Gerencia cores, fontes e tamanhos configuráveis pelo usuário no perfil */
+
+:root {
+    /* Cores padrão (azul) */
+    --custom-primary: #2f86d3;
+    --custom-primary-rgb: 47, 134, 211;
+    --custom-primary-dark: #236db0;
+    --custom-gradient: linear-gradient(135deg, #2f86d3 0%, #5ba4e8 100%);
+    --custom-primary-soft: rgba(47, 134, 211, 0.10);
+    --custom-primary-soft-2: rgba(47, 134, 211, 0.16);
+    --custom-primary-soft-3: rgba(47, 134, 211, 0.22);
+    --custom-primary-border: rgba(47, 134, 211, 0.24);
+    --custom-primary-hover: rgba(47, 134, 211, 0.12);
+    --custom-primary-shadow: rgba(47, 134, 211, 0.18);
+    --custom-primary-text: #236db0;
+
+    /* Fonte padrão (system) */
+    --custom-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+
+    /* Tamanho padrão (medium) */
+    --custom-font-size-base: 14px;
+    --custom-font-size-small: 12px;
+    --custom-font-size-large: 16px;
+    --custom-font-size-heading: 24px;
+    --custom-line-height: 1.5;
+}
+
+/* ========================================
+   PAGE HEADERS - Todos usam cor personalizada
+   ======================================== */
+.page-header {
+    background: var(--custom-gradient) !important;
+    color: white !important;
+}
+
+.page-header h1,
+.page-header h2,
+.page-header h3,
+.page-header p,
+.page-header-content,
+.page-header-content h1,
+.page-header-content h2,
+.page-header-content h3,
+.page-header-content p,
+.page-header-subtitle {
+    color: white !important;
+}
+
+/* ========================================
+   SIDEBAR - Mantém padrão branco/preto
+   APENAS itens ativos/hover usam cor personalizada
+   ======================================== */
+
+/* Item ATIVO usa a cor personalizada - TODAS as variações */
+.sidebar .sidebar-links li.active a,
+.sidebar.fixa .sidebar-links li.active a,
+.sidebar:not(.fixa):hover .sidebar-links li.active a,
+.sidebar-links li.active a {
+    background: var(--custom-primary) !important;
+    color: #ffffff !important;
+}
+
+/* Hover usa a cor personalizada - TODAS as variações */
+.sidebar .sidebar-links li a:hover,
+.sidebar.fixa .sidebar-links li a:hover,
+.sidebar:not(.fixa):hover .sidebar-links li a:hover {
+    background: var(--custom-primary) !important;
+    color: #ffffff !important;
+}
+
+/* User Account - Nome e Cargo do usuário */
+.user-account .user-detail h3 {
+    color: #000000 !important;
+}
+
+.user-account .user-detail span {
+    color: #666666 !important;
+}
+
+/* Submenu expandido - item ativo e hover dentro do submenu */
+.sidebar-links .submenu li.active a,
+.sidebar-links .submenu li a:hover,
+.sidebar:not(.fixa):hover .sidebar-links .submenu li a:hover,
+.sidebar:not(.fixa):hover .sidebar-links .submenu li.active a {
+    background: var(--custom-primary) !important;
+    color: #ffffff !important;
+}
+
+/* ========================================
+   FONTES E TAMANHOS - Aplicação Global
+   ======================================== */
+
+/* Aplicar fonte personalizada em todo o body */
+body {
+    font-family: var(--custom-font-family) !important;
+    font-size: var(--custom-font-size-base) !important;
+    line-height: var(--custom-line-height) !important;
+}
+
+/* Headings mantém proporção relativa */
+h1 { font-size: calc(var(--custom-font-size-heading) * 1.2) !important; }
+h2 { font-size: calc(var(--custom-font-size-heading) * 1.0) !important; }
+h3 { font-size: calc(var(--custom-font-size-heading) * 0.85) !important; }
+h4 { font-size: calc(var(--custom-font-size-base) * 1.15) !important; }
+h5, h6 { font-size: var(--custom-font-size-base) !important; }
+
+/* Texto pequeno */
+small, .text-small { font-size: var(--custom-font-size-small) !important; }
+
+/* Texto grande */
+.text-large { font-size: var(--custom-font-size-large) !important; }
+
+/* Inputs e botões respeitam o tamanho base */
+input, textarea, select, button {
+    font-family: var(--custom-font-family) !important;
+    font-size: var(--custom-font-size-base) !important;
+}
+
+/* Tables */
+table, th, td {
+    font-family: var(--custom-font-family) !important;
+    font-size: var(--custom-font-size-base) !important;
+}
+
+/* Cards e containers */
+.card, .box, .panel {
+    font-family: var(--custom-font-family) !important;
+}
+
+/* Sidebar links */
+.sidebar-links a {
+    font-family: var(--custom-font-family) !important;
+    font-size: var(--custom-font-size-base) !important;
+}
+
+/* ========================================
+   BOTÕES - Cores Personalizadas Globais
+   ======================================== */
+
+/* Botões primários usam gradiente personalizado */
+.btn-primary,
+.btn.btn-primary,
+.btn-bi-primary,
+.btn-export,
+.btn-customize {
+    background: var(--custom-gradient) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.btn-primary:hover,
+.btn.btn-primary:hover,
+.btn-bi-primary:hover,
+.btn-export:hover,
+.btn-customize:hover {
+    filter: brightness(1.05) !important;
+}
+
+/* Botões de download/ação secundária */
+.btn-download,
+.action-button-primary {
+    background: var(--custom-primary) !important;
+    color: white !important;
+}
+
+.btn-download:hover,
+.action-button-primary:hover {
+    background: var(--custom-primary-dark) !important;
+}
+
+/* ========================================
+   BOTÕES DE AÇÃO PRIMÁRIA — admin.php e páginas internas
+   Todos os botões "Novo X", "Salvar", "Confirmar" etc.
+   ======================================== */
+
+/* btn-add-type: "Novo Formulário", "Novo Tipo", etc. */
+.btn-add-type,
+.admin-page .btn-add-type,
+#avisos .btn-add-type {
+    background: var(--custom-gradient) !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-add-type:hover:not(:disabled),
+.admin-page .btn-add-type:hover,
+#avisos .btn-add-type:hover {
+    filter: brightness(1.08) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Botões de ação admin (diff, inventory, manifest, update) */
+.btn-database-diff,
+.btn-database-inventory,
+.btn-manifest-export,
+.btn-system-update {
+    background: var(--custom-gradient) !important;
+    color: white !important;
+    border: none !important;
+}
+
+.btn-database-diff:hover,
+.btn-database-inventory:hover,
+.btn-manifest-export:hover,
+.btn-system-update:hover {
+    filter: brightness(1.08) !important;
+}
+
+/* Modal confirmar (chamados, admin) */
+.btn-modal-confirmar {
+    background: var(--custom-gradient) !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-modal-confirmar:hover {
+    filter: brightness(1.08) !important;
+}
+
+/* Botão Enviar no chat de atualização de chamados */
+.form-chat-atualizacao button[type="submit"] {
+    background: var(--custom-gradient) !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* ========================================
+   CAMADA GLOBAL DE TONS SUAVES
+   Mantém status/alertas semânticos e troca apenas acentos decorativos.
+   ======================================== */
+
+.icon-box,
+.section-icon,
+.page-section-icon,
+.admin-card-icon,
+.admin-section-icon,
+.admin-accordion-icon,
+.admin-subaccordion-icon,
+.kb-admin-icon,
+.kb-section-icon,
+.kb-app-icon,
+.kb-category-icon,
+.kb-article-icon,
+.stat-icon,
+.metric-icon,
+.summary-icon,
+.toolbar-icon,
+.form-icon,
+.field-icon,
+.card-icon,
+.panel-icon,
+.module-icon,
+.calendar-stat-icon,
+.technical-register-icon,
+.dynamic-form-icon,
+.system-card-icon,
+.profile-option-icon,
+.accessibility-icon,
+.btn-icon-soft {
+    background: var(--custom-primary-soft, #eef6ff) !important;
+    color: var(--custom-primary, #2f86d3) !important;
+    border-color: var(--custom-primary-border, #bfdbfe) !important;
+}
+
+.icon-box:hover,
+.section-icon:hover,
+.admin-card:hover .admin-card-icon,
+.kb-card:hover .kb-article-icon,
+.profile-option-card:hover .profile-option-icon,
+.soft-accent-hover:hover {
+    background: var(--custom-primary-soft-2, #dbeafe) !important;
+}
+
+.soft-accent,
+.accent-soft,
+.info-soft,
+.filter-pill,
+.detail-pill,
+.meta-pill,
+.module-detail-pill,
+.form-chip,
+.kb-chip,
+.admin-chip,
+.badge-soft-primary,
+.pill-primary,
+.tag-primary {
+    background: var(--custom-primary-soft, #eef6ff) !important;
+    color: var(--custom-primary-text, #236db0) !important;
+    border-color: var(--custom-primary-border, #bfdbfe) !important;
+}
+
+.soft-accent-panel,
+.accent-panel,
+.admin-inline-panel,
+.kb-inline-panel,
+.form-inline-panel,
+.technical-inline-panel,
+.alert-info,
+.info-alert,
+.instruction-box,
+.instructions-box,
+.upload-dropzone,
+.file-upload,
+.file-upload-zone,
+.step-item,
+.module-card,
+.backup-item,
+.backup-list-item,
+.qr-image-wrap,
+.hero-badge,
+.hero-meta-item,
+.mini-chip,
+.tip-card {
+    background: var(--custom-primary-soft, #eef6ff) !important;
+    border-color: var(--custom-primary-border, #bfdbfe) !important;
+}
+
+.alert-info,
+.info-alert,
+.instruction-box,
+.instructions-box {
+    border-left-color: var(--custom-primary, #2f86d3) !important;
+}
+
+.alert-info .material-icons,
+.info-alert .material-icons,
+.instruction-box .material-icons,
+.instructions-box .material-icons {
+    color: var(--custom-primary, #2f86d3) !important;
+}
+
+.step-item.active,
+.module-card.selected,
+.upload-dropzone:hover,
+.upload-dropzone:focus,
+.upload-dropzone.is-dragover,
+.file-upload:hover,
+.file-upload-zone:hover {
+    background: var(--custom-primary-soft-2, #dbeafe) !important;
+    border-color: var(--custom-primary, #2f86d3) !important;
+}
+
+.step-number,
+.stat-badge.new,
+.badge-info,
+.chip-info {
+    background: var(--custom-primary-soft-2, #dbeafe) !important;
+    color: var(--custom-primary-text, #236db0) !important;
+    border-color: var(--custom-primary-border, #bfdbfe) !important;
+}
+
+.step-item.active .step-number {
+    background: var(--custom-primary, #2f86d3) !important;
+    color: #ffffff !important;
+}
+
+.step-item.completed .step-number {
+    background: #10b981 !important;
+    color: #ffffff !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus,
+.admin-input:focus,
+.kb-input:focus {
+    border-color: var(--custom-primary, #2f86d3) !important;
+    box-shadow: 0 0 0 3px var(--custom-primary-hover, rgba(47, 134, 211, 0.12)) !important;
+}
+
+.custom-primary-text,
+.link-primary,
+.accent-link {
+    color: var(--custom-primary, #2f86d3) !important;
+}
+
+.form-chat-atualizacao button[type="submit"]:hover {
+    filter: brightness(1.08) !important;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Card selecionado no painel admin */
+.admin-grid .card.selected {
+    background: var(--custom-primary) !important;
+    color: white !important;
+}
+
+/* Chip hover (seletor de ícones) */
+.chip:hover {
+    background: var(--custom-primary) !important;
+    border-color: var(--custom-primary) !important;
+    color: white !important;
+}

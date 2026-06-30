@@ -1,0 +1,307 @@
+/* === base/a11y.css ============================================
+   Modo Alto Contraste — extraído de app.css em 17/06/2026.
+   ============================================================ */
+
+/* ===== ACESSIBILIDADE ===== */
+html[data-a11y="high-contrast"] body {
+    background: #000 !important;
+    color: #fff !important;
+    filter: none !important;
+}
+
+html[data-a11y="high-contrast"] a,
+html[data-a11y="high-contrast"] .link {
+    color: #ffeb3b !important;
+}
+
+html[data-a11y="high-contrast"] input,
+html[data-a11y="high-contrast"] select,
+html[data-a11y="high-contrast"] textarea,
+html[data-a11y="high-contrast"] button,
+html[data-a11y="high-contrast"] main,
+html[data-a11y="high-contrast"] aside,
+html[data-a11y="high-contrast"] section,
+html[data-a11y="high-contrast"] article,
+html[data-a11y="high-contrast"] table,
+html[data-a11y="high-contrast"] thead,
+html[data-a11y="high-contrast"] tbody,
+html[data-a11y="high-contrast"] tr,
+html[data-a11y="high-contrast"] th,
+html[data-a11y="high-contrast"] td,
+html[data-a11y="high-contrast"] .page-center,
+html[data-a11y="high-contrast"] .login-container,
+html[data-a11y="high-contrast"] .login-img,
+html[data-a11y="high-contrast"] .login-form,
+html[data-a11y="high-contrast"] .app-footer,
+html[data-a11y="high-contrast"] .footer-container,
+html[data-a11y="high-contrast"] .card,
+html[data-a11y="high-contrast"] .modal-content,
+html[data-a11y="high-contrast"] .content-section.active,
+html[data-a11y="high-contrast"] .form-container,
+html[data-a11y="high-contrast"] .profile-card,
+html[data-a11y="high-contrast"] .analytics-card,
+html[data-a11y="high-contrast"] .admin-card,
+html[data-a11y="high-contrast"] .hero-card,
+html[data-a11y="high-contrast"] .stat-card,
+html[data-a11y="high-contrast"] .account-box,
+html[data-a11y="high-contrast"] .tip-card,
+html[data-a11y="high-contrast"] .sidebar,
+html[data-a11y="high-contrast"] .produto-card,
+html[data-a11y="high-contrast"] .produto-card.selected,
+html[data-a11y="high-contrast"] .etapa-texto,
+html[data-a11y="high-contrast"] .form-row,
+html[data-a11y="high-contrast"] .ticket-row,
+html[data-a11y="high-contrast"] .tickets-section,
+html[data-a11y="high-contrast"] .kb-drawer,
+html[data-a11y="high-contrast"] .kb-drawer-header,
+html[data-a11y="high-contrast"] .kb-drawer-content,
+html[data-a11y="high-contrast"] .kb-shell,
+html[data-a11y="high-contrast"] .article-shell {
+    background-color: #000 !important;
+    color: #fff !important;
+    border-color: #fff !important;
+    box-shadow: none !important;
+}
+
+html[data-a11y="high-contrast"] *,
+html[data-a11y="high-contrast"] h1,
+html[data-a11y="high-contrast"] h2,
+html[data-a11y="high-contrast"] h3,
+html[data-a11y="high-contrast"] h4,
+html[data-a11y="high-contrast"] p,
+html[data-a11y="high-contrast"] span,
+html[data-a11y="high-contrast"] label,
+html[data-a11y="high-contrast"] small,
+html[data-a11y="high-contrast"] strong {
+    color: #fff !important;
+}
+
+html[data-a11y="high-contrast"] .btn,
+html[data-a11y="high-contrast"] .button,
+html[data-a11y="high-contrast"] .btn-voltar,
+html[data-a11y="high-contrast"] .btn-proximo,
+html[data-a11y="high-contrast"] .btn-primary,
+html[data-a11y="high-contrast"] button[type="submit"],
+html[data-a11y="high-contrast"] .profile-back,
+html[data-a11y="high-contrast"] .analytics-back,
+html[data-a11y="high-contrast"] .admin-back-button,
+html[data-a11y="high-contrast"] .kb-back-button,
+html[data-a11y="high-contrast"] .article-back {
+    background: #000 !important;
+    color: #fff !important;
+    border: 2px solid #fff !important;
+    box-shadow: none !important;
+}
+
+html[data-a11y="high-contrast"] a,
+html[data-a11y="high-contrast"] a *,
+html[data-a11y="high-contrast"] .sidebar a:hover,
+html[data-a11y="high-contrast"] .sidebar li.active > a,
+html[data-a11y="high-contrast"] .produto-card.selected *,
+html[data-a11y="high-contrast"] .btn-primary *,
+html[data-a11y="high-contrast"] button[type="submit"] * {
+    color: #ffeb3b !important;
+}
+
+html[data-a11y="high-contrast"] .produto-card.selected,
+html[data-a11y="high-contrast"] .ticket-row.selected,
+html[data-a11y="high-contrast"] .sidebar li.active > a {
+    border-color: #ffeb3b !important;
+    outline: 3px solid #ffeb3b !important;
+}
+
+html[data-a11y="protanopia"] body {
+    background: linear-gradient(180deg, #f7fbff 0%, #edf4ff 100%) !important;
+}
+
+html[data-a11y="deuteranopia"] body {
+    background: linear-gradient(180deg, #f7fbff 0%, #eef6fb 100%) !important;
+}
+
+html[data-a11y="tritanopia"] body {
+    background: linear-gradient(180deg, #f9fbff 0%, #f2f4f8 100%) !important;
+}
+
+html[data-a11y="protanopia"] {
+    --primary: #005fcc;
+    --secondary: #6b7280;
+    --success: #007a7a;
+    --danger: #8a3ffc;
+    --warning: #b85c00;
+    --primary-color: #005fcc;
+    --secondary-color: #6b7280;
+    --success-color: #007a7a;
+    --danger-color: #8a3ffc;
+    --warning-color: #b85c00;
+}
+
+html[data-a11y="protanopia"] .hero-card,
+html[data-a11y="protanopia"] .card,
+html[data-a11y="protanopia"] .panel,
+html[data-a11y="protanopia"] .stat-card,
+html[data-a11y="protanopia"] .admin-card,
+html[data-a11y="protanopia"] .analytics-card,
+html[data-a11y="protanopia"] .profile-card,
+html[data-a11y="protanopia"] .users-card,
+html[data-a11y="protanopia"] .notify-card,
+html[data-a11y="protanopia"] .kb-card,
+html[data-a11y="protanopia"] .produto-card,
+html[data-a11y="protanopia"] .ticket-row,
+html[data-a11y="protanopia"] .sidebar {
+    border-color: #005fcc !important;
+}
+
+html[data-a11y="deuteranopia"] {
+    --primary: #005fcc;
+    --secondary: #64748b;
+    --success: #006d8f;
+    --danger: #9f2f5f;
+    --warning: #b85c00;
+    --primary-color: #005fcc;
+    --secondary-color: #64748b;
+    --success-color: #006d8f;
+    --danger-color: #9f2f5f;
+    --warning-color: #b85c00;
+}
+
+html[data-a11y="deuteranopia"] .hero-card,
+html[data-a11y="deuteranopia"] .card,
+html[data-a11y="deuteranopia"] .panel,
+html[data-a11y="deuteranopia"] .stat-card,
+html[data-a11y="deuteranopia"] .admin-card,
+html[data-a11y="deuteranopia"] .analytics-card,
+html[data-a11y="deuteranopia"] .profile-card,
+html[data-a11y="deuteranopia"] .users-card,
+html[data-a11y="deuteranopia"] .notify-card,
+html[data-a11y="deuteranopia"] .kb-card,
+html[data-a11y="deuteranopia"] .produto-card,
+html[data-a11y="deuteranopia"] .ticket-row,
+html[data-a11y="deuteranopia"] .sidebar {
+    border-color: #006d8f !important;
+}
+
+html[data-a11y="tritanopia"] {
+    --primary: #005a9c;
+    --secondary: #5b6170;
+    --success: #007a5a;
+    --danger: #b0004b;
+    --warning: #8a6500;
+    --primary-color: #005a9c;
+    --secondary-color: #5b6170;
+    --success-color: #007a5a;
+    --danger-color: #b0004b;
+    --warning-color: #8a6500;
+}
+
+html[data-a11y="tritanopia"] .hero-card,
+html[data-a11y="tritanopia"] .card,
+html[data-a11y="tritanopia"] .panel,
+html[data-a11y="tritanopia"] .stat-card,
+html[data-a11y="tritanopia"] .admin-card,
+html[data-a11y="tritanopia"] .analytics-card,
+html[data-a11y="tritanopia"] .profile-card,
+html[data-a11y="tritanopia"] .users-card,
+html[data-a11y="tritanopia"] .notify-card,
+html[data-a11y="tritanopia"] .kb-card,
+html[data-a11y="tritanopia"] .produto-card,
+html[data-a11y="tritanopia"] .ticket-row,
+html[data-a11y="tritanopia"] .sidebar {
+    border-color: #005a9c !important;
+}
+
+html[data-a11y="protanopia"] .btn-primary,
+html[data-a11y="protanopia"] .btn-proximo,
+html[data-a11y="protanopia"] button[type="submit"],
+html[data-a11y="protanopia"] .sidebar li.active > a,
+html[data-a11y="protanopia"] .produto-card.selected,
+html[data-a11y="protanopia"] .theme-toggle,
+html[data-a11y="protanopia"] .a11y-toggle {
+    background: #005fcc !important;
+    border-color: #005fcc !important;
+    color: #ffffff !important;
+}
+
+html[data-a11y="deuteranopia"] .btn-primary,
+html[data-a11y="deuteranopia"] .btn-proximo,
+html[data-a11y="deuteranopia"] button[type="submit"],
+html[data-a11y="deuteranopia"] .sidebar li.active > a,
+html[data-a11y="deuteranopia"] .produto-card.selected,
+html[data-a11y="deuteranopia"] .theme-toggle,
+html[data-a11y="deuteranopia"] .a11y-toggle {
+    background: #005fcc !important;
+    border-color: #005fcc !important;
+    color: #ffffff !important;
+}
+
+html[data-a11y="tritanopia"] .btn-primary,
+html[data-a11y="tritanopia"] .btn-proximo,
+html[data-a11y="tritanopia"] button[type="submit"],
+html[data-a11y="tritanopia"] .sidebar li.active > a,
+html[data-a11y="tritanopia"] .produto-card.selected,
+html[data-a11y="tritanopia"] .theme-toggle,
+html[data-a11y="tritanopia"] .a11y-toggle {
+    background: #005a9c !important;
+    border-color: #005a9c !important;
+    color: #ffffff !important;
+}
+
+html[data-a11y="protanopia"] .produto-card:hover,
+html[data-a11y="protanopia"] .ticket-row:hover,
+html[data-a11y="protanopia"] .card:hover {
+    border-color: #8a3ffc !important;
+}
+
+html[data-a11y="deuteranopia"] .produto-card:hover,
+html[data-a11y="deuteranopia"] .ticket-row:hover,
+html[data-a11y="deuteranopia"] .card:hover {
+    border-color: #9f2f5f !important;
+}
+
+html[data-a11y="tritanopia"] .produto-card:hover,
+html[data-a11y="tritanopia"] .ticket-row:hover,
+html[data-a11y="tritanopia"] .card:hover {
+    border-color: #b0004b !important;
+}
+
+html[data-a11y] .a11y-widget,
+html[data-a11y] .theme-toggle {
+    filter: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+html[data-a11y] .theme-toggle {
+    opacity: 1 !important;
+}
+
+html[data-a11y] body > .a11y-widget {
+    position: fixed !important;
+    right: 0 !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) translateX(14px) !important;
+    z-index: 99999 !important;
+}
+
+html[data-a11y] body > .a11y-widget:hover,
+html[data-a11y] body > .a11y-widget:focus-within,
+html[data-a11y] body > .a11y-widget.panel-open,
+html[data-a11y] body > .a11y-widget:has(.a11y-panel.open) {
+    transform: translateY(-50%) translateX(0) !important;
+}
+
+html[data-a11y] .theme-toggle {
+    z-index: 99990 !important;
+}
+
+html[data-a11y] .a11y-panel.open {
+    display: flex !important;
+}
+
+html[data-a11y] .content-section.active,
+html[data-a11y] .tab-content.active,
+html[data-a11y] .etapa.ativa {
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Índice de Procedimentos — GLPI</title>
+<link rel="stylesheet" href="_template.css">
+<style>
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .index-card {
+    border: 1.5px solid #c8d9ed;
+    border-left: 5px solid #1e2d4a;
+    border-radius: 6px;
+    padding: 14px 16px;
+    background: #f8fbff;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: box-shadow 0.15s;
+  }
+  .index-card:hover { box-shadow: 0 2px 10px rgba(30,45,74,0.15); background: #edf4ff; }
+  .index-card .card-num { font-size: 9pt; color: #7a9abf; font-weight: 700; margin-bottom: 3px; }
+  .index-card .card-title { font-size: 12pt; font-weight: 700; color: #1e2d4a; margin-bottom: 3px; }
+  .index-card .card-desc { font-size: 9pt; color: #556; }
+  .index-card .card-badge {
+    display: inline-block;
+    background: #1e2d4a;
+    color: #fff;
+    font-size: 7.5pt;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-bottom: 7px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .section-title { font-size: 11pt; font-weight: 700; color: #1e2d4a; margin: 24px 0 8px; border-bottom: 2px solid #dde9f5; padding-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-header-badge">GLPI<br>ÍNDICE</div>
+  <div class="doc-header-content">
+    <h1>Procedimentos Operacionais — GLPI</h1>
+    <div class="subtitle">Índice Geral — COHAB-MG · TI</div>
+    <div class="url">https://ti.cohab.mg.gov.br/glpi/Index.php</div>
+  </div>
+</div>
+
+<div class="before-start">
+  <div class="before-start-title"><span class="icon"></span> Sobre este índice:</div>
+  <p>Este documento lista todos os procedimentos operacionais do sistema GLPI da COHAB-MG. Clique em qualquer item para abrir o procedimento correspondente. Para imprimir como PDF, abra o documento desejado e use <strong>Ctrl+P → Salvar como PDF</strong>.</p>
+</div>
+
+<div class="section-title">Acesso ao Sistema</div>
+<div class="index-grid">
+  <a class="index-card" href="01_login.html">
+    <div class="card-badge">Acesso</div>
+    <div class="card-num">Procedimento 01</div>
+    <div class="card-title">Login ao Sistema</div>
+    <div class="card-desc">Como acessar o GLPI com usuário e senha.</div>
+  </a>
+  <a class="index-card" href="../../../redefinir_senha.php" target="_blank" style="border-left-color:#3a78c9;">
+    <div class="card-badge" style="background:#3a78c9;">Segurança</div>
+    <div class="card-num">Procedimento — Senha</div>
+    <div class="card-title">Alteração de Senha</div>
+    <div class="card-desc">Recuperação e redefinição de senha via e-mail. (ver PDF oficial)</div>
+  </a>
+</div>
+
+<div class="section-title">Chamados</div>
+<div class="index-grid">
+  <a class="index-card" href="02_abertura_chamado.html">
+    <div class="card-badge">Chamados</div>
+    <div class="card-num">Procedimento 02</div>
+    <div class="card-title">Abertura de Chamado</div>
+    <div class="card-desc">Como abrir uma nova solicitação de suporte de TI.</div>
+  </a>
+  <a class="index-card" href="03_acompanhamento_chamados.html">
+    <div class="card-badge">Chamados</div>
+    <div class="card-num">Procedimento 03</div>
+    <div class="card-title">Acompanhamento de Chamados</div>
+    <div class="card-desc">Como visualizar e acompanhar o andamento das suas solicitações.</div>
+  </a>
+</div>
+
+<div class="section-title">Recursos do Usuário</div>
+<div class="index-grid">
+  <a class="index-card" href="04_base_conhecimento.html">
+    <div class="card-badge">Conhecimento</div>
+    <div class="card-num">Procedimento 04</div>
+    <div class="card-title">Base de Conhecimento</div>
+    <div class="card-desc">Como pesquisar artigos e tutoriais de TI da COHAB-MG.</div>
+  </a>
+  <a class="index-card" href="05_perfil_usuario.html">
+    <div class="card-badge">Perfil</div>
+    <div class="card-num">Procedimento 05</div>
+    <div class="card-title">Perfil do Usuário</div>
+    <div class="card-desc">Como atualizar seus dados pessoais e foto de perfil.</div>
+  </a>
+</div>
+
+<div class="section-title">Painel Administrativo (Restrito — TI)</div>
+<div class="index-grid">
+  <a class="index-card" href="06_admin_usuarios.html">
+    <div class="card-badge">Admin</div>
+    <div class="card-num">Procedimento 06</div>
+    <div class="card-title">Gerenciar Usuários</div>
+    <div class="card-desc">Como criar, editar, ativar e desativar usuários do sistema.</div>
+  </a>
+  <a class="index-card" href="07_admin_tipos_chamado.html">
+    <div class="card-badge">Admin</div>
+    <div class="card-num">Procedimento 07</div>
+    <div class="card-title">Tipos de Chamado</div>
+    <div class="card-desc">Como cadastrar e gerenciar tipos e motivos de chamado.</div>
+  </a>
+  <a class="index-card" href="08_admin_atribuir_chamado.html">
+    <div class="card-badge">Admin</div>
+    <div class="card-num">Procedimento 08</div>
+    <div class="card-title">Atribuição de Chamados</div>
+    <div class="card-desc">Como designar técnicos responsáveis por chamados abertos.</div>
+  </a>
+  <a class="index-card" href="09_admin_avisos.html">
+    <div class="card-badge">Admin</div>
+    <div class="card-num">Procedimento 09</div>
+    <div class="card-title">Avisos e Anúncios</div>
+    <div class="card-desc">Como criar e gerenciar comunicados exibidos no sistema.</div>
+  </a>
+  <a class="index-card" href="10_admin_sla.html">
+    <div class="card-badge">Admin</div>
+    <div class="card-num">Procedimento 10</div>
+    <div class="card-title">Configuração de SLA</div>
+    <div class="card-desc">Como definir prazos de atendimento por nível de urgência.</div>
+  </a>
+  <a class="index-card" href="11_admin_formularios.html">
+    <div class="card-badge">Admin</div>
+    <div class="card-num">Procedimento 11</div>
+    <div class="card-title">Formulários Dinâmicos</div>
+    <div class="card-desc">Como criar campos extras no fluxo de abertura de chamado.</div>
+  </a>
+  <a class="index-card" href="12_analitico.html">
+    <div class="card-badge">Analítico</div>
+    <div class="card-num">Procedimento 12</div>
+    <div class="card-title">Analítico e Relatórios</div>
+    <div class="card-desc">Como visualizar indicadores e exportar relatórios de atendimento.</div>
+  </a>
+</div>
+
+<div class="doc-footer">
+  <span>COHAB-MG · Setor de TI · tihelpdesk@cohab.mg.gov.br</span>
+  <span>Última atualização: Junho/2026</span>
+</div>
+
+</body>
+</html>

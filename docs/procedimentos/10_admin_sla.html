@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — SLA — GLPI</title>
+<link rel="stylesheet" href="_template.css">
+</head>
+<body>
+
+<div class="doc-header">
+  <div class="doc-header-badge">GLPI<br>ADMIN<br>SLA</div>
+  <div class="doc-header-content">
+    <h1>Configuração de SLA — GLPI</h1>
+    <div class="subtitle">Procedimento Administrativo — COHAB-MG · TI</div>
+    <div class="url">https://ti.cohab.mg.gov.br/glpi/admin.php → Chamados → SLA</div>
+  </div>
+</div>
+
+<div class="before-start">
+  <div class="before-start-title"><span class="icon"></span> Antes de começar:</div>
+  <p>Acesso restrito a usuários com nível <strong>Administrador</strong> ou superior.</p>
+  <p>O SLA (Service Level Agreement) define os prazos máximos de atendimento para cada nível de urgência.</p>
+</div>
+
+<!-- PASSO 1 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">1</div>
+    <div class="step-header-text">
+      <div class="step-title">Acesse as Regras de SLA</div>
+      <div class="step-subtitle">Painel Admin → aba "Chamados" → subtab "SLA"</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Tela de SLA com tabela de regras: Urgência, Prazo em horas e ações ]</div>
+    <div class="figure-caption">Figura 01 — Tabela de regras de SLA</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>A tabela lista as regras de prazo para cada nível de urgência cadastrado.</strong></div>
+  <div class="detail">Cada regra associa um nível de urgência (Baixa, Média, Alta, Crítica) a um prazo em horas.</div>
+</div>
+
+<!-- PASSO 2 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">2</div>
+    <div class="step-header-text">
+      <div class="step-title">Cadastre ou edite uma regra de SLA</div>
+      <div class="step-subtitle">Clique em "+ Nova Regra" ou no ícone de edição de uma regra existente</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Modal de cadastro de regra SLA com campos Urgência (select) e Prazo em horas ]</div>
+    <div class="figure-caption">Figura 02 — Formulário de regra de SLA</div>
+  </div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Urgência":</strong> selecione o nível de urgência ao qual a regra se aplica.</div>
+  <div class="detail">Opções: Baixa · Média · Alta · Crítica. Cada nível deve ter sua própria regra.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Campo "Prazo (horas)":</strong> informe o número máximo de horas para atendimento.</div>
+  <div class="detail">Exemplo: Baixa = 72h · Média = 24h · Alta = 8h · Crítica = 2h.</div>
+</div>
+
+<div class="instruction">
+  <div class="arrow">→ <strong>Clique em "Salvar" para aplicar a regra.</strong></div>
+  <div class="detail">A regra entrará em vigor para todos os chamados abertos a partir deste momento.</div>
+</div>
+
+<!-- PASSO 3 -->
+<div class="step">
+  <div class="step-header">
+    <div class="step-number">3</div>
+    <div class="step-header-text">
+      <div class="step-title">Monitore chamados com SLA crítico</div>
+      <div class="step-subtitle">Identifique chamados com prazo próximo do vencimento</div>
+    </div>
+  </div>
+  <div class="figure-box">
+    <div class="figure-placeholder">[ Figura: Tabela de chamados com indicador visual de SLA (verde = ok, amarelo = atenção, vermelho = vencido) ]</div>
+    <div class="figure-caption">Figura 03 — Indicadores de SLA nos chamados</div>
+  </div>
+</div>
+
+<div class="info-box">
+  <div class="info-box-title"><span class="icon"></span> Indicadores visuais de SLA:</div>
+  <ul>
+    <li><strong>Verde</strong> — dentro do prazo, sem urgência.</li>
+    <li><strong>Amarelo</strong> — prazo próximo do vencimento (menos de 25% do tempo restante).</li>
+    <li><strong>Vermelho</strong> — prazo vencido. Ação imediata necessária.</li>
+  </ul>
+</div>
+
+<div class="warning-box">
+  ⚠ <strong>Atenção:</strong> chamados com SLA vencido impactam os indicadores de desempenho do setor de TI. Priorize o atendimento de chamados em vermelho.
+</div>
+
+<div class="doc-footer">
+  <span>COHAB-MG · Setor de TI · tihelpdesk@cohab.mg.gov.br</span>
+  <span>Página 1 de 1</span>
+</div>
+
+</body>
+</html>

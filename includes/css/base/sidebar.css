@@ -1,0 +1,261 @@
+/* === base/sidebar.css =========================================
+   Sidebar global (.sidebar, #sidebar-toggle, .sidebar-links, etc)
+   Extraído de app.css em 17/06/2026.
+   ============================================================ */
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 85px;
+    display: flex;
+    overflow-x: hidden;
+    flex-direction: column;
+    background: #ffffff;
+    padding: 25px 20px;
+    transition: all 0.4s ease;
+    z-index: 999;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+.sidebar.fixa { width: 260px; }
+.sidebar:not(.fixa):hover { width: 260px; }
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.sidebar-header .sidebar-logo-wrap {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--custom-primary, #2f86d3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden;
+}
+.sidebar-header .sidebar-logo-wrap img {
+    width: 42px; height: 42px; border-radius: 50%;
+    mix-blend-mode: luminosity;
+    opacity: 0.92;
+}
+
+.sidebar-header h2 {
+    color: #000000;
+    font-size: 1.55rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 23px;
+}
+
+.sidebar-links {
+    list-style: none;
+    margin-top: 20px;
+    height: 80%;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.sidebar-links::-webkit-scrollbar { display: none; }
+
+.sidebar .sidebar-links li a,
+.sidebar.fixa .sidebar-links li a,
+.sidebar:not(.fixa):hover .sidebar-links li a {
+    display: flex;
+    align-items: center;
+    gap: 0 20px;
+    color: #000000;
+    font-weight: 100;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    padding: 14px 12px;
+    margin: 2px 4px;          /* respiro lateral */
+    text-decoration: none;
+    border-radius: 10px;       /* arredondamento padrão (antes era só no hover/active) */
+    transition: background 0.15s, color 0.23s;
+}
+
+/* Hover e Active — herda border-radius da regra base; só ajusta cor */
+.sidebar .sidebar-links li a:hover,
+.sidebar .sidebar-links li.active a {
+    color: #ffffff;
+    border-radius: 10px;
+}
+
+.sidebar-links h4 {
+    color: #000000;
+    font-weight: 500;
+    white-space: nowrap;
+    margin: 10px 0;
+    position: relative;
+}
+
+.sidebar-links h4 span { opacity: 0; }
+
+.sidebar:hover .sidebar-links h4 span,
+.sidebar.fixa .sidebar-links h4 span { opacity: 1; }
+
+.sidebar-links .menu-separator {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--custom-primary, #2f86d3);
+    transform: translateY(-50%) scaleX(1);
+    transform-origin: right;
+    transition: transform 0.3s ease;
+    transition-delay: 0.2s;
+}
+
+.sidebar:hover .sidebar-links .menu-separator,
+.sidebar.fixa .sidebar-links .menu-separator {
+    transition-delay: 0s;
+    transform: translateY(-50%) scaleX(0);
+}
+
+/* Submenu */
+.sidebar-links .has-submenu > a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0 20px;
+    cursor: pointer;
+}
+
+.sidebar-links .submenu-caret {
+    margin-left: auto;
+    font-size: 1em;
+    transition: transform .2s;
+    color: #000000;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-links .has-submenu.open > a .submenu-caret {
+    transform: rotate(180deg);
+}
+
+.sidebar-links .submenu {
+    display: block;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition:
+        max-height 0.35s cubic-bezier(.4,0,.2,1),
+        opacity 0.25s linear,
+        transform 0.35s;
+    transform: translateY(-16px);
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--custom-primary-soft, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.10));
+    border-radius: 0 0 4px 4px;
+    pointer-events: none;
+}
+
+.sidebar-links .has-submenu.open > .submenu {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.sidebar-links .submenu li a {
+    display: flex;
+    align-items: center;
+    gap: 0 12px;
+    padding: 11px 20px 11px 38px;
+    color: #000000;
+    background: none;
+    font-size: 0.96em;
+    border-radius: 4px;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.23s;
+}
+
+/* Submenu e outros hovers - removido (controlado por custom-colors.css) */
+.sidebar-links .submenu li a:hover,
+.sidebar-links .submenu li.active a {
+    color: #fff !important;
+}
+
+.sidebar-links li.active a,
+.sidebar:not(.fixa):hover .sidebar-links li.active a {
+    color: #fff !important;
+}
+
+.sidebar-links li a:hover,
+.sidebar.fixa .sidebar-links li a:hover,
+.sidebar:not(.fixa):hover .sidebar-links li a:hover {
+    color: #fff !important;
+    border-radius: 4px;
+}
+
+/* User account (rodapé da sidebar) — bloco destacado com fundo soft + padding generoso */
+.user-account {
+    margin-top: auto;
+    padding: 16px 14px;
+    margin-left: 0;
+    border-radius: 12px;
+    background: var(--custom-primary-soft, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.10));
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    color: #162d2c;
+    gap: 12px;
+}
+
+.user-profile img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    flex-shrink: 0;
+}
+
+.user-profile h3 {
+    font-size: 0.85rem !important;
+    font-weight: 700;
+    margin: 0 0 2px;
+}
+
+.user-profile span {
+    font-size: 0.68rem !important;
+    font-weight: 500;
+}
+
+.user-detail {
+    margin-left: 10px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+/* Sidebar toggle */
+#sidebar-toggle {
+    position: fixed;
+    left: 65px;
+    top: 32px;
+    z-index: 1000;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px #0001;
+    border: none;
+    cursor: pointer;
+    transition: left 0.4s;
+    font-size: 2rem;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#sidebar-toggle.expanded { left: 240px; }
+

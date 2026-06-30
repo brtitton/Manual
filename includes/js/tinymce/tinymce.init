@@ -1,0 +1,15 @@
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    tinymce.init({
+        selector: '#conteudo',
+        height: 360,
+        menubar: false,
+        branding: false,
+        promotion: false,
+        license_key: 'gpl',
+        plugins: 'lists link image table code autoresize',
+        toolbar: 'undo redo | blocks | bold italic underline | bullist numlist | link table | code',
+        content_style: 'body { font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6; }'
+    });
+});
+</script>

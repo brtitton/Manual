@@ -1,0 +1,51 @@
+/* ================================================================
+ * app.css — Manifesto CSS global GLPI
+ * Objetivo: carregar base, componentes comuns e estilos de pagina
+ * sem concentrar tudo em um unico arquivo gigante.
+ * ================================================================ */
+
+/* Fontes e icones globais */
+@import url('material-icons-local.css');
+@import url('material-symbols-local.css');
+
+/* Base global */
+@import url('base/layout.css');
+
+/* Componentes compartilhados globais */
+@import url('components/common.css');
+
+/* Tema e acessibilidade */
+@import url('base/theme-core.css');
+@import url('base/a11y.css');
+@import url('base/ui-global.css');
+
+/* Componentes de estrutura */
+@import url('page-header.css');
+@import url('components/theme-widget.css');
+
+/* Pagina inicial */
+@import url('pages/home.css');
+
+/* Notificacoes e sidebar legada compartilhada */
+@import url('base/legacy-notify-base.css');
+@import url('base/sidebar.css');
+@import url('components/notifications-list.css');
+@import url('components/notifications-modal.css');
+
+/* Paginas */
+@import url('pages/admin.css');
+@import url('pages/analytics.css');
+@import url('pages/chamados.css');
+@import url('pages/users.css');
+@import url('pages/profile.css');
+@import url('pages/modais-personalizacao.css');
+@import url('pages/personalizacao.css');
+@import url('pages/openticket.css');
+@import url('pages/openticket-v2.css');
+@import url('pages/kb-admin.css');
+@import url('pages/kb-v2.css');
+@import url('pages/chamados-v2.css');
+@import url('pages/chamados-v2-detalhe.css');
+
+/* Tema escuro deve vir por ultimo para cobrir estilos claros das paginas */
+@import url('theme-dark.css');

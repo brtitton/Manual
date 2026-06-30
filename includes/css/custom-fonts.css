@@ -1,0 +1,94 @@
+/* ===================================================================
+ * Fontes locais do projeto GLPI — 100% offline, sem CDN externo.
+ * Premissa: feedback_no_external_cdn — nunca usar gstatic/CDN.
+ * Arquivos físicos em: includes/webfonts/
+ * =================================================================== */
+
+/* Roboto */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Roboto'), local('Roboto-Regular'),
+         url('../webfonts/Roboto-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Open Sans */
+@font-face {
+    font-family: 'Open Sans';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Open Sans'), local('OpenSans-Regular'),
+         url('../webfonts/OpenSans-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Montserrat */
+@font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Montserrat'), local('Montserrat-Regular'),
+         url('../webfonts/Montserrat-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Nunito */
+@font-face {
+    font-family: 'Nunito';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Nunito'), local('Nunito-Regular'),
+         url('../webfonts/Nunito-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Poppins (Regular/Medium/SemiBold/Bold) */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Poppins'), local('Poppins-Regular'),
+         url('../webfonts/Poppins-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    src: local('Poppins Medium'), local('Poppins-Medium'),
+         url('../webfonts/Poppins-Medium.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    src: local('Poppins SemiBold'), local('Poppins-SemiBold'),
+         url('../webfonts/Poppins-SemiBold.ttf') format('truetype');
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    src: local('Poppins Bold'), local('Poppins-Bold'),
+         url('../webfonts/Poppins-Bold.ttf') format('truetype');
+    font-display: swap;
+}
+
+/*
+ * NOTAS:
+ * - Lato e Inter foram REMOVIDAS do projeto em 2026-06-10.
+ *   Arquivos .ttf não foram obtidos por mudança de versão nas URLs
+ *   originais do gstatic (v23/v12 → 404). Reintroduzir requer colocar
+ *   Lato-Regular.ttf e Inter-Regular.ttf em includes/webfonts/ e
+ *   reverter os seletores em:
+ *     - profile.php (botões font-card)
+ *     - includes/js/custom-colors.js (fontSchemes)
+ *     - includes/js/modals-personalizacao.js (fonts array + map)
+ *     - includes/js/personalizacao.js (fontLabels)
+ *     - includes/js/profile-customization.js (fontLabels)
+ *     - includes/js/preset-themes.js (themes que usavam 'inter'/'lato')
+ */

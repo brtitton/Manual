@@ -1,0 +1,540 @@
+/* === pages/chamados-v2.css ==========================================
+   PAGINA: CHAMADOS V2 — Lista e dashboard V2
+   Extraído de app.css em 17/06/2026.
+   ============================================================ */
+
+
+ * PAGINA: CHAMADOS V2 — Lista e dashboard V2
+ * Fonte: includes/css/chamados_v2.css
+ * ================================================================ */
+/* ============================================================
+   Chamados V2 — Estilos
+   Importa padrões de chamados.css e estende para V2
+   ============================================================ */
+
+/* ===== PIPELINE DE STATUS ===== */
+.v2-pipeline {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.v2-pipeline-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #fff;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    user-select: none;
+    flex: 0 0 auto;   /* impede crescimento */
+    width: auto;
+}
+
+.v2-pipeline-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.v2-pipeline-item.active {
+    border-color: var(--custom-primary, #2f86d3);
+    background: rgba(var(--custom-primary-rgb, 47, 134, 211), 0.06);
+}
+
+.v2-pipeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.v2-pipeline-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.v2-pipeline-count {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1;
+}
+
+/* Cores por status */
+.v2-pipeline-item[data-status="ABERTO"]        .v2-pipeline-dot { background: var(--custom-primary, #3b82f6); }
+.v2-pipeline-item[data-status="EM ANDAMENTO"]  .v2-pipeline-dot { background: #f59e0b; }
+.v2-pipeline-item[data-status="AGUARDANDO"]    .v2-pipeline-dot { background: #8b5cf6; }
+.v2-pipeline-item[data-status="AGENDADO"]      .v2-pipeline-dot { background: #06b6d4; }
+.v2-pipeline-item[data-status="RESOLVIDO"]     .v2-pipeline-dot { background: #22c55e; }
+.v2-pipeline-item[data-status="CANCELADO"]     .v2-pipeline-dot { background: #94a3b8; }
+.v2-pipeline-item[data-status=""]              .v2-pipeline-dot { background: #cbd5e1; }
+
+/* ===== BARRA DE FERRAMENTAS V2 ===== */
+.v2-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+}
+
+.v2-toolbar-search {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+}
+
+.v2-toolbar-search input {
+    width: 100%;
+    padding: 8px 12px 8px 36px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.v2-toolbar-search input:focus {
+    border-color: var(--custom-primary, #2f86d3);
+    background: #fff;
+}
+
+.v2-toolbar-search .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.v2-toolbar select {
+    padding: 8px 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    background: #f8fafc;
+    color: #1e293b;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.v2-toolbar select:focus {
+    border-color: var(--custom-primary, #2f86d3);
+    background: #fff;
+}
+
+.v2-toolbar-spacer { flex: 1; }
+
+.v2-toolbar-perpage {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ===== LISTAGEM DE CHAMADOS ===== */
+.v2-ticket-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.v2-ticket-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto auto;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    border-left: 4px solid transparent;
+    transition: box-shadow 0.2s, transform 0.15s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.v2-ticket-row:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+}
+
+/* Cor da borda esquerda por urgência */
+.v2-ticket-row[data-urgencia="alta"]  { border-left-color: #ef4444; }
+.v2-ticket-row[data-urgencia="media"] { border-left-color: #f59e0b; }
+.v2-ticket-row[data-urgencia="baixa"] { border-left-color: #22c55e; }
+
+.v2-ticket-row.restrito {
+    opacity: 0.6;
+    border-left-color: #94a3b8;
+}
+
+/* Checkbox de seleção em lote */
+.v2-ticket-check input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--custom-primary, #2f86d3);
+    cursor: pointer;
+}
+
+/* Bloco principal de info */
+.v2-ticket-main {
+    min-width: 0;
+}
+
+.v2-ticket-assunto {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.v2-ticket-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.v2-ticket-id {
+    font-size: 11px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.v2-ticket-tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.v2-ticket-solicitante {
+    font-size: 11px;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.v2-ticket-solicitante img {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Badge de status */
+.v2-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.v2-status-badge.aberto        { background: var(--custom-primary-soft, #dbeafe); color: var(--custom-primary-text, #1d4ed8); }
+.v2-status-badge.em-andamento  { background: #fef3c7; color: #92400e; }
+.v2-status-badge.aguardando    { background: #ede9fe; color: #6d28d9; }
+.v2-status-badge.agendado      { background: #cffafe; color: #0e7490; }
+.v2-status-badge.resolvido     { background: #dcfce7; color: #15803d; }
+.v2-status-badge.cancelado     { background: #f1f5f9; color: #64748b; }
+
+/* Badge de urgência */
+.v2-urgencia-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.v2-urgencia-badge.alta  { background: #fee2e2; color: #dc2626; }
+.v2-urgencia-badge.media { background: #fef9c3; color: #ca8a04; }
+.v2-urgencia-badge.baixa { background: #dcfce7; color: #16a34a; }
+
+/* Info de tempo */
+.v2-ticket-time {
+    text-align: right;
+    min-width: 80px;
+}
+
+.v2-ticket-time .time-label {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.v2-ticket-time .time-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* SLA warning */
+.v2-ticket-row.sla-critico { background: #fff5f5; }
+.v2-ticket-row.sla-atencao { background: #fffbeb; }
+
+.v2-sla-bar {
+    width: 60px;
+    height: 4px;
+    background: #e2e8f0;
+    border-radius: 2px;
+    margin-top: 4px;
+    overflow: hidden;
+}
+
+.v2-sla-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s;
+}
+
+.v2-sla-bar-fill.ok      { background: #22c55e; }
+.v2-sla-bar-fill.atencao { background: #f59e0b; }
+.v2-sla-bar-fill.critico { background: #ef4444; }
+
+/* ===== PAGINAÇÃO ===== */
+.v2-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 12px 0;
+}
+
+.v2-pagination-info {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.v2-pagination-controls {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.v2-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border: 1.5px solid #e2e8f0;
+    background: #fff;
+    color: #475569;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--custom-font-family, 'Poppins', sans-serif);
+}
+
+.v2-page-btn:hover:not(:disabled) {
+    border-color: var(--custom-primary, #2f86d3);
+    color: var(--custom-primary, #2f86d3);
+    background: rgba(var(--custom-primary-rgb, 47, 134, 211),0.05);
+}
+
+.v2-page-btn.active {
+    background: var(--custom-gradient, linear-gradient(135deg, #2f86d3, #1e5a8c)) !important;
+    border-color: transparent;
+    color: #fff !important;
+}
+
+.v2-page-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ===== BARRA DE AÇÕES EM LOTE ===== */
+.v2-bulk-bar {
+    position: sticky;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    background: #1e293b;
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    z-index: 200;
+    transition: opacity 0.2s, transform 0.2s;
+    margin-top: 12px;
+}
+
+.v2-bulk-bar.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+}
+
+.v2-bulk-count {
+    font-size: 13px;
+    font-weight: 600;
+    flex: 1;
+}
+
+.v2-bulk-btn {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.15s;
+    font-family: var(--custom-font-family, 'Poppins', sans-serif);
+}
+
+.v2-bulk-btn.fechar   { background: #22c55e; color: #fff; }
+.v2-bulk-btn.atribuir { background: #3b82f6; color: #fff; }
+.v2-bulk-btn.cancelar { background: #475569; color: #fff; }
+.v2-bulk-btn:hover    { filter: brightness(1.1); }
+
+/* ===== ESTADO VAZIO ===== */
+.v2-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+}
+
+.v2-empty-state .material-symbols-outlined {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 12px;
+    color: #cbd5e1;
+}
+
+.v2-empty-state h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 8px;
+}
+
+.v2-empty-state p {
+    font-size: 14px;
+}
+
+/* ===== SKELETON LOADER ===== */
+.v2-skeleton {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: v2-shimmer 1.4s infinite;
+    border-radius: 8px;
+}
+
+@keyframes v2-shimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.v2-skeleton-row {
+    height: 68px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+}
+
+/* ===== DARK MODE ===== */
+[data-theme="dark"] .v2-pipeline-item,
+[data-theme="dark"] .v2-toolbar,
+[data-theme="dark"] .v2-ticket-row {
+    background: #1e293b;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+[data-theme="dark"] .v2-ticket-assunto { color: #e2e8f0; }
+[data-theme="dark"] .v2-pipeline-count { color: #f1f5f9; }
+[data-theme="dark"] .v2-toolbar input,
+[data-theme="dark"] .v2-toolbar select {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .v2-page-btn {
+    background: #1e293b;
+    color: #cbd5e1;
+    border-color: #334155;
+}
+
+[data-theme="dark"] .v2-ticket-tipo {
+    background: #0f172a;
+    color: #94a3b8;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+    .v2-ticket-row {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto;
+    }
+
+    .v2-ticket-check { display: none; }
+
+    .v2-ticket-time {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .v2-ticket-main {
+        grid-column: 1 / -1;
+    }
+
+    .v2-status-badge,
+    .v2-urgencia-badge {
+        font-size: 10px;
+    }
+
+    .v2-pipeline {
+        gap: 6px;
+    }
+
+    .v2-pipeline-item {
+        padding: 8px 12px;
+    }
+
+    .v2-pipeline-count { font-size: 16px; }
+}
+
+
+/* ================================================================

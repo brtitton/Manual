@@ -1,0 +1,549 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office'
+      xmlns:w='urn:schemas-microsoft-com:office:word'
+      xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+<meta charset='UTF-8'>
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content='Microsoft Word 15'>
+<meta name=Originator content='Microsoft Word 15'>
+<!--[if gte mso 9]>
+<xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml>
+<![endif]-->
+<style>
+  body {
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 11pt;
+    margin: 2cm 2.5cm;
+    color: #1a1a1a;
+    line-height: 1.5;
+  }
+  h1 {
+    font-size: 20pt;
+    color: #1a5276;
+    border-bottom: 3px solid #1a5276;
+    padding-bottom: 6pt;
+    margin-top: 0;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #1a5276;
+    margin-top: 18pt;
+    margin-bottom: 6pt;
+    border-left: 4pt solid #2980b9;
+    padding-left: 8pt;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #2c3e50;
+    margin-top: 14pt;
+    margin-bottom: 4pt;
+  }
+  p { margin: 4pt 0 8pt 0; }
+  .cover {
+    text-align: center;
+    margin-top: 60pt;
+    margin-bottom: 40pt;
+  }
+  .cover h1 {
+    font-size: 26pt;
+    border: none;
+    color: #1a5276;
+  }
+  .cover .subtitle {
+    font-size: 13pt;
+    color: #555;
+    margin-top: 8pt;
+  }
+  .cover .meta {
+    font-size: 10pt;
+    color: #888;
+    margin-top: 30pt;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10pt 0 16pt 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #1a5276;
+    color: #ffffff;
+    padding: 7pt 10pt;
+    text-align: left;
+    font-weight: bold;
+  }
+  td {
+    padding: 6pt 10pt;
+    border: 1px solid #d0d0d0;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background-color: #f2f6fc; }
+  .status-ok  { color: #1e8449; font-weight: bold; }
+  .status-pend { color: #b7950b; font-weight: bold; }
+  .code {
+    font-family: Consolas, Courier New, monospace;
+    font-size: 9.5pt;
+    background: #f4f4f4;
+    border: 1px solid #ccc;
+    padding: 8pt 12pt;
+    margin: 8pt 0;
+    white-space: pre;
+    display: block;
+    page-break-inside: avoid;
+  }
+  .badge {
+    display: inline-block;
+    background: #1a5276;
+    color: #fff;
+    border-radius: 3pt;
+    padding: 1pt 6pt;
+    font-size: 9pt;
+    font-weight: bold;
+  }
+  .arrow { color: #2980b9; font-weight: bold; }
+  ul { margin: 4pt 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  .page-break { page-break-after: always; }
+  .note {
+    background: #fef9e7;
+    border-left: 4pt solid #f39c12;
+    padding: 8pt 12pt;
+    margin: 10pt 0;
+    font-size: 10pt;
+  }
+  .section-num {
+    display: inline-block;
+    background: #1a5276;
+    color: #fff;
+    width: 18pt;
+    height: 18pt;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 18pt;
+    font-size: 10pt;
+    font-weight: bold;
+    margin-right: 6pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <p>&nbsp;</p>
+  <h1>Análise de Automação — GLPI</h1>
+  <p class="subtitle">Integração com Agente Python em Máquina Linux<br>
+  Active Directory · Senhas · Atestado · Férias · E-mail</p>
+  <p class="meta">
+    Organização: COHAB / TI &nbsp;|&nbsp;
+    Sistema: GLPI (ti.cohab.mg.gov.br/glpi) &nbsp;|&nbsp;
+    Data: Junho 2026
+  </p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- 1. INTRODUÇÃO -->
+<h1>1. Introdução e Escopo</h1>
+
+<p>Este documento apresenta a análise detalhada do escopo de automação do sistema GLPI da COHAB,
+integrando o portal de chamados com um <strong>agente API Python</strong> hospedado em uma máquina Linux.
+O objetivo é eliminar intervenções manuais recorrentes da equipe de TI, reduzir o tempo de resposta
+e garantir rastreabilidade completa das ações via histórico de chamados.</p>
+
+<p>Os cinco cenários de automação analisados são:</p>
+<ul>
+  <li>Bloqueio e desbloqueio de usuários no Active Directory</li>
+  <li>Geração e envio de nova senha via "Esqueceu a senha"</li>
+  <li>Bloqueio/desbloqueio de usuário em atestado médico</li>
+  <li>Bloqueio/desbloqueio de usuário em férias</li>
+  <li>Criação automática de chamado via e-mail do suporte</li>
+</ul>
+
+<!-- 2. SITUAÇÃO ATUAL -->
+<h1>2. Situação Atual do Projeto</h1>
+
+<p>O GLPI atualmente possui as seguintes funcionalidades implementadas e operacionais:</p>
+
+<table>
+  <tr>
+    <th style="width:35%">Funcionalidade</th>
+    <th style="width:15%">Status</th>
+    <th>Descrição técnica</th>
+  </tr>
+  <tr>
+    <td>E-mail → Chamado automático</td>
+    <td><span class="status-ok">✓ Operacional</span></td>
+    <td>n8n monitora IMAP (tihelpdesk@cohab.mg.gov.br) → webhook PHP → chamado + histórico</td>
+  </tr>
+  <tr>
+    <td>Recuperação de senha</td>
+    <td><span class="status-ok">✓ Operacional</span></td>
+    <td>Modal em Index.php + redefinir_senha.php + envio via PHPMailer / SMTP</td>
+  </tr>
+  <tr>
+    <td>Integração n8n</td>
+    <td><span class="status-ok">✓ Operacional</span></td>
+    <td>Webhooks configuráveis em configuracoes.php: usuário, grupo, e-mail, VPN</td>
+  </tr>
+  <tr>
+    <td>Workflows de status</td>
+    <td><span class="status-ok">✓ Operacional</span></td>
+    <td>WorkflowEngine.php com transições por role (usuario/tecnico/admin)</td>
+  </tr>
+  <tr>
+    <td>Notificações</td>
+    <td><span class="status-ok">✓ Operacional</span></td>
+    <td>Polling badge.php + central notificacoes.php + intervalos configuráveis</td>
+  </tr>
+  <tr>
+    <td>Formulários dinâmicos</td>
+    <td><span class="status-ok">✓ Operacional</span></td>
+    <td>Campos configuráveis por tipo de solicitação (texto, grade, data, e-mails CC)</td>
+  </tr>
+  <tr>
+    <td>Integração AD (bloqueio)</td>
+    <td><span class="status-pend">◔ Pendente</span></td>
+    <td>Infraestrutura n8n pronta; falta agente Python + endpoints LDAP</td>
+  </tr>
+  <tr>
+    <td>Automação férias/atestado</td>
+    <td><span class="status-pend">◔ Pendente</span></td>
+    <td>Tipos de chamado a criar; fluxo de agendamento de retorno a implementar</td>
+  </tr>
+</table>
+
+<div class="page-break"></div>
+
+<!-- 3. ARQUITETURA -->
+<h1>3. Arquitetura de Integração</h1>
+
+<p>A integração segue o fluxo abaixo, já compatível com a infraestrutura existente do GLPI:</p>
+
+<div class="code">GLPI (PHP/Web)
+    │
+    ├─► n8n (orquestrador de fluxos)
+    │       │
+    │       └─► Agente Python (Linux) — API REST / HTTPS
+    │                   │
+    │                   ├─► Active Directory (LDAPS / porta 636)
+    │                   ├─► Banco de dados GLPI (log de operações)
+    │                   └─► SMTP (confirmações ao usuário)
+    │
+    └─► Retorno: GLPI atualiza TicketHistory + status do chamado</div>
+
+<h2>3.1 Agente Python — Estrutura de Projeto</h2>
+
+<p>Estrutura de diretórios sugerida para o servidor Linux:</p>
+
+<div class="code">/opt/glpi-agent/
+├── main.py                  # FastAPI app — ponto de entrada
+├── config.py                # Variáveis de ambiente (LDAP host, credenciais)
+├── routes/
+│   ├── ad_users.py          # block, unblock, reset_password, suspend, vacation
+│   ├── health.py            # GET /health — monitoramento
+│   └── scheduler.py         # Agendamento de desbloqueios futuros
+├── services/
+│   ├── ldap_service.py      # Conexão LDAPS + operações no AD via ldap3
+│   └── mailer.py            # Envio de e-mail de confirmação (opcional)
+├── requirements.txt         # ldap3, fastapi, uvicorn, python-dotenv, apscheduler
+└── glpi-agent.service       # Serviço systemd</div>
+
+<h2>3.2 Segurança da API</h2>
+
+<ul>
+  <li>HTTPS com certificado autoassinado ou Let's Encrypt</li>
+  <li>Autenticação via header: <span style="font-family:Consolas">Authorization: Bearer &lt;token&gt;</span></li>
+  <li>Token configurado em <strong>configuracoes.php</strong> (mesmo padrão do n8n atual)</li>
+  <li>Whitelist de IPs: apenas o servidor GLPI e o n8n podem chamar a API</li>
+  <li>Log completo de todas as operações em arquivo e no banco GLPI (audit_logs)</li>
+</ul>
+
+<div class="page-break"></div>
+
+<!-- 4. CENÁRIOS -->
+<h1>4. Cenários de Automação — Detalhamento</h1>
+
+<!-- 4.1 -->
+<h2><span class="section-num">1</span> Bloqueio e Desbloqueio de Usuários no AD</h2>
+
+<h3>Fluxo de operação</h3>
+<div class="code">Admin abre chamado "Bloqueio de Acesso" no GLPI
+    └─► Formulário dinâmico: matrícula + motivo
+        └─► Webhook n8n disparado ao confirmar
+            └─► POST /ad/user/block  { "username": "msilva", "reason": "Desligamento" }
+                └─► ldap3: userAccountControl → ACCOUNTDISABLE
+                    └─► Resposta → GLPI atualiza TicketHistory + notifica solicitante</div>
+
+<h3>Endpoints necessários no agente Python</h3>
+<table>
+  <tr><th>Método</th><th>Endpoint</th><th>Ação</th></tr>
+  <tr><td>POST</td><td>/ad/user/block</td><td>Desativa conta no AD (userAccountControl)</td></tr>
+  <tr><td>POST</td><td>/ad/user/unblock</td><td>Reativa conta no AD</td></tr>
+  <tr><td>GET</td><td>/ad/user/status/{username}</td><td>Consulta status atual da conta</td></tr>
+</table>
+
+<h3>O que já existe no GLPI</h3>
+<p>O campo <code>n8n_webhook_user_create</code> em <strong>configuracoes.php</strong> e a classe
+<strong>AutomationEngine.php</strong> já fornecem a base para acionar fluxos externos. Será necessário
+apenas adicionar o tipo de chamado "Bloqueio/Desbloqueio" e configurar o webhook correspondente.</p>
+
+<!-- 4.2 -->
+<h2><span class="section-num">2</span> Geração de Senha via "Esqueceu a Senha"</h2>
+
+<h3>Fluxo de operação</h3>
+<div class="code">Usuário acessa Index.php → clica "Esqueceu a senha"
+    └─► Informa matrícula + e-mail corporativo
+        └─► GLPI valida dados no banco de usuários
+            └─► POST /ad/user/reset-password { "username": "msilva", "new_password": "Abc@1234" }
+                └─► ldap3: unicodePwd → nova senha (LDAPS obrigatório)
+                    └─► PHPMailer envia e-mail com nova senha ao usuário
+                        └─► TicketHistory registra a operação</div>
+
+<h3>Considerações de segurança</h3>
+<ul>
+  <li>A nova senha é gerada pelo GLPI seguindo a política configurada (mínimo de caracteres, maiúsculas, números, especiais)</li>
+  <li>O envio ao agente Python deve usar HTTPS obrigatoriamente</li>
+  <li>O agente não armazena a senha — processa e descarta</li>
+  <li>Alteração de senha no AD requer conexão LDAPS (porta 636) com certificado válido</li>
+</ul>
+
+<h3>O que já existe no GLPI</h3>
+<p>Modal de recuperação de senha já redesenhado em <strong>Index.php</strong>.
+<strong>redefinir_senha.php</strong> e <strong>SystemMailer.php</strong> funcionais.
+A política de senhas já está configurada em <strong>configuracoes.php</strong>.
+Falta apenas a ponte para o AD via agente Python.</p>
+
+<div class="page-break"></div>
+
+<!-- 4.3 -->
+<h2><span class="section-num">3</span> Bloqueio/Desbloqueio — Atestado Médico</h2>
+
+<h3>Fluxo de operação</h3>
+<div class="code">RH ou gestor abre chamado "Atestado Médico" no GLPI
+    └─► Formulário dinâmico:
+        - Matrícula do funcionário
+        - Data de início do afastamento
+        - Data prevista de retorno
+        └─► Webhook n8n disparado ao salvar
+            └─► POST /ad/user/suspend {
+                    "username": "msilva",
+                    "start_date": "2026-06-15",
+                    "return_date": "2026-06-30",
+                    "reason": "atestado_medico"
+                }
+                └─► Agente: bloqueia imediatamente + agenda desbloqueio para return_date
+                    └─► Na data de retorno: /ad/user/unblock automático via APScheduler/cron
+                        └─► GLPI notifica gestor + fecha chamado automaticamente</div>
+
+<h3>Campos do formulário dinâmico a criar</h3>
+<table>
+  <tr><th>Campo</th><th>Tipo GLPI</th><th>Obrigatório</th></tr>
+  <tr><td>Matrícula do funcionário</td><td>text</td><td>Sim</td></tr>
+  <tr><td>Data de início</td><td>date</td><td>Sim</td></tr>
+  <tr><td>Data prevista de retorno</td><td>date</td><td>Sim</td></tr>
+  <tr><td>CID / observação médica</td><td>textarea</td><td>Não</td></tr>
+  <tr><td>Documentação (atestado)</td><td>file</td><td>Não</td></tr>
+</table>
+
+<!-- 4.4 -->
+<h2><span class="section-num">4</span> Bloqueio/Desbloqueio — Férias</h2>
+
+<h3>Fluxo de operação</h3>
+<div class="code">Origem: RH via chamado OU importação automática de planilha
+    │
+    ├─► Via chamado GLPI (manual):
+    │       └─► Tipo "Férias" → formulário com matrícula + período
+    │           └─► Webhook n8n → agente Python → bloqueia + agenda retorno
+    │
+    └─► Via n8n automático (futuramente):
+            └─► n8n lê planilha RH (Excel/Google Sheets) diariamente
+                └─► Compara com usuários do AD → agenda bloqueios/desbloqueios
+                    └─► Chamado criado automaticamente no GLPI (log da operação)</div>
+
+<h3>Diferença em relação ao atestado</h3>
+<p>O fluxo de férias pode ser alimentado por uma fonte externa (planilha RH), tornando o processo
+totalmente autônomo. O n8n já tem suporte nativo para ler planilhas Excel e Google Sheets, permitindo
+que o RH continue usando sua ferramenta atual sem mudanças.</p>
+
+<div class="page-break"></div>
+
+<!-- 4.5 -->
+<h2><span class="section-num">5</span> Criação de Chamado via E-mail — Evolução</h2>
+
+<h3>Situação atual</h3>
+<p>Já funcionando: n8n monitora <strong>tihelpdesk@cohab.mg.gov.br</strong> via IMAP e cria chamados
+automaticamente, com deduplicação por message-id e e-mail de confirmação ao remetente.</p>
+
+<h3>Evoluções sugeridas</h3>
+<table>
+  <tr><th>Melhoria</th><th>Benefício</th><th>Complexidade</th></tr>
+  <tr>
+    <td>Parser inteligente de assunto</td>
+    <td>Detecta tipo de solicitação pelo assunto ("VPN", "Acesso", "Senha") e preenche campos automaticamente</td>
+    <td>Baixa</td>
+  </tr>
+  <tr>
+    <td>Salvamento de anexos do e-mail</td>
+    <td>Imagens e documentos do e-mail salvos como anexos do chamado</td>
+    <td>Média</td>
+  </tr>
+  <tr>
+    <td>Resposta com link de acompanhamento</td>
+    <td>E-mail de confirmação inclui link direto para o chamado (senha acesso externo)</td>
+    <td>Baixa</td>
+  </tr>
+  <tr>
+    <td>Prioridade automática por palavras-chave</td>
+    <td>"urgente", "parado", "produção" → chamado de alta prioridade</td>
+    <td>Baixa</td>
+  </tr>
+</table>
+
+<!-- 5. ROADMAP -->
+<h1>5. Roadmap de Implementação</h1>
+
+<table>
+  <tr>
+    <th style="width:8%">Etapa</th>
+    <th style="width:40%">O que implementar</th>
+    <th style="width:22%">Arquivos/componentes</th>
+    <th style="width:15%">Estimativa</th>
+    <th style="width:15%">Prioridade</th>
+  </tr>
+  <tr>
+    <td style="text-align:center"><strong>1</strong></td>
+    <td>Agente Python base: FastAPI + ldap3 + /health + autenticação Bearer</td>
+    <td>main.py, config.py, ldap_service.py</td>
+    <td>1 sessão</td>
+    <td><span class="status-ok">Alta</span></td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><strong>2</strong></td>
+    <td>Endpoints block/unblock no AD + teste em homologação</td>
+    <td>routes/ad_users.py + ldap_service.py</td>
+    <td>1 sessão</td>
+    <td><span class="status-ok">Alta</span></td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><strong>3</strong></td>
+    <td>Reset de senha AD + integração com redefinir_senha.php do GLPI</td>
+    <td>routes/ad_users.py + redefinir_senha.php</td>
+    <td>1 sessão</td>
+    <td><span class="status-ok">Alta</span></td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><strong>4</strong></td>
+    <td>Tipos de chamado "Atestado" e "Férias" + formulários dinâmicos + webhooks n8n</td>
+    <td>admin.php + dynamic_forms + n8n workflow</td>
+    <td>1 sessão</td>
+    <td><span class="status-pend">Média</span></td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><strong>5</strong></td>
+    <td>Agendamento de desbloqueio automático na data de retorno</td>
+    <td>routes/scheduler.py + APScheduler</td>
+    <td>0.5 sessão</td>
+    <td><span class="status-pend">Média</span></td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><strong>6</strong></td>
+    <td>Parser de e-mail inteligente + anexos + link de acompanhamento</td>
+    <td>n8n_email_tickets.php + n8n workflow</td>
+    <td>1 sessão</td>
+    <td>Baixa</td>
+  </tr>
+  <tr>
+    <td style="text-align:center"><strong>7</strong></td>
+    <td>Integração férias com planilha RH (n8n lê Excel diariamente)</td>
+    <td>n8n workflow + ad_users.py</td>
+    <td>1 sessão</td>
+    <td>Baixa</td>
+  </tr>
+</table>
+
+<!-- 6. REQUISITOS -->
+<h1>6. Requisitos de Infraestrutura</h1>
+
+<h2>6.1 Máquina Linux (agente Python)</h2>
+<table>
+  <tr><th>Requisito</th><th>Especificação</th></tr>
+  <tr><td>Sistema operacional</td><td>Ubuntu 22.04 LTS ou Debian 12</td></tr>
+  <tr><td>Python</td><td>3.10 ou superior</td></tr>
+  <tr><td>Conectividade</td><td>Acesso LDAPS (porta 636) ao servidor AD</td></tr>
+  <tr><td>Conectividade</td><td>Acesso HTTPS de entrada do servidor GLPI e n8n</td></tr>
+  <tr><td>Certificado TLS</td><td>Autoassinado (interno) ou Let's Encrypt</td></tr>
+  <tr><td>Porta exposta</td><td>8443 (HTTPS) ou 443</td></tr>
+</table>
+
+<h2>6.2 Active Directory</h2>
+<table>
+  <tr><th>Requisito</th><th>Detalhes</th></tr>
+  <tr><td>LDAPS habilitado</td><td>Porta 636 — obrigatório para alterar senha</td></tr>
+  <tr><td>Conta de serviço</td><td>Conta AD com permissão para modificar userAccountControl e unicodePwd</td></tr>
+  <tr><td>Certificado do AD</td><td>Necessário para validar conexão LDAPS (exportar do servidor)</td></tr>
+</table>
+
+<h2>6.3 Dependências Python</h2>
+<div class="code">fastapi==0.111.0
+uvicorn[standard]==0.30.0
+ldap3==2.9.1
+python-dotenv==1.0.1
+apscheduler==3.10.4
+cryptography==42.0.8</div>
+
+<!-- 7. BENEFÍCIOS -->
+<h1>7. Benefícios Esperados</h1>
+
+<table>
+  <tr><th>Processo</th><th>Hoje (manual)</th><th>Com automação</th><th>Redução</th></tr>
+  <tr>
+    <td>Bloqueio de usuário desligado</td>
+    <td>~30 min (acesso ao AD manualmente)</td>
+    <td>&lt; 1 min (chamado → webhook → AD)</td>
+    <td><span class="status-ok">97%</span></td>
+  </tr>
+  <tr>
+    <td>Reset de senha</td>
+    <td>~15 min (usuário liga, TI acessa AD)</td>
+    <td>Automático (usuário acessa portal)</td>
+    <td><span class="status-ok">100%</span></td>
+  </tr>
+  <tr>
+    <td>Bloqueio por atestado/férias</td>
+    <td>~20 min (comunicação RH → TI → AD)</td>
+    <td>&lt; 2 min (formulário → webhook → AD)</td>
+    <td><span class="status-ok">90%</span></td>
+  </tr>
+  <tr>
+    <td>Abertura de chamado por e-mail</td>
+    <td>~5 min (triagem manual da caixa)</td>
+    <td>Automático (já em produção)</td>
+    <td><span class="status-ok">100%</span></td>
+  </tr>
+</table>
+
+<div class="note">
+  <strong>Nota importante:</strong> Todas as operações realizadas pelo agente Python são registradas no
+  <strong>TicketHistory</strong> do GLPI e nos <strong>audit_logs</strong>, garantindo rastreabilidade
+  completa para auditoria e conformidade.
+</div>
+
+<!-- 8. PRÓXIMOS PASSOS -->
+<h1>8. Próximos Passos Recomendados</h1>
+
+<ol>
+  <li><strong>Validar acesso LDAPS:</strong> Confirmar que a máquina Linux consegue conectar na porta 636 do AD e que há uma conta de serviço com as permissões necessárias.</li>
+  <li><strong>Criar o agente Python base</strong> (Etapa 1 do roadmap) — pode ser gerado na próxima sessão e transferido para o Linux.</li>
+  <li><strong>Testar em homologação:</strong> Usar um usuário de teste no AD antes de ativar em produção.</li>
+  <li><strong>Configurar o token da API</strong> no painel de configurações do GLPI (já existe campo n8n_api_token).</li>
+  <li><strong>Criar os tipos de chamado</strong> "Bloqueio AD", "Atestado Médico" e "Férias" no admin do GLPI com os formulários dinâmicos correspondentes.</li>
+</ol>
+
+<p style="margin-top:30pt;padding-top:12pt;border-top:1px solid #ccc;font-size:9pt;color:#888;text-align:center">
+  Documento gerado automaticamente pelo sistema GLPI · COHAB MG · Junho 2026<br>
+  Contato TI: suporte@cohab.mg.gov.br
+</p>
+
+</body>
+</html>

@@ -1,0 +1,904 @@
+/* === pages/modais-personalizacao.css ==========================================
+   PAGINA: MODAIS PERSONALIZAÇÃO — Modais reutilizáveis
+   Extraído de app.css em 17/06/2026.
+   ============================================================ */
+
+
+ * PAGINA: MODAIS PERSONALIZAÇÃO — Modais reutilizáveis de personalização
+ * Fonte: includes/css/modals-personalizacao.css
+ * ================================================================ */
+/* MODAL OVERLAY */
+/* ── COLOR PICKER MODAL (compacto) ── */
+.color-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+    padding: 16px;
+}
+.color-modal-overlay.active { opacity: 1; visibility: visible; }
+
+.color-modal {
+    background: #fff;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.22);
+    transform: scale(0.94) translateY(8px);
+    transition: transform 0.25s ease;
+    overflow: hidden;
+}
+.color-modal-overlay.active .color-modal { transform: scale(1) translateY(0); }
+
+/* Header com gradiente */
+.color-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--custom-gradient, linear-gradient(135deg,#10b981,#059669));
+}
+.color-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.color-modal-title .material-icons { font-size: 20px; color: rgba(255,255,255,0.92); }
+.color-modal-title h3 { margin: 0; font-size: 15px; font-weight: 600; color: #fff; }
+
+.color-modal-close {
+    width: 30px; height: 30px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.18);
+    border: none;
+    color: rgba(255,255,255,0.9);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+}
+.color-modal-close:hover { background: rgba(255,255,255,0.3); }
+.color-modal-close .material-icons { font-size: 18px; }
+
+/* Body */
+.color-modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.color-modal-body::-webkit-scrollbar { width: 5px; }
+.color-modal-body::-webkit-scrollbar-track { background: transparent; }
+.color-modal-body::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+
+/* Preview bar compacta */
+.color-preview-bar {
+    background: var(--custom-gradient, linear-gradient(135deg,#10b981,#059669));
+    color: #fff;
+    border-radius: 8px;
+    padding: 9px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+.color-preview-badge {
+    margin-left: auto;
+    background: rgba(255,255,255,0.22);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Paleta */
+.color-palette { display: flex; flex-direction: column; gap: 12px; }
+
+.color-palette-group {}
+.color-palette-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    margin-bottom: 7px;
+}
+
+.color-swatches {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.color-swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px 2px;
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+.color-swatch:hover { background: #f3f4f6; }
+.color-swatch.active { background: #f0fdf4; }
+
+.cs-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.18);
+    transition: transform 0.15s, box-shadow 0.15s;
+    flex-shrink: 0;
+}
+.color-swatch:hover .cs-dot { transform: scale(1.12); }
+.color-swatch.active .cs-dot {
+    box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--custom-primary, #10b981), 0 2px 8px rgba(0,0,0,0.2);
+    transform: scale(1.08);
+}
+
+.cs-name {
+    font-size: 10px;
+    color: #9ca3af;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 48px;
+    text-align: center;
+    line-height: 1.2;
+}
+.color-swatch.active .cs-name {
+    color: var(--custom-primary, #10b981);
+    font-weight: 700;
+}
+
+/* Footer */
+.color-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 18px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.color-modal-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+.color-modal-btn.secondary { background: #f3f4f6; color: #374151; }
+.color-modal-btn.secondary:hover { background: #e5e7eb; }
+.color-modal-btn.primary {
+    background: var(--custom-gradient, linear-gradient(135deg,#10b981,#059669)) !important;
+    color: #fff !important;
+}
+.color-modal-btn.primary:hover { opacity: 0.88; }
+.color-modal-btn .material-icons { font-size: 16px; }
+
+@media (max-width: 768px) {
+    .color-modal { max-width: 100%; border-radius: 12px 12px 0 0; margin-top: auto; }
+    .color-swatches { grid-template-columns: repeat(6, 1fr); }
+
+    .customization-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customization-card {
+        padding: 16px;
+    }
+
+    .customization-card-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .customization-card-icon .material-icons {
+        font-size: 28px;
+    }
+}
+
+/* ==========================================
+   FONT PICKER MODAL - Mesma estrutura do Color Picker
+   ========================================== */
+.font-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.font-modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.font-modal {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.font-modal-overlay.active .font-modal {
+    transform: scale(1);
+}
+
+/* HEADER */
+.font-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.font-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.font-modal-title .material-icons {
+    font-size: 28px;
+    color: var(--custom-primary);
+}
+
+.font-modal-title h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.font-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #6b7280;
+}
+
+.font-modal-close:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+/* BODY */
+.font-modal-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.font-preview-section {
+    margin-bottom: 28px;
+}
+
+.font-preview-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+.font-preview-demo {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.font-preview-sample {
+    font-size: 18px;
+    font-weight: 500;
+    color: #1f2937;
+    margin: 0;
+}
+
+.font-preview-numbers {
+    font-size: 16px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.font-preview-special {
+    font-size: 16px;
+    color: #9ca3af;
+    margin: 0;
+}
+
+/* FONT GRID */
+.font-grid-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.font-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+.font-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.font-card:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.font-card.active {
+    border-color: var(--custom-primary);
+    background: var(--custom-primary-soft, #eef2ff);
+    box-shadow: 0 4px 16px var(--custom-primary-shadow, rgba(99, 102, 241, 0.2));
+}
+
+.font-card-sample {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.font-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.font-card-text {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.font-card-check {
+    font-size: 24px;
+    color: var(--custom-primary);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0;
+}
+
+.font-card.active .font-card-check {
+    opacity: 1;
+}
+
+/* FOOTER */
+.font-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 28px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.font-modal-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.font-modal-btn.secondary {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.font-modal-btn.secondary:hover {
+    background: #e5e7eb;
+}
+
+.font-modal-btn.primary {
+    background: var(--custom-gradient) !important;
+    color: #fff !important;
+}
+
+.font-modal-btn.primary:hover {
+    opacity: 0.88;
+}
+
+.font-modal-btn .material-icons {
+    font-size: 18px;
+}
+
+/* ==========================================
+   SIZE PICKER MODAL - Mesma estrutura do Color Picker
+   ========================================== */
+.size-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.size-modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.size-modal {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 650px;
+    width: 90%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.size-modal-overlay.active .size-modal {
+    transform: scale(1);
+}
+
+/* HEADER */
+.size-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.size-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.size-modal-title .material-icons {
+    font-size: 28px;
+    color: var(--custom-primary);
+}
+
+.size-modal-title h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+}
+
+.size-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #6b7280;
+}
+
+.size-modal-close:hover {
+    background: #f3f4f6;
+    color: #1f2937;
+}
+
+/* BODY */
+.size-modal-body {
+    padding: 24px 28px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.size-preview-section {
+    margin-bottom: 28px;
+}
+
+.size-preview-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+.size-preview-demo {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.size-preview-demo h3 {
+    margin: 0;
+    color: #1f2937;
+}
+
+.size-preview-demo p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.size-preview-btn {
+    padding: 10px 20px;
+    background: var(--custom-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: default;
+    align-self: flex-start;
+}
+
+/* SIZE GRID */
+.size-grid-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.size-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.size-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 16px;
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.size-card:hover {
+    border-color: #d1d5db;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.size-card.active {
+    border-color: var(--custom-primary);
+    background: var(--custom-primary-soft, #eef2ff);
+    box-shadow: 0 4px 16px var(--custom-primary-shadow, rgba(99, 102, 241, 0.2));
+}
+
+.size-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.size-card-icon .material-icons {
+    font-size: 28px;
+    color: var(--custom-primary);
+}
+
+.size-card-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.size-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.size-card-desc {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.size-card-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 20px;
+    color: var(--custom-primary);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.size-card.active .size-card-check {
+    opacity: 1;
+}
+
+/* FOOTER */
+.size-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 28px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.size-modal-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.size-modal-btn.secondary {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.size-modal-btn.secondary:hover {
+    background: #e5e7eb;
+}
+
+.size-modal-btn.primary {
+    background: var(--custom-gradient) !important;
+    color: #fff !important;
+}
+
+.size-modal-btn.primary:hover {
+    opacity: 0.88;
+}
+
+.size-modal-btn .material-icons {
+    font-size: 18px;
+}
+
+/* RESPONSIVE - FONT & SIZE MODALS */
+@media (max-width: 768px) {
+    .font-modal,
+    .size-modal {
+        max-width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    .font-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .size-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+}
+/* ===== AJUSTE COMPACTO DO PERFIL E PERSONALIZAÇÃO 20260604 ===== */
+.profile-hero {
+    min-height: 118px;
+    padding: 18px 24px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px var(--custom-primary-soft-2, rgba(var(--custom-primary-rgb, 47, 134, 211), 0.14));
+}
+
+.profile-left {
+    gap: 16px;
+}
+
+.profile-avatar-wrap {
+    width: 82px;
+    height: 82px;
+    padding: 3px;
+}
+
+.avatar-edit {
+    width: 30px;
+    height: 30px;
+}
+
+.avatar-edit .material-icons {
+    font-size: 16px;
+}
+
+.profile-main-info h2 {
+    font-size: 1.28rem;
+    margin-bottom: 3px;
+}
+
+.profile-role {
+    font-size: 0.86rem;
+    margin-bottom: 8px;
+}
+
+.profile-badges {
+    gap: 8px;
+}
+
+.badge {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+}
+
+.profile-customization {
+    max-width: 1030px;
+    padding: 24px 16px 22px;
+}
+
+.customization-title {
+    margin-bottom: 16px;
+}
+
+.customization-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+}
+
+.customization-card,
+.customization-card-link {
+    min-height: 112px;
+    height: 112px;
+    padding: 16px 18px;
+    gap: 13px;
+    border-radius: 12px;
+}
+
+.customization-card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+}
+
+.customization-card-icon .material-icons {
+    font-size: 21px;
+}
+
+.customization-card-content {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.customization-card-content h4 {
+    font-size: 0.86rem;
+    margin-bottom: 6px;
+    line-height: 1.25;
+}
+
+.customization-preview {
+    gap: 8px;
+    min-width: 0;
+}
+
+.customization-preview-text {
+    font-size: 0.78rem;
+    line-height: 1.25;
+}
+
+.size-preview-demo {
+    width: 48px;
+    height: 48px;
+    font-size: 1.15rem;
+}
+
+.customization-card-arrow {
+    font-size: 19px;
+}
+
+@media (max-width: 1180px) {
+    .customization-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .profile-hero {
+        padding: 16px;
+    }
+
+    .profile-avatar-wrap {
+        width: 72px;
+        height: 72px;
+    }
+
+    .customization-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customization-card,
+    .customization-card-link {
+        height: auto;
+        min-height: 96px;
+    }
+}
+
+
+/* ================================================================

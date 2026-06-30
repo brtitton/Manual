@@ -1,0 +1,349 @@
+/* === base/ui-global.css =======================================
+   Padrão visual GLOBAL — botões base, cards, modais, badges.
+   Tokens --ui-* + estilos universais herdados por toda UI.
+   Extraído de app.css em 17/06/2026.
+   ============================================================ */
+
+/* ===== PADRÃO VISUAL GLOBAL ===== */
+:root {
+    --ui-primary: var(--custom-primary, #2f86d3);
+    --ui-primary-hover: #256faf;
+    --ui-success: #16a34a;
+    --ui-success-hover: #15803d;
+    --ui-danger: #dc2626;
+    --ui-danger-hover: #b91c1c;
+    --ui-warning: #f59e0b;
+    --ui-surface: #ffffff;
+    --ui-surface-muted: #f8fafc;
+    --ui-border: #e2e8f0;
+    --ui-border-strong: #cbd5e1;
+    --ui-text: #0f172a;
+    --ui-text-muted: #64748b;
+    --ui-radius-sm: 8px;
+    --ui-radius-md: 12px;
+    --ui-shadow-sm: 0 8px 20px rgba(15, 23, 42, .05);
+    --ui-shadow-md: 0 12px 28px rgba(15, 23, 42, .08);
+}
+
+.material-icons,
+.material-symbols-outlined {
+    line-height: 1 !important;
+    vertical-align: middle;
+    flex-shrink: 0;
+    overflow: hidden;
+    font-size: 20px;
+    font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+}
+
+button,
+.btn,
+.button,
+/* BASE UNIVERSAL — todos os botões de ação herdam sizing, flex e tipografia */
+.btn-primary,
+.btn-secondary,
+.btn-add-type,
+.btn-danger,
+.btn-danger-solid,
+.btn-bi-primary,
+.btn-bi-secondary,
+.btn-bi-success,
+.btn-send-msg,
+.btn-submit-full,
+.btn-proximo,
+.btn-modal-confirmar,
+.btn-download,
+.action-button-primary,
+.search-button,
+.filter-button,
+.add-user-button,
+.save-user-button,
+.back-users-button,
+.apply-filter-button,
+.analytics-back,
+.profile-back,
+.admin-panel-back,
+.task-back-btn,
+.kb-back-button,
+.article-back,
+.btn-voltar,
+.btn-limpar-filtros,
+.modal-btn-cancel {
+    min-height: 42px;
+    border-radius: var(--ui-radius-md);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+    transition: filter 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.tip-card.tip-card-button {
+    justify-content: flex-start;
+    text-align: left;
+    white-space: normal;
+}
+
+.tip-card.tip-card-button > div {
+    min-width: 0;
+}
+
+button .material-icons,
+button .material-symbols-outlined,
+.btn .material-icons,
+.btn .material-symbols-outlined,
+.button .material-icons,
+.button .material-symbols-outlined,
+.btn-primary .material-icons,
+.btn-primary .material-symbols-outlined,
+.btn-secondary .material-icons,
+.btn-secondary .material-symbols-outlined,
+.btn-add-type .material-icons,
+.btn-add-type .material-symbols-outlined,
+.btn-bi-primary .material-icons,
+.btn-bi-primary .material-symbols-outlined,
+.btn-bi-secondary .material-icons,
+.btn-bi-secondary .material-symbols-outlined,
+.btn-bi-success .material-icons,
+.btn-bi-success .material-symbols-outlined,
+.btn-send-msg .material-icons,
+.btn-send-msg .material-symbols-outlined,
+.btn-submit-full .material-icons,
+.btn-submit-full .material-symbols-outlined,
+.btn-proximo .material-icons,
+.btn-proximo .material-symbols-outlined,
+.btn-modal-confirmar .material-icons,
+.btn-modal-confirmar .material-symbols-outlined,
+.btn-download .material-icons,
+.btn-download .material-symbols-outlined {
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px !important;
+}
+
+.server-check-actions .btn-add-type .material-symbols-outlined,
+.server-check-actions .btn-add-type .material-icons {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    overflow: hidden;
+}
+
+.btn-primary,
+.btn-add-type,
+.btn-bi-primary,
+.search-button,
+.save-user-button,
+.apply-filter-button {
+    background: var(--ui-primary);
+    color: #fff;
+    border: 1px solid transparent;
+}
+
+.btn-primary:hover,
+.btn-add-type:hover,
+.btn-bi-primary:hover,
+.search-button:hover,
+.save-user-button:hover,
+.apply-filter-button:hover {
+    background: var(--ui-primary-hover);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: var(--ui-shadow-sm);
+}
+
+.btn-secondary,
+.btn-bi-secondary,
+.filter-button,
+.back-users-button,
+.analytics-back,
+.profile-back,
+.admin-panel-back,
+.task-back-btn,
+.kb-back-button,
+.article-back,
+.btn-voltar,
+.btn-limpar-filtros,
+.modal-btn-cancel {
+    background: #f8fafc;
+    color: var(--ui-text);
+    border: 1px solid var(--ui-border);
+}
+
+.btn-secondary:hover,
+.btn-bi-secondary:hover,
+.filter-button:hover,
+.back-users-button:hover,
+.analytics-back:hover,
+.profile-back:hover,
+.admin-panel-back:hover,
+.task-back-btn:hover,
+.kb-back-button:hover,
+.article-back:hover,
+.btn-voltar:hover,
+.btn-limpar-filtros:hover,
+.modal-btn-cancel:hover {
+    background: #eef2f7;
+    color: var(--ui-text);
+    transform: translateY(-1px);
+}
+
+.btn-bi-success,
+.add-user-button {
+    background: var(--ui-success);
+    color: #fff;
+    border: 1px solid transparent;
+}
+
+.btn-bi-success:hover,
+.add-user-button:hover {
+    background: var(--ui-success-hover);
+    color: #fff;
+}
+
+.btn-danger,
+.btn-danger-solid {
+    background: var(--ui-danger);
+    color: #fff;
+    border: 1px solid transparent;
+}
+
+.btn-danger:hover,
+.btn-danger-solid:hover {
+    background: var(--ui-danger-hover);
+    color: #fff;
+}
+
+.action-btn,
+.admin-actions .action-btn,
+.task-actions .action-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    border-radius: 10px;
+}
+
+.action-btn .material-icons,
+.action-btn .material-symbols-outlined {
+    width: 18px;
+    height: 18px;
+    font-size: 18px !important;
+}
+
+.card,
+.content-section.active,
+.form-section,
+.modal-content,
+.analytics-profile-card,
+.analytics-accordion,
+.dynamic-forms-header,
+.dynamic-forms-settings-card,
+.dynamic-forms-list-card,
+.dynamic-form-editor-card,
+.server-check-header,
+.server-check-meta,
+.server-check-list,
+.server-check-cron,
+.audit-header,
+.audit-filters,
+.audit-table-card,
+.sla-config-hero,
+.sla-summary-card,
+.sla-config-table-card,
+.filter-section {
+    border-radius: var(--ui-radius-md);
+    border-color: var(--ui-border);
+    box-shadow: var(--ui-shadow-sm);
+}
+
+.page-header h1,
+.admin-page h1,
+.task-page-header h2,
+.analytics-page .page-header h1,
+.profile-header h1,
+.users-page-header h1,
+.kb-page-title,
+.article-title {
+    color: var(--ui-text);
+    letter-spacing: 0;
+    line-height: 1.18;
+}
+
+.page-header p,
+.admin-page .header p,
+.task-page-header p,
+.analytics-page .page-header p,
+.card-header p,
+.sector-type-header .card-header p,
+.kb-opportunities-header .card-header p,
+.dynamic-forms-header p,
+.dynamic-forms-settings-card p {
+    color: var(--ui-text-muted);
+    line-height: 1.45;
+}
+
+.card-header,
+.modal-title,
+.form-section-title,
+.task-form-title,
+.server-check-title,
+.audit-title-wrap,
+.dynamic-fields-header,
+.dynamic-forms-list-head {
+    align-items: center;
+}
+
+.card-header > .material-icons,
+.card-header > .material-symbols-outlined,
+.form-section-title > .material-icons,
+.form-section-title > .material-symbols-outlined,
+.modal-title > .material-icons,
+.modal-title > .material-symbols-outlined,
+.server-check-icon,
+.audit-title-icon,
+.task-form-title > .material-symbols-outlined,
+.dynamic-forms-settings-card .material-symbols-outlined,
+.delete-icon,
+.icon-preview {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    overflow: hidden;
+}
+
+input,
+select,
+textarea {
+    border-radius: var(--ui-radius-sm);
+    border-color: var(--ui-border-strong);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--ui-primary) !important;
+    box-shadow: 0 0 0 4px var(--custom-primary-soft-2, rgba(var(--custom-primary-rgb, 47, 134, 211), .14)) !important;
+    outline: none;
+}
+
+.empty-state,
+.bi-empty-state,
+.assign-empty-state {
+    border-radius: var(--ui-radius-md);
+}
+
