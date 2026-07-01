@@ -1252,7 +1252,6 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                 <?php endforeach; ?>
             <?php endif; ?>
         </div>
-    </div>
 
     <?php if ($totalPages > 1 || $totalChamados > 20): ?>
     <?php
@@ -1318,6 +1317,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
         </div>
     </nav>
     <?php endif; ?>
+    </div>
 
     <?php foreach ($chamados as $chamado): ?>
         <?php

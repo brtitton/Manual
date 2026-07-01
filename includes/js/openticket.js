@@ -1712,8 +1712,8 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("tipo_solicitacao_hidden").value = tipoSelecionado.id;
 
       // Fluxo direto Senha + Alterar Senha: auto-fill e submit sem mostrar etapa 3
-      const tipoNome = (tipoSelecionado?.nome || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-      const motivoNorm = motivo.value.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+      const tipoNome = (tipoSelecionado?.nome || '').toLowerCase();
+      const motivoNorm = motivo.value.toLowerCase();
       if (tipoNome.includes('senha') && motivoNorm.includes('alterar')) {
         const nomeMotivo = motivo.options[motivo.selectedIndex]?.text || motivo.value;
         const assuntoVal = 'Solicitação de Senha - ' + nomeMotivo;
