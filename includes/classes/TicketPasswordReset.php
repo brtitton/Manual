@@ -224,6 +224,34 @@ function ticket_password_reset_create_for_ticket($conn, $chamadoId, $usuarioId, 
     return ['success' => false, 'message' => isset($resultado['message']) ? $resultado['message'] : 'Falha no envio de e-mail.'];
 }
 
+function ticket_password_reset_create_direct(PDO $conn, int $chamadoId, int $usuarioId, string $motivo): array
+{
+    ticket_password_reset_ensure_table($conn);
+
+    $conn->prepare("
+        UPDATE ticket_password_resets
+        SET status = 'expirado'
+        WHERE chamado_id = ? AND status IN ('pendente','link_enviado')
+    ")->execute([$chamadoId]);
+
+    $token    = ticket_password_reset_random_hex(32);
+    $tokenHash = hash('sha256', $token);
+    $config   = ticket_password_reset_config();
+    $ttl      = max(5, (int)($config['password_link_ttl_minutes'] ?? 30));
+    $expiraEm = date('Y-m-d H:i:s', strtotime('+' . $ttl . ' minutes'));
+
+    $conn->prepare("
+        INSERT INTO ticket_password_resets
+            (chamado_id, usuario_id, token_hash, motivo, status, expira_em, ip_criacao, criado_em)
+        VALUES (?, ?, ?, ?, 'pendente', ?, ?, NOW())
+    ")->execute([$chamadoId, $usuarioId, $tokenHash, $motivo, $expiraEm, ticket_password_reset_client_ip()]);
+
+    $link = ticket_password_reset_base_url() . '/senha_chamado.php?token=' . urlencode($token);
+    ticket_password_reset_add_history($conn, $chamadoId, 'Link de alteração de senha gerado para preenchimento direto pelo solicitante.');
+
+    return ['success' => true, 'link' => $link];
+}
+
 function ticket_password_reset_crypto_key()
 {
     $config = ticket_password_reset_config();
