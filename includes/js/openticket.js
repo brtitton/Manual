@@ -1710,22 +1710,6 @@ document.addEventListener("DOMContentLoaded", function () {
       document.getElementById("hidden_quem").value = quem.value;
       document.getElementById("hidden_urgencia").value = urgencia.value;
       document.getElementById("tipo_solicitacao_hidden").value = tipoSelecionado.id;
-
-      // Fluxo direto Senha + Alterar Senha: auto-fill e submit sem mostrar etapa 3
-      const tipoNome = (tipoSelecionado?.nome || '').toLowerCase();
-      const motivoNorm = motivo.value.toLowerCase();
-      if (tipoNome.includes('senha') && motivoNorm.includes('alterar')) {
-        const nomeMotivo = motivo.options[motivo.selectedIndex]?.text || motivo.value;
-        const assuntoVal = 'Solicitação de Senha - ' + nomeMotivo;
-        const descricaoVal = assuntoVal + ' - ' + (window.OT_USER_NOME || '');
-        document.getElementById("assunto").value = assuntoVal;
-        document.getElementById("descricao").value = descricaoVal;
-        const pfEl = document.getElementById("password_flow");
-        if (pfEl) pfEl.value = 'direct';
-        document.getElementById("form-etapa3").submit();
-        return;
-      }
-
       updateStepSummaries();
       await maybeLoadDynamicFormIntegration();
       loadAberturaChips(tipoSelecionado.id);

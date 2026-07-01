@@ -14,7 +14,6 @@ require_once __DIR__ . '/includes/audit.php';
 require_once __DIR__ . '/includes/classes/AppSettings.php';
 require_once __DIR__ . '/includes/classes/ConfidentialTickets.php';
 require_once __DIR__ . '/includes/classes/AutomationEngine.php';
-require_once __DIR__ . '/includes/classes/TicketPasswordReset.php';
 require_once __DIR__ . '/includes/classes/TicketHistory.php';
 require_once __DIR__ . '/includes/classes/Permissions.php';
 
@@ -1981,21 +1980,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        // Fluxo direto: gerar token e redirecionar para senha_chamado.php sem enviar e-mail
-        $passwordFlowDirect = (trim($_POST['password_flow'] ?? '') === 'direct');
-        if ($passwordFlowDirect && $usuario_id && automationTicketShouldTriggerPasswordReset($tipo_solicitacao, $motivo, $quem)) {
-            try {
-                $directResult = ticket_password_reset_create_direct($conn, $novo_id, (int)$usuario_id, $motivo);
-                if (!empty($directResult['success'])) {
-                    audit_log($conn, 'ticket_create', 'ticket', $novo_id, 'Chamado criado pelo usuário: ' . $assunto, ['motivo' => $motivo, 'urgencia' => $urgencia, 'tipo' => $tipo_solicitacao]);
-                    header('Location: ' . $directResult['link']);
-                    exit;
-                }
-            } catch (Throwable $e) {
-                error_log('[openticket] Falha ao gerar token direto de senha: ' . $e->getMessage());
-            }
-        }
-
         if ($usuario_id) {
             try {
                 $emailCorporativo = filter_var($emailCorporativoAtual, FILTER_VALIDATE_EMAIL) ? $emailCorporativoAtual : '';
@@ -2605,7 +2589,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="urgencia" id="hidden_urgencia">
                 <input type="hidden" name="dynamic_form_id" id="dynamic_form_id" value="">
                 <input type="hidden" name="dynamic_form_answers" id="dynamic_form_answers" value="[]">
-                <input type="hidden" name="password_flow" id="password_flow" value="">
                 <input type="hidden" name="emails_cc" id="emails-cc-hidden" value="">
 
                 <?php if ($canOpenConfidentialTicket): ?>
@@ -2947,7 +2930,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </script>
 	<script src="includes/js/sugestoes_kb.js?v=<?= ver('includes/js/sugestoes_kb.js') ?>"></script>
     <?php perf_inject_poll_js($conn, 'openticket'); ?>
-    <script>var OT_USER_NOME = <?= json_encode($userNome ?? 'Usuário') ?>;</script>
     <script src="includes/js/openticket.js?v=<?= ver('includes/js/openticket.js') ?>"></script>
 
     <script src="includes/js/custom-colors.js?v=<?= ver('includes/js/custom-colors.js') ?>"></script>
