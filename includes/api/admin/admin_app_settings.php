@@ -243,6 +243,11 @@ if ($action === 'save') {
         if ($maxAttempts !== 0 && ($maxAttempts < 3 || $maxAttempts > 20)) {
             $errors[] = 'Máximo de tentativas de login deve ser entre 3 e 20.';
         }
+        $linkMin = (int)($incoming['password_link_min_seconds'] ?? 0);
+        $linkMax = (int)($incoming['password_link_max_seconds'] ?? 0);
+        if ($linkMin < 10 || $linkMax > 3600 || $linkMin >= $linkMax) {
+            $errors[] = 'Tempo da página de senha inválido (mínimo e máximo devem estar entre 10 e 3600 segundos e mínimo deve ser menor que o máximo).';
+        }
     }
 
     if (!empty($errors)) {

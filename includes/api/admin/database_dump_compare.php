@@ -126,10 +126,15 @@ function normType($s) {
 }
 
 function colDefinition($colDef) {
-    // Limpa para gerar ALTER TABLE limpo
-    $def = preg_replace('/\s*COLLATE \S+/', '', $colDef);
-    $def = preg_replace('/\s*CHARACTER SET \S+/', '', $def);
-    return trim($def);
+    return trim(preg_replace('/\s+/', ' ', (string)$colDef));
+}
+
+/** Extrai [charset, collate] (minúsculas) da definição, ou [null, null] se ausentes. */
+function colCharsetCollate($def) {
+    $cs = $co = null;
+    if (preg_match('/CHARACTER SET\s+(\S+)/i', $def, $m)) $cs = strtolower($m[1]);
+    if (preg_match('/COLLATE\s+(\S+)/i', $def, $m))       $co = strtolower($m[1]);
+    return [$cs, $co];
 }
 
 function compareDumps($devSql, $prodSql) {
@@ -172,7 +177,18 @@ function compareDumps($devSql, $prodSql) {
         $changed   = [];
 
         foreach (array_intersect_key($devCols, $prodCols) as $col => $def) {
-            if (normType($def) !== normType($prodCols[$col])) {
+            // Mudança de tipo/NULL/DEFAULT/ENUM (normType ignora largura de exibição
+            // e os tokens de charset/collate — tratados à parte abaixo).
+            $typeChanged = normType($def) !== normType($prodCols[$col]);
+
+            // Charset/Collate: só sinaliza quando AMBOS declaram explicitamente e
+            // diferem (evita ruído de "explícito no dev x herdado do default na prod").
+            [$devCs, $devCo]   = colCharsetCollate($def);
+            [$prodCs, $prodCo] = colCharsetCollate($prodCols[$col]);
+            $charsetChanged = ($devCs !== null && $prodCs !== null && $devCs !== $prodCs)
+                           || ($devCo !== null && $prodCo !== null && $devCo !== $prodCo);
+
+            if ($typeChanged || $charsetChanged) {
                 $changed[$col] = ['dev' => $def, 'prod' => $prodCols[$col]];
             }
         }

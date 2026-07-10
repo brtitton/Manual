@@ -64,6 +64,33 @@ try {
     </div>
 </div>
 
+<style>
+/* Modal auto-contido (admin.php não carrega o CSS de .modal-overlay/.modal-content).
+   Escopo por #templateModal — mesmo padrão do painel de webhooks. */
+#templateModal.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 6000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, .48);
+    backdrop-filter: blur(3px);
+}
+#templateModal .modal-content {
+    background: var(--card, #fff);
+    border-radius: 12px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .28);
+    width: 95%;
+    max-height: min(90vh, 760px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+#templateModal .modal-header { flex-shrink: 0; }
+#templateModal .modal-content > div:last-child { overflow-y: auto; }
+</style>
+
 <script>
 (function(){
     var API = 'includes/api/chamados/v2_templates.php';

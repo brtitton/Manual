@@ -462,6 +462,8 @@ document.addEventListener("DOMContentLoaded", () => {
             setVal("secPasswordRequireNumber",     s.password_require_number      || "0");
             setVal("secPasswordRequireSpecial",    s.password_require_special     || "0");
             setVal("secEmailUserOnLock",           s.email_user_on_lock           || "1");
+            setVal("secPasswordLinkMinSeconds",    s.password_link_min_seconds    || "300");
+            setVal("secPasswordLinkMaxSeconds",    s.password_link_max_seconds    || "3600");
             setStatusBox("securitySettingsStatus", "success", "Configurações de segurança carregadas.");
         } catch (e) {
             setStatusBox("securitySettingsStatus", "error", e.message || "Erro ao carregar segurança.");
@@ -479,6 +481,8 @@ document.addEventListener("DOMContentLoaded", () => {
             password_require_number:    getVal("secPasswordRequireNumber"),
             password_require_special:   getVal("secPasswordRequireSpecial"),
             email_user_on_lock:         getVal("secEmailUserOnLock"),
+            password_link_min_seconds:  getVal("secPasswordLinkMinSeconds"),
+            password_link_max_seconds:  getVal("secPasswordLinkMaxSeconds"),
         };
         try {
             const data = await fetchJson(systemSettingsApi, {
@@ -1585,12 +1589,6 @@ document.addEventListener("DOMContentLoaded", () => {
             const formData = new FormData();
             formData.append("csrf_token", window.CSRF_TOKEN || "");
 
-            // "Projeto completo": inclui pastas de dados (uploads/, imagens da KB).
-            const includeChk = triggerButton === btnExportProjectTechnical
-                ? document.getElementById("chkIncludeDataTechnical")
-                : document.getElementById("chkIncludeDataUpdate");
-            formData.append("include_data", includeChk && includeChk.checked ? "1" : "0");
-
             const data = await fetchJson("includes/api/admin/admin_project_export.php", {
                 method: "POST",
                 body: formData
@@ -1610,7 +1608,6 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <span>Arquivo</span>
                                     <code>${escapeHtml(data.filename || "-")}</code>
                                 </div>
-                                ${data.include_data ? `<div class="exp-res-meta-row"><span>Conteúdo</span><span>Projeto completo (com pastas de dados)</span></div>` : ""}
                                 <div class="exp-res-meta-row">
                                     <span>Gerado em</span>
                                     <span>${escapeHtml(data.generated_at || "-")}</span>
@@ -1637,7 +1634,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <button type="button"
                                 class="server-export-download"
                                 data-url="${escapeHtml(data.download_url || "#")}"
-                                data-filename="${escapeHtml(data.filename || "auto_project.zip")}"
+                                data-filename="${escapeHtml(data.filename || "glpi_project.zip")}"
                                 data-mime="${data.format === "tar.gz" ? "application/gzip" : "application/zip"}">
                                 <span class="material-symbols-outlined">download</span>
                                 Salvar projeto
@@ -1668,7 +1665,79 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     btnExportProjectTechnical?.addEventListener("click", () => exportProjectArchive(btnExportProjectTechnical, serverTechnicalProjectExport));
-    btnExportProjectUpdate?.addEventListener("click", () => exportProjectArchive(btnExportProjectUpdate, serverProjectExport));
+    btnExportProjectUpdate?.addEventListener("click", async () => {
+        await exportProjectArchive(btnExportProjectUpdate, serverProjectExport);
+        const chk = document.getElementById("chkIncludeDataExport");
+        const serverUpdateDataExport = document.getElementById("serverUpdateDataExport");
+        if (chk && chk.checked && serverUpdateDataExport) {
+            showToast("Exportando dados de usuário...", "info");
+            await exportDataArchive(null, serverUpdateDataExport);
+        }
+    });
+
+    function renderDirUsageRows(entries) {
+        if (!entries.length) {
+            return `<p class="exp-res-note">Nenhum diretório encontrado.</p>`;
+        }
+        return entries.map((entry) => `
+            <div class="dir-usage-row">
+                <span class="material-symbols-outlined">${entry.type === "dir" ? "folder" : "description"}</span>
+                <span class="dir-usage-name">${escapeHtml(entry.path)}</span>
+                <span class="dir-usage-size">${escapeHtml(entry.size_label)}</span>
+                <span class="dir-usage-badge ${entry.included ? "included" : "excluded"}">${entry.included ? "Incluído" : "Excluído"}</span>
+            </div>
+        `).join("");
+    }
+
+    const btnCheckProjectDirs = document.getElementById("btnCheckProjectDirs");
+    const serverProjectDirsPreview = document.getElementById("serverProjectDirsPreview");
+    const serverProjectDirsExcludedWrap = document.getElementById("serverProjectDirsExcludedWrap");
+    const serverProjectDirsExcluded = document.getElementById("serverProjectDirsExcluded");
+
+    btnCheckProjectDirs?.addEventListener("click", async () => {
+        const originalHtml = btnCheckProjectDirs.innerHTML;
+        btnCheckProjectDirs.disabled = true;
+        btnCheckProjectDirs.innerHTML = '<span class="material-icons">hourglass_top</span>Verificando...';
+
+        if (serverProjectDirsPreview) {
+            serverProjectDirsPreview.style.display = "block";
+            serverProjectDirsPreview.innerHTML = `<p class="exp-res-note">Calculando tamanho dos diretórios...</p>`;
+        }
+
+        try {
+            const data = await fetchJson("includes/api/admin/admin_project_export_preview.php", { method: "GET" });
+            const entries = data.entries || [];
+            const included = entries.filter((e) => e.included);
+            const excluded = entries.filter((e) => !e.included);
+
+            if (serverProjectDirsPreview) {
+                serverProjectDirsPreview.innerHTML = `
+                    <div class="dir-usage-summary">
+                        <span>Incluído: <strong>${escapeHtml(formatMb(data.included_bytes))}</strong></span>
+                        <span>Excluído: <strong>${escapeHtml(formatMb(data.excluded_bytes))}</strong></span>
+                    </div>
+                    ${renderDirUsageRows(included)}
+                `;
+            }
+
+            if (serverProjectDirsExcluded && serverProjectDirsExcludedWrap) {
+                serverProjectDirsExcludedWrap.style.display = excluded.length ? "block" : "none";
+                serverProjectDirsExcluded.innerHTML = renderDirUsageRows(excluded);
+            }
+        } catch (error) {
+            if (serverProjectDirsPreview) {
+                serverProjectDirsPreview.innerHTML = `<p class="exp-res-note">Erro ao verificar diretórios: ${escapeHtml(error.message || "falha desconhecida")}</p>`;
+            }
+            showToast(error.message || "Erro ao verificar diretórios.", "error");
+        } finally {
+            btnCheckProjectDirs.disabled = false;
+            btnCheckProjectDirs.innerHTML = originalHtml;
+        }
+    });
+
+    function formatMb(bytes) {
+        return `${((bytes || 0) / 1024 / 1024).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MB`;
+    }
 
     async function exportDataArchive(triggerButton, targetOutput) {
         if (!triggerButton) return;
@@ -2730,7 +2799,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             <button type="button"
                                 class="server-export-download"
                                 data-url="${escapeHtml(data.download_url || "#")}"
-                                data-filename="${escapeHtml(data.filename || "auto_pacote_oficial_atualizacao.zip")}"
+                                data-filename="${escapeHtml(data.filename || "glpi_pacote_oficial_atualizacao.zip")}"
                                 data-mime="application/zip">
                                 <span class="material-symbols-outlined">download</span>
                                 Salvar pacote oficial

@@ -531,6 +531,18 @@ if (empty($_SESSION['csrf_token'])) {
                                                 <small>Ao atingir o máximo de tentativas, envia e-mail ao usuário avisando do bloqueio.</small>
                                             </label>
                                         </div>
+                                        <div class="cfg-field-row">
+                                            <label style="flex:1">
+                                                Tempo mínimo da página de senha (segundos)
+                                                <input type="number" id="secPasswordLinkMinSeconds" min="10" max="3600" value="300">
+                                                <small>Mínimo que a página de definição de senha ficará aberta.</small>
+                                            </label>
+                                            <label style="flex:1">
+                                                Tempo máximo da página de senha (segundos)
+                                                <input type="number" id="secPasswordLinkMaxSeconds" min="10" max="3600" value="3600">
+                                                <small>Máximo que a página de definição de senha ficará aberta.</small>
+                                            </label>
+                                        </div>
                                         <div class="system-settings-status" id="securitySettingsStatus">
                                             <span class="material-symbols-outlined">info</span>
                                             <p>Clique em Carregar para consultar os valores atuais.</p>
