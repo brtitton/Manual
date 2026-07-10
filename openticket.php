@@ -14,6 +14,7 @@ require_once __DIR__ . '/includes/audit.php';
 require_once __DIR__ . '/includes/classes/AppSettings.php';
 require_once __DIR__ . '/includes/classes/ConfidentialTickets.php';
 require_once __DIR__ . '/includes/classes/AutomationEngine.php';
+require_once __DIR__ . '/includes/classes/TicketPasswordReset.php';
 require_once __DIR__ . '/includes/classes/TicketHistory.php';
 require_once __DIR__ . '/includes/classes/Permissions.php';
 
@@ -1056,25 +1057,7 @@ $canOpenConfidentialTicket = ConfidentialTickets::groupAllowsAccess($userGrupo);
 
 function ensure_ticket_type_visibility_columns(PDO $conn): void
 {
-    static $done = false;
-    if ($done) return;
-    $done = true;
-
-    $count = (int)$conn->query("
-        SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
-        WHERE TABLE_SCHEMA = DATABASE()
-          AND TABLE_NAME = 'ticket_types'
-          AND COLUMN_NAME IN ('visibility_mode','visibility_groups','visibility_users')
-    ")->fetchColumn();
-    if ($count >= 3) return;
-
-    if ($count < 1) {
-        $conn->exec("ALTER TABLE ticket_types ADD COLUMN visibility_mode VARCHAR(20) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'all' AFTER color");
-    }
-    if ($count < 2) {
-        try { $conn->exec("ALTER TABLE ticket_types ADD COLUMN visibility_groups VARCHAR(255) COLLATE utf8mb4_general_ci DEFAULT NULL AFTER visibility_mode"); } catch (Throwable $e) {}
-    }
-    try { $conn->exec("ALTER TABLE ticket_types ADD COLUMN visibility_users TEXT COLLATE utf8mb4_general_ci DEFAULT NULL AFTER visibility_groups"); } catch (Throwable $e) {}
+    // Schema garantido pela migration 20260616_consolida_schema_runtime.sql
 }
 
 function ticket_type_visible_for_user(array $row, $userGrupo, $userId = null, $userLogin = '', $userEmail = '', $userNivel = '')
@@ -1924,7 +1907,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // ─── Variáveis comuns para templates de e-mail de abertura ───
         require_once __DIR__ . '/includes/classes/SystemMailer.php';
         $emailLinkBase = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https://' : 'http://')
-                       . ($_SERVER['HTTP_HOST'] ?? 'localhost') . app_base_path() . '/chamados.php?ver=' . $novo_id;
+                       . ($_SERVER['HTTP_HOST'] ?? 'localhost') . '/glpi/chamados.php?ver=' . $novo_id;
         $primaryColor = '#2f86d3';
 
         // ─── (C) Abertura: notifica usuário + suporte via helper centralizado ───
@@ -1980,6 +1963,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        // Fluxo direto: gerar token e redirecionar para senha_chamado.php sem enviar e-mail
+        $passwordFlowDirect = (trim($_POST['password_flow'] ?? '') === 'direct');
+        if ($passwordFlowDirect && $usuario_id && automationTicketShouldTriggerPasswordReset($tipo_solicitacao, $motivo, $quem)) {
+            try {
+                $directResult = ticket_password_reset_create_direct($conn, $novo_id, (int)$usuario_id, $motivo);
+                if (!empty($directResult['success'])) {
+                    audit_log($conn, 'ticket_create', 'ticket', $novo_id, 'Chamado criado pelo usuário: ' . $assunto, ['motivo' => $motivo, 'urgencia' => $urgencia, 'tipo' => $tipo_solicitacao]);
+                    header('Location: ' . $directResult['link']);
+                    exit;
+                }
+            } catch (Throwable $e) {
+                error_log('[openticket] Falha ao gerar token direto de senha: ' . $e->getMessage());
+            }
+        }
+
         if ($usuario_id) {
             try {
                 $emailCorporativo = filter_var($emailCorporativoAtual, FILTER_VALIDATE_EMAIL) ? $emailCorporativoAtual : '';
@@ -2020,12 +2018,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 $_SESSION['password_reset_link'] = $resetUrl;
                             }
                         } else {
-                            $ticketFlashMessage = "Chamado criado com sucesso! A automação de senha foi acionada para o e-mail " . $destinoEfetivo . ".";
+                            $ticketFlashMessage = "Chamado criado com sucesso! O fluxo de senha foi preparado para o AUTO com envio para o e-mail " . $destinoEfetivo . ".";
                         }
                         if ($passwordEmailDestino === 'particular' && !$emailParticularPermitido) {
                             automationTicketAddHistory($conn, $novo_id, 'O envio para e-mail particular foi solicitado, mas não havia e-mail particular válido/autorizado. A automação usou o e-mail corporativo.');
                         }
-                        audit_log($conn, 'password_automation_triggered', 'ticket', $novo_id, 'Automação de senha acionada via FastAPI.', [
+                        audit_log($conn, 'password_automation_triggered', 'ticket', $novo_id, 'Fluxo de senha preparado para processamento pelo AUTO.', [
                             'ad_target' => $automationResult['ad_target'] ?? '',
                             'email_destino' => $destinoEfetivo,
                             'delivery_mode' => $deliveryMode,
@@ -2041,7 +2039,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if (empty($automationResult['skipped'])) {
                         $automationMessage = trim((string)($automationResult['message'] ?? ''));
                         error_log('Falha ao acionar automação de senha do chamado #' . $novo_id . ': ' . $automationMessage);
-                        $ticketFlashMessage = "Chamado criado com sucesso, mas a automação de senha não conseguiu acionar a API Linux.";
+                        $ticketFlashMessage = "Chamado criado com sucesso, mas nao foi possivel preparar o fluxo de senha para o AUTO.";
                         $ticketFlashType = "warning";
                     } else {
                         // Regra não compatível ou automação desativada: chamado comum segue sem ruído.
@@ -2102,13 +2100,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR" <?= app_user_theme_html_attrs() ?>>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Abrir Chamado - GLPI</title>
     
-    <link rel="stylesheet" href="includes/css/fonts-local.css">
+    <link rel="stylesheet" href="includes/css/fonts-local.css?v=<?= ver('includes/css/fonts-local.css') ?>">
     <link rel="stylesheet" href="includes/css/material-icons-local.css">
     
     <style>
@@ -2284,9 +2282,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		
     </style>
     <script src="includes/debug_console.php?page=openticket.php&v=20260509_debug"></script>
-    <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
+    <link rel="stylesheet" href="<?= css_min('includes/css/app-openticket.css') ?>" />
+    <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         (function() {
+            if (document.documentElement.hasAttribute('data-theme')) return;
+            
             var temaSalvo = 'light';
             var acessibilidadeSalva = '';
             try { temaSalvo = localStorage.getItem('glpi-theme') || 'light'; } catch (e) {}
@@ -2590,6 +2591,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="dynamic_form_id" id="dynamic_form_id" value="">
                 <input type="hidden" name="dynamic_form_answers" id="dynamic_form_answers" value="[]">
                 <input type="hidden" name="emails_cc" id="emails-cc-hidden" value="">
+                <input type="hidden" name="password_flow" id="password_flow" value="">
 
                 <?php if ($canOpenConfidentialTicket): ?>
                     <label class="confidential-ticket-toggle" for="is_confidential" title="Marcar chamado como sigiloso">
@@ -2930,6 +2932,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </script>
 	<script src="includes/js/sugestoes_kb.js?v=<?= ver('includes/js/sugestoes_kb.js') ?>"></script>
     <?php perf_inject_poll_js($conn, 'openticket'); ?>
+    <script>var OT_USER_NOME = <?= json_encode($userNome ?? 'Usuário') ?>;</script>
     <script src="includes/js/openticket.js?v=<?= ver('includes/js/openticket.js') ?>"></script>
 
     <script src="includes/js/custom-colors.js?v=<?= ver('includes/js/custom-colors.js') ?>"></script>
@@ -2937,6 +2940,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 </body>
 </html>
+
 
 
 

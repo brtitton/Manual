@@ -7,8 +7,11 @@
  *  1. Lê $_SESSION['user_prefs'] (populado no login ou na última alteração)
  *  2. Se não existir na sessão, busca do banco UMA VEZ e armazena na sessão
  *  3. Injeta <style>:root{...}</style> com as variáveis corretas
+ *  4. Resolve e aplica tema claro/escuro (data-theme) e acessibilidade (data-a11y)
+ *  5. Sincroniza localStorage com a fonte de verdade do servidor
  *
- * Resultado: cor correta em TODAS as páginas, sem JS async, sem flash, sem race condition.
+ * Resultado: cor e tema corretos em TODAS as páginas, sem JS async, sem flash,
+ * sem race condition.
  */
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
@@ -49,6 +52,24 @@ $_colorSchemes = array(
     'butter'    => array('gradient' => 'linear-gradient(135deg,#fde68a 0%,#fcd34d 100%)',    'primary' => '#eab308', 'primaryDark' => '#ca8a04'),
 
     // ── Alto contraste — máxima legibilidade (WCAG AA/AAA) ────────────────────
+    'cloud'     => array('gradient' => 'linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%)',   'primary' => '#38bdf8', 'primaryDark' => '#0ea5e9'),
+    'snow'      => array('gradient' => 'linear-gradient(135deg,#f8fafc 0%,#f1f5f9 100%)',    'primary' => '#94a3b8', 'primaryDark' => '#64748b'),
+    'vanilla'   => array('gradient' => 'linear-gradient(135deg,#fff7ed 0%,#ffedd5 100%)',    'primary' => '#fb923c', 'primaryDark' => '#ea580c'),
+    'blush'     => array('gradient' => 'linear-gradient(135deg,#fff1f2 0%,#ffe4e6 100%)',    'primary' => '#fb7185', 'primaryDark' => '#e11d48'),
+    'seafoam'   => array('gradient' => 'linear-gradient(135deg,#f0fdfa 0%,#ccfbf1 100%)',    'primary' => '#2dd4bf', 'primaryDark' => '#0d9488'),
+    'skyblue'   => array('gradient' => 'linear-gradient(135deg,#e0f2fe 0%,#bae6fd 100%)',    'primary' => '#38bdf8', 'primaryDark' => '#0284c7'),
+    'lilac'     => array('gradient' => 'linear-gradient(135deg,#faf5ff 0%,#f3e8ff 100%)',    'primary' => '#c084fc', 'primaryDark' => '#9333ea'),
+    'cream'     => array('gradient' => 'linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%)',    'primary' => '#fbbf24', 'primaryDark' => '#d97706'),
+    'pearl'     => array('gradient' => 'linear-gradient(135deg,#fafaf9 0%,#f5f5f4 100%)',    'primary' => '#a8a29e', 'primaryDark' => '#78716c'),
+    'morning'   => array('gradient' => 'linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%)',    'primary' => '#4ade80', 'primaryDark' => '#16a34a'),
+    'breeze'    => array('gradient' => 'linear-gradient(135deg,#f5f3ff 0%,#ede9fe 100%)',    'primary' => '#a78bfa', 'primaryDark' => '#7c3aed'),
+    'mist'      => array('gradient' => 'linear-gradient(135deg,#f8fafc 0%,#e2e8f0 100%)',    'primary' => '#cbd5e1', 'primaryDark' => '#64748b'),
+    'dawn'      => array('gradient' => 'linear-gradient(135deg,#fff7ed 0%,#ffedd5 100%)',    'primary' => '#fdba74', 'primaryDark' => '#f97316'),
+    'honey'     => array('gradient' => 'linear-gradient(135deg,#fefce8 0%,#fef9c3 100%)',    'primary' => '#facc15', 'primaryDark' => '#ca8a04'),
+    'fern'      => array('gradient' => 'linear-gradient(135deg,#f7fee7 0%,#ecfccb 100%)',    'primary' => '#84cc16', 'primaryDark' => '#65a30d'),
+    'aqua'      => array('gradient' => 'linear-gradient(135deg,#ecfeff 0%,#cffafe 100%)',    'primary' => '#22d3ee', 'primaryDark' => '#0891b2'),
+    'petal'     => array('gradient' => 'linear-gradient(135deg,#fdf2f8 0%,#fce7f3 100%)',    'primary' => '#f472b6', 'primaryDark' => '#db2777'),
+
     'contrast'  => array('gradient' => 'linear-gradient(135deg,#000000 0%,#1a1a1a 100%)',    'primary' => '#000000', 'primaryDark' => '#000000'),
     'ocean'     => array('gradient' => 'linear-gradient(135deg,#0c4a6e 0%,#082f49 100%)',    'primary' => '#0c4a6e', 'primaryDark' => '#082f49'),
     'forest'    => array('gradient' => 'linear-gradient(135deg,#14532d 0%,#0a3a1f 100%)',    'primary' => '#14532d', 'primaryDark' => '#0a3a1f'),
@@ -57,9 +78,13 @@ $_colorSchemes = array(
     'royal'     => array('gradient' => 'linear-gradient(135deg,#1e3a8a 0%,#1e2a6b 100%)',    'primary' => '#1e3a8a', 'primaryDark' => '#1e2a6b'),
 );
 
-// Carregar prefs da sessão ou do banco (UMA vez por sessão)
-if (!isset($_SESSION['user_prefs']) && !empty($_SESSION['user_id'])) {
-    $_SESSION['user_prefs'] = array('color' => 'green', 'font' => 'system', 'size' => 'medium');
+// Carregar prefs da sessão ou do banco (UMA vez por sessão, ou quando o user_id mudar)
+$__currentUserId = (int) ($_SESSION['user_id'] ?? 0);
+$__prefsOwnerId  = (int) ($_SESSION['user_prefs_user_id'] ?? 0);
+
+if ($__currentUserId > 0 && ($__prefsOwnerId !== $__currentUserId || !isset($_SESSION['user_prefs']))) {
+    $_SESSION['user_prefs'] = array('color' => 'green', 'font' => 'system', 'size' => 'medium', 'theme' => 'light', 'a11y' => '');
+    $_SESSION['user_prefs_user_id'] = $__currentUserId;
 
     if (!class_exists('Database')) {
         $__dbFile = __DIR__ . '/../config/database.php';
@@ -74,9 +99,15 @@ if (!isset($_SESSION['user_prefs']) && !empty($_SESSION['user_id'])) {
                 $__stmt = $__conn->prepare(
                     "SELECT preference_key, preference_value FROM user_preferences WHERE user_id = :uid"
                 );
-                $__stmt->execute(array(':uid' => (int) $_SESSION['user_id']));
+                $__stmt->execute(array(':uid' => $__currentUserId));
                 foreach ($__stmt->fetchAll(PDO::FETCH_ASSOC) as $__row) {
                     $_SESSION['user_prefs'][$__row['preference_key']] = $__row['preference_value'];
+                }
+
+                // Garante padrão explícito para tema e acessibilidade
+                if (empty($_SESSION['user_prefs']['theme'])) {
+                    $_SESSION['user_prefs']['theme'] = 'light';
+                    app_salvar_tema_no_banco($__currentUserId, 'light');
                 }
             }
         } catch (Exception $__e) {
@@ -88,6 +119,10 @@ if (!isset($_SESSION['user_prefs']) && !empty($_SESSION['user_id'])) {
 // Resolver esquema de cor
 $_colorKey = isset($_SESSION['user_prefs']['color']) ? $_SESSION['user_prefs']['color'] : 'green';
 $_scheme   = isset($_colorSchemes[$_colorKey]) ? $_colorSchemes[$_colorKey] : $_colorSchemes['green'];
+
+// Resolver tema e acessibilidade (fonte de verdade do servidor)
+$_theme = function_exists('app_resolve_user_theme') ? app_resolve_user_theme() : 'light';
+$_a11y  = function_exists('app_resolve_user_a11y') ? app_resolve_user_a11y() : '';
 
 // Derivar tokens rgba
 function _userThemeRgba($hex, $alpha) {
@@ -103,12 +138,20 @@ function _userThemeRgba($hex, $alpha) {
 
 $_p  = $_scheme['primary'];
 $_pd = $_scheme['primaryDark'];
+
+// Derivar componentes RGB para variável --custom-primary-rgb
+$_hex = ltrim($_p, '#');
+if (strlen($_hex) === 3) {
+    $_hex = $_hex[0].$_hex[0].$_hex[1].$_hex[1].$_hex[2].$_hex[2];
+}
+$_rgb = hexdec(substr($_hex, 0, 2)) . ',' . hexdec(substr($_hex, 2, 2)) . ',' . hexdec(substr($_hex, 4, 2));
 ?>
 <style id="glpi-user-theme">
 :root {
     --custom-gradient:       <?= htmlspecialchars($_scheme['gradient'],  ENT_QUOTES) ?>;
     --custom-primary:        <?= htmlspecialchars($_p,                   ENT_QUOTES) ?>;
     --custom-primary-dark:   <?= htmlspecialchars($_pd,                  ENT_QUOTES) ?>;
+    --custom-primary-rgb:    <?= $_rgb ?>;
     --custom-primary-soft:   <?= _userThemeRgba($_p, '0.10') ?>;
     --custom-primary-soft-2: <?= _userThemeRgba($_p, '0.16') ?>;
     --custom-primary-soft-3: <?= _userThemeRgba($_p, '0.22') ?>;
@@ -119,17 +162,37 @@ $_pd = $_scheme['primaryDark'];
 }
 </style>
 <script>
-// Sincronizar localStorage com a cor resolvida pelo PHP Session (fonte de verdade)
-// Isso garante que o localStorage local reflita o que está no banco
+// Aplicar tema e acessibilidade o mais cedo possível (fonte de verdade: servidor)
 (function() {
     try {
-        var phpColor = <?= json_encode($_colorKey) ?>;
-        if (phpColor && typeof localStorage !== 'undefined') {
-            localStorage.setItem('glpi-banner-color', phpColor);
+        var theme = <?= json_encode($_theme) ?>;
+        var a11y  = <?= json_encode($_a11y) ?>;
+        document.documentElement.setAttribute('data-theme', theme);
+        if (a11y) {
+            document.documentElement.setAttribute('data-a11y', a11y);
+        }
+        if (typeof localStorage !== 'undefined') {
+            localStorage.setItem('glpi-theme', theme);
+            localStorage.setItem('glpi-banner-color', <?= json_encode($_colorKey) ?>);
+            if (a11y) {
+                localStorage.setItem('glpi-a11y-mode', a11y);
+            } else {
+                localStorage.removeItem('glpi-a11y-mode');
+            }
         }
     } catch(e) {}
+})();
+
+// Token CSRF e base URL para requisições de tema/a11y vindas do JS
+(function() {
+    if (typeof window.GLPI_CSRF_TOKEN === 'undefined') {
+        window.GLPI_CSRF_TOKEN = <?= json_encode(function_exists('security_csrf_token') ? security_csrf_token() : ($_SESSION['csrf_token'] ?? '')) ?>;
+    }
+    if (typeof window.GLPI_BASE_URL === 'undefined') {
+        window.GLPI_BASE_URL = <?= json_encode(function_exists('app_base_url') ? app_base_url() : app_base_path()) ?>;
+    }
 })();
 </script>
 <?php
 // Limpar variáveis temporárias do escopo global
-unset($_colorSchemes, $_colorKey, $_scheme, $_p, $_pd);
+unset($_colorSchemes, $_colorKey, $_scheme, $_p, $_pd, $_hex, $_rgb, $_theme, $_a11y);

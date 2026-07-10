@@ -51,7 +51,7 @@ if (empty($userFoto) || !is_string($userFoto) || (!filter_var($userFoto, FILTER_
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" <?= app_user_theme_html_attrs() ?>>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -61,9 +61,11 @@ if (empty($userFoto) || !is_string($userFoto) || (!filter_var($userFoto, FILTER_
     <link rel="stylesheet" href="includes/css/material-icons-local.css?v=<?= ver('includes/css/material-icons-local.css') ?>">
     <link rel="stylesheet" href="includes/css/material-symbols-local.css?v=<?= ver('includes/css/material-symbols-local.css') ?>">
     <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
+    <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         window.CSRF_TOKEN = <?= json_encode(security_csrf_token()) ?>;
         (function() {
+            if (document.documentElement.hasAttribute('data-theme')) return;
             var temaSalvo = 'light';
             var acessibilidadeSalva = '';
             try { temaSalvo = localStorage.getItem('glpi-theme') || 'light'; } catch (e) {}

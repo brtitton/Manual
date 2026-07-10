@@ -162,3 +162,103 @@ function app_environment_name(): string {
     // Senão, detectar automaticamente
     return app_environment_is_local() ? 'DEV' : 'PROD';
 }
+
+/**
+ * Resolve a URL da foto do usuário.
+ *
+ * Se o arquivo físico não existir e o caminho estiver dentro de uploads/usuarios/,
+ * copia a imagem padrão para o local esperado, garantindo que o avatar exista.
+ *
+ * @param string|null $foto Caminho relativo do arquivo ou URL absoluta
+ * @param string $default Caminho relativo da imagem padrão
+ * @return string Caminho seguro para exibição
+ */
+function app_user_foto_url(?string $foto, string $default = 'includes/logos/profile-img.png'): string {
+    if (empty($foto) || !is_string($foto)) {
+        return $default;
+    }
+
+    // URL absoluta: mantém sem validar existência
+    if (filter_var($foto, FILTER_VALIDATE_URL)) {
+        return $foto;
+    }
+
+    $relativePath = ltrim($foto, '/');
+    $absolutePath = __DIR__ . '/../' . $relativePath;
+
+    if (is_file($absolutePath)) {
+        return $foto;
+    }
+
+    // Só recria arquivos de avatar dentro do diretório de uploads de usuários
+    if (strpos($relativePath, 'uploads/usuarios/') !== 0) {
+        return $default;
+    }
+
+    $projectDir = realpath(__DIR__ . '/..');
+    $targetDir  = dirname($absolutePath);
+    $realDir    = realpath($targetDir);
+
+    if ($realDir === false) {
+        @mkdir($targetDir, 0755, true);
+        $realDir = realpath($targetDir);
+    }
+
+    if (
+        $realDir === false ||
+        $projectDir === false ||
+        strpos(str_replace('\\', '/', $realDir), str_replace('\\', '/', $projectDir)) !== 0
+    ) {
+        return $default;
+    }
+
+    $defaultRelative = ltrim($default, '/');
+    $defaultAbsolute = __DIR__ . '/../' . $defaultRelative;
+    if (!is_file($defaultAbsolute)) {
+        return $default;
+    }
+
+    $targetFile = $realDir . '/' . basename($absolutePath);
+    if (@copy($defaultAbsolute, $targetFile)) {
+        return $foto;
+    }
+
+    return $default;
+}
+
+/**
+ * Resolve a URL base do projeto na URL.
+ * Exemplo: projeto em /var/www/auto e document root /var/www → retorna /auto/
+ *          projeto na raiz do document root → retorna ''
+ */
+function app_base_url(): string {
+    $docRoot = $_SERVER['DOCUMENT_ROOT'] ?? '';
+    if ($docRoot === '') {
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? $_SERVER['PHP_SELF'] ?? '';
+        if (strpos($scriptName, '/auto/') !== false) {
+            return '/auto/';
+        }
+        return '';
+    }
+
+    $projectDir = realpath(__DIR__ . '/..');
+    $docRootReal = realpath($docRoot);
+
+    if ($projectDir === false || $docRootReal === false) {
+        $scriptName = $_SERVER['SCRIPT_NAME'] ?? $_SERVER['PHP_SELF'] ?? '';
+        if (strpos($scriptName, '/auto/') !== false) {
+            return '/auto/';
+        }
+        return '';
+    }
+
+    $projectDir = str_replace('\\', '/', $projectDir);
+    $docRootReal = str_replace('\\', '/', $docRootReal);
+
+    if (strpos($projectDir, $docRootReal) !== 0) {
+        return '';
+    }
+
+    $base = substr($projectDir, strlen($docRootReal));
+    return $base === '' || $base === '/' ? '' : rtrim($base, '/') . '/';
+}

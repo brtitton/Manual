@@ -132,6 +132,23 @@
         coral:    { gradient: 'linear-gradient(135deg, #fda4af 0%, #fb7185 100%)', primary: '#fb7185', primaryDark: '#f43f5e' },
         powder:   { gradient: 'linear-gradient(135deg, #93c5fd 0%, #60a5fa 100%)', primary: '#60a5fa', primaryDark: '#3b82f6' },
         butter:   { gradient: 'linear-gradient(135deg, #fde68a 0%, #fcd34d 100%)', primary: '#eab308', primaryDark: '#ca8a04' },
+        cloud:    { gradient: 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)', primary: '#38bdf8', primaryDark: '#0ea5e9' },
+        snow:     { gradient: 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)', primary: '#94a3b8', primaryDark: '#64748b' },
+        vanilla:  { gradient: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)', primary: '#fb923c', primaryDark: '#ea580c' },
+        blush:    { gradient: 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)', primary: '#fb7185', primaryDark: '#e11d48' },
+        seafoam:  { gradient: 'linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)', primary: '#2dd4bf', primaryDark: '#0d9488' },
+        skyblue:  { gradient: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)', primary: '#38bdf8', primaryDark: '#0284c7' },
+        lilac:    { gradient: 'linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%)', primary: '#c084fc', primaryDark: '#9333ea' },
+        cream:    { gradient: 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)', primary: '#fbbf24', primaryDark: '#d97706' },
+        pearl:    { gradient: 'linear-gradient(135deg, #fafaf9 0%, #f5f5f4 100%)', primary: '#a8a29e', primaryDark: '#78716c' },
+        morning:  { gradient: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)', primary: '#4ade80', primaryDark: '#16a34a' },
+        breeze:   { gradient: 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)', primary: '#a78bfa', primaryDark: '#7c3aed' },
+        mist:     { gradient: 'linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)', primary: '#cbd5e1', primaryDark: '#64748b' },
+        dawn:     { gradient: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)', primary: '#fdba74', primaryDark: '#f97316' },
+        honey:    { gradient: 'linear-gradient(135deg, #fefce8 0%, #fef9c3 100%)', primary: '#facc15', primaryDark: '#ca8a04' },
+        fern:     { gradient: 'linear-gradient(135deg, #f7fee7 0%, #ecfccb 100%)', primary: '#84cc16', primaryDark: '#65a30d' },
+        aqua:     { gradient: 'linear-gradient(135deg, #ecfeff 0%, #cffafe 100%)', primary: '#22d3ee', primaryDark: '#0891b2' },
+        petal:    { gradient: 'linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%)', primary: '#f472b6', primaryDark: '#db2777' },
 
         // ── Alto contraste — máxima legibilidade (WCAG AA/AAA) ────────────────
         contrast: { gradient: 'linear-gradient(135deg, #000000 0%, #1a1a1a 100%)', primary: '#000000', primaryDark: '#000000' },
@@ -325,7 +342,8 @@
      * Sincroniza preferência com banco de dados
      */
     function syncPreferenceToDatabase(key, value) {
-        if (typeof window.CSRF_TOKEN === 'undefined') {
+        var csrfToken = window.GLPI_CSRF_TOKEN || window.CSRF_TOKEN;
+        if (typeof csrfToken === 'undefined') {
             console.warn('[custom-visual] CSRF token não disponível');
             return;
         }
@@ -340,7 +358,7 @@
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-                csrf_token: window.CSRF_TOKEN,
+                csrf_token: csrfToken,
                 preferences: preferences
             })
         })

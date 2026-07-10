@@ -15,6 +15,9 @@ if (!isset($basePath))  $basePath  = '';
 if (!isset($userNome))  $userNome  = isset($_SESSION['user_name'])  ? $_SESSION['user_name']  : 'Usuário';
 if (!isset($userCargo)) $userCargo = isset($_SESSION['user_cargo']) ? $_SESSION['user_cargo'] : '';
 if (!isset($userFoto))  $userFoto  = $basePath . 'includes/logos/profile-img.png';
+if (function_exists('app_user_foto_url')) {
+    $userFoto = app_user_foto_url($userFoto, $basePath . 'includes/logos/profile-img.png');
+}
 if (!isset($userNivel)) $userNivel = Permissions::currentLevel() ?: (isset($_SESSION['user_nivel']) ? $_SESSION['user_nivel'] : 'usuario');
 
 // Injetar variáveis CSS de tema do usuário (PHP session → sem JS async, sem flash de cor)
@@ -186,27 +189,7 @@ function _sb_active($condition) { return $condition ? ' class="active"' : ''; }
 <?php if (!defined('SIDEBAR_SCRIPTS_LOADED')): define('SIDEBAR_SCRIPTS_LOADED', true); ?>
 <script src="<?= $basePath ?>includes/js/toast.js" defer></script>
 <script src="<?= $basePath ?>includes/js/confirm-dialog.js" defer></script>
-<script>
-(function(){
-    var base = <?= json_encode($basePath) ?>;
-    function updateBadge() {
-        fetch(base + 'includes/api/notificacoes/badge.php')
-            .then(function(r){ return r.json(); })
-            .then(function(d){
-                var b = document.getElementById('navNotifyBadge');
-                if (!b) return;
-                if (d.count > 0) {
-                    b.textContent = d.count > 99 ? '99+' : d.count;
-                    b.style.display = '';
-                } else {
-                    b.style.display = 'none';
-                }
-            }).catch(function(){});
-    }
-    updateBadge();
-    setInterval(updateBadge, 60000); // polling a cada 1 minuto
-})();
-</script>
+<script src="<?= $basePath ?>includes/js/notify-badge.js" defer></script>
 <?php endif; ?>
 
 <script>

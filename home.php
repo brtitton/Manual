@@ -140,7 +140,7 @@ try {
 }
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" <?= app_user_theme_html_attrs() ?>>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -157,11 +157,13 @@ try {
             }
         })();
     </script>
-    <link rel="stylesheet" href="includes/css/fonts-local.css">
+    <link rel="stylesheet" href="includes/css/fonts-local.css?v=<?= ver('includes/css/fonts-local.css') ?>">
     <link rel="stylesheet" href="includes/css/material-icons-local.css">
-    <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
+    <link rel="stylesheet" href="<?= css_min('includes/css/app-home.css') ?>" />
+    <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         (function() {
+            if (document.documentElement.hasAttribute('data-theme')) return;
             var temaSalvo = 'light';
             var acessibilidadeSalva = '';
             try { temaSalvo = localStorage.getItem('glpi-theme') || 'light'; } catch (e) {}

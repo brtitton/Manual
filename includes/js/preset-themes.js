@@ -106,6 +106,132 @@ window.GLPIPresetThemes = (function() {
             font: 'poppins',
             size: 'medium',
             icons: 'rounded'
+        },
+        lightSoft: {
+            name: 'Claro Suave',
+            description: 'Visual leve e arejado para o dia a dia',
+            icon: 'wb_sunny',
+            color: 'cloud',
+            font: 'opensans',
+            size: 'medium',
+            icons: 'rounded'
+        },
+        morningBreeze: {
+            name: 'Brisa da Manhã',
+            description: 'Tons verdes claros com frescor visual',
+            icon: 'air',
+            color: 'morning',
+            font: 'poppins',
+            size: 'medium',
+            icons: 'rounded'
+        },
+        cleanLight: {
+            name: 'Limpo e Leve',
+            description: 'Neutro claro com mínima distração visual',
+            icon: 'cleaning_services',
+            color: 'snow',
+            font: 'system',
+            size: 'medium',
+            icons: 'outlined'
+        },
+        softFocus: {
+            name: 'Foco Suave',
+            description: 'Lilás suave para leitura prolongada',
+            icon: 'self_improvement',
+            color: 'lilac',
+            font: 'opensans',
+            size: 'large',
+            icons: 'rounded'
+        },
+        airyWhite: {
+            name: 'Branco Arejado',
+            description: 'Superfícies claras com toque elegante',
+            icon: 'cloud_queue',
+            color: 'pearl',
+            font: 'poppins',
+            size: 'medium',
+            icons: 'outlined'
+        },
+        pastelDream: {
+            name: 'Sonho Pastel',
+            description: 'Azul pastel delicado e acolhedor',
+            icon: 'nightlight_round',
+            color: 'powder',
+            font: 'nunito',
+            size: 'medium',
+            icons: 'rounded'
+        },
+        zenLight: {
+            name: 'Luz Zen',
+            description: 'Verde-água relaxante para concentrar',
+            icon: 'spa',
+            color: 'seafoam',
+            font: 'opensans',
+            size: 'large',
+            icons: 'rounded'
+        },
+        easyReading: {
+            name: 'Leitura Fácil',
+            description: 'Amarelo creme com fonte de alta legibilidade',
+            icon: 'menu_book',
+            color: 'cream',
+            font: 'verdana',
+            size: 'large',
+            icons: 'filled'
+        },
+        paperMode: {
+            name: 'Modo Papel',
+            description: 'Aparência de página para leitura confortável',
+            icon: 'description',
+            color: 'vanilla',
+            font: 'georgia',
+            size: 'medium',
+            icons: 'outlined'
+        },
+        cloudWorkspace: {
+            name: 'Workspace Nuvem',
+            description: 'Azul céu claro para ambiente de trabalho leve',
+            icon: 'cloud',
+            color: 'skyblue',
+            font: 'roboto',
+            size: 'medium',
+            icons: 'rounded'
+        },
+        honeyLight: {
+            name: 'Mel Suave',
+            description: 'Amarelo mel claro, acolhedor e sem cansar a vista',
+            icon: 'wb_twilight',
+            color: 'honey',
+            font: 'nunito',
+            size: 'medium',
+            icons: 'rounded'
+        },
+        gardenLight: {
+            name: 'Jardim Claro',
+            description: 'Verde folha claro, fresco e tranquilo',
+            icon: 'yard',
+            color: 'fern',
+            font: 'poppins',
+            size: 'medium',
+            icons: 'rounded'
+        },
+        crystalWater: {
+            name: 'Água Cristalina',
+            description: 'Ciano claro e limpo para foco sereno',
+            icon: 'water_drop',
+            color: 'aqua',
+            font: 'opensans',
+            size: 'medium',
+            icons: 'outlined'
+        },
+        petalSoft: {
+            name: 'Pétala Rosé',
+            description: 'Rosa delicado e suave para um visual leve',
+            icon: 'local_florist',
+            color: 'petal',
+            font: 'nunito',
+            size: 'medium',
+            icons: 'rounded'
         }
     };
 
@@ -164,12 +290,14 @@ window.GLPIPresetThemes = (function() {
                 }
 
                 // Sincronizar com banco
-                if (typeof window.CSRF_TOKEN !== 'undefined') {
-                    fetch('includes/api/preferences/save_preferences.php', {
+                var csrfToken = window.GLPI_CSRF_TOKEN || window.CSRF_TOKEN;
+                if (typeof csrfToken !== 'undefined') {
+                    var glpiBaseUrl = (typeof window.GLPI_BASE_URL !== 'undefined') ? window.GLPI_BASE_URL.replace(/\/$/, '') + '/' : '';
+                    fetch(glpiBaseUrl + 'includes/api/preferences/save_preferences.php', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            csrf_token: window.CSRF_TOKEN,
+                            csrf_token: csrfToken,
                             preferences: {
                                 color: theme.color,
                                 font: theme.font,
@@ -191,11 +319,11 @@ window.GLPIPresetThemes = (function() {
 
             // Confirmar ou aplicar direto
             if (!skipConfirmation && typeof confirmDialog === 'function') {
-                confirmDialog(
-                    'Aplicar Tema "' + theme.name + '"?',
-                    theme.description + '. Suas configurações atuais serão substituídas.',
-                    'info'
-                ).then(function(confirmed) {
+                confirmDialog({
+                    type: 'info',
+                    title: 'Aplicar Tema "' + theme.name + '"?',
+                    message: theme.description + '. Suas configurações atuais serão substituídas.'
+                }).then(function(confirmed) {
                     if (confirmed) {
                         confirmApply();
                     } else {

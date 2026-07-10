@@ -71,19 +71,11 @@ function kb_format_size($bytes) {
     return $bytes . ' B';
 }
 
-function kb_sanitize_content($html) {
-    $allowed = '<p><br><strong><b><em><i><u><ol><ul><li><h2><h3><h4><blockquote><code><pre><table><thead><tbody><tr><th><td><a><img>';
-    $clean = strip_tags((string)$html, $allowed);
-    $clean = preg_replace('/\son\w+\s*=\s*(".*?"|\'.*?\'|[^\s>]+)/i', '', $clean);
-    $clean = preg_replace('/javascript\s*:/i', '', $clean);
-    return $clean;
-}
-
 $firstAttachment = isset($attachments[0]) ? $attachments[0] : null;
 $publishedAt = $article && !empty($article['published_at']) ? date('d/m/Y H:i', strtotime($article['published_at'])) : null;
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" <?= app_user_theme_html_attrs() ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -92,8 +84,10 @@ $publishedAt = $article && !empty($article['published_at']) ? date('d/m/Y H:i', 
     <link rel="stylesheet" href="includes/css/material-icons-local.css?v=<?= ver('includes/css/material-icons-local.css') ?>">
     <link rel="stylesheet" href="includes/css/material-symbols-local.css?v=<?= ver('includes/css/material-symbols-local.css') ?>">
     <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>">
+    <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         (function() {
+            if (document.documentElement.hasAttribute('data-theme')) return;
             var temaSalvo = 'light';
             var acessibilidadeSalva = '';
             try { temaSalvo = localStorage.getItem('glpi-theme') || 'light'; } catch (e) {}

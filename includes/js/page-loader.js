@@ -26,15 +26,34 @@
             'animation:glpi-bar-slide 1.4s linear infinite;',
         '}',
         '#glpi-loader-chip{',
-            'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.92);opacity:0;',
-            'background:rgba(15,23,42,.92);color:#fff;backdrop-filter:blur(8px);',
-            'padding:14px 32px;border-radius:14px;font-size:16px;font-weight:600;',
+            /* Canto superior direito — centralizado colidia com modais e com o
+               toast (ambos tambem centralizados), ficando um sobre o outro. */
+            'position:fixed;top:16px;right:16px;',
+            'transform:translateY(-12px);',
+            'background:rgba(255,255,255,.92);color:#475569;',
+            'backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);',
+            'padding:12px 22px;border-radius:24px;font-size:13px;font-weight:600;',
             'letter-spacing:.3px;z-index:2147483647;pointer-events:none;',
-            'box-shadow:0 14px 40px rgba(0,0,0,.36);',
-            'transition:transform .2s cubic-bezier(.34,1.56,.64,1),opacity .18s ease;',
-            'font-family:var(--custom-font-family,system-ui,sans-serif);',
+            'box-shadow:0 8px 32px rgba(15,23,42,.12),0 2px 8px rgba(15,23,42,.06);',
+            'border:1px solid rgba(148,163,184,.22);',
+            'transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;',
+            'opacity:0;font-family:var(--custom-font-family,system-ui,sans-serif);',
         '}',
-        '#glpi-loader-chip.visible{transform:translate(-50%,-50%) scale(1);opacity:1;}',
+        'html[data-theme="dark"] #glpi-loader-chip{',
+            'background:rgba(30,41,59,.9);color:#e2e8f0;',
+            'border-color:rgba(148,163,184,.14);',
+            'box-shadow:0 8px 32px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.2);',
+        '}',
+        '#glpi-loader-chip.visible{transform:translateY(0);opacity:1;}',
+        '.glpi-loader-spinner{',
+            'display:inline-block;width:14px;height:14px;',
+            'border:2px solid rgba(100,116,139,.22);border-top-color:currentColor;',
+            'border-radius:50%;animation:glpi-spin .8s linear infinite;',
+            'vertical-align:middle;margin-right:8px;',
+        '}',
+        'html[data-theme="dark"] .glpi-loader-spinner{',
+            'border-color:rgba(226,232,240,.18);border-top-color:currentColor;',
+        '}',
         '@keyframes glpi-bar-slide{',
             '0%{background-position:250% 0}',
             '100%{background-position:-250% 0}',
@@ -54,7 +73,8 @@
     /* ── Elementos ── */
     var bar  = document.createElement('div'); bar.id  = 'glpi-loader-bar';
     var chip = document.createElement('div'); chip.id = 'glpi-loader-chip';
-    chip.textContent = 'Aguarde...';
+    chip.innerHTML = '<span class="glpi-loader-spinner" aria-hidden="true"></span><span class="glpi-loader-label">Aguarde...</span>';
+    var chipLabel = chip.querySelector('.glpi-loader-label');
 
     function mount() {
         document.body.appendChild(bar);
@@ -66,34 +86,22 @@
     /* ── Contador de operações pendentes ── */
     var _pending = 0;
     var _chipTimer = null;
-    var _maxTimer = null;
 
     function show() {
         bar.style.display = 'block';
         clearTimeout(_chipTimer);
         _chipTimer = setTimeout(function () { chip.classList.add('visible'); }, 80);
-        // Watchdog: nunca deixa o loader preso (fetch que nunca resolve,
-        // navegação/submit interceptados por JS sem done()). Libera após 15s.
-        clearTimeout(_maxTimer);
-        _maxTimer = setTimeout(forceHide, 15000);
     }
 
     function hide() {
         bar.style.display = 'none';
         chip.classList.remove('visible');
         clearTimeout(_chipTimer);
-        clearTimeout(_maxTimer);
-    }
-
-    function forceHide() {
-        _pending = 0;
-        hide();
     }
 
     function start(label) {
         _pending++;
-        if (label) chip.textContent = label;
-        else chip.textContent = 'Aguarde...';
+        if (chipLabel) chipLabel.textContent = label || 'Aguarde...';
         if (_pending === 1) show();
     }
 
@@ -102,7 +110,16 @@
         if (_pending === 0) hide();
     }
 
-    /* ── Navegação por links ── */
+    /* ── Navegação por links ──
+       Checar e.defaultPrevented aqui, em capture-phase (no document, a raiz),
+       roda ANTES de qualquer handler de bubble-phase no próprio link/form —
+       que é o padrão mais comum para intercepts JS (SPA, modal, fetch com
+       preventDefault). Resultado: essa checagem nunca via o preventDefault()
+       chamado depois, e o loader ficava "Carregando.../Processando..." visível
+       até o fallback de 8s mesmo sem navegação real. Adiar a decisão com
+       setTimeout(0) deixa TODOS os handlers do clique/submit (capture, target,
+       bubble) rodarem antes de checar o estado final de defaultPrevented. */
+    var _navTimer = null;
     document.addEventListener('click', function (e) {
         var a = e.target.closest('a[href]');
         if (!a) return;
@@ -112,24 +129,32 @@
             href.charAt(0) === '#' ||
             href.indexOf('javascript') === 0 ||
             a.getAttribute('target') === '_blank' ||
+            a.hasAttribute('download') ||          // download não descarrega a página
             e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
             a.hasAttribute('data-no-loader')
         ) return;
-        // Decide no próximo tick: se o app interceptou o link (preventDefault),
-        // NÃO há navegação — não mostra o loader (evita "Carregando..." preso).
         setTimeout(function () {
-            if (e.defaultPrevented) return;
+            if (e.defaultPrevented) return;        // link tratado por JS (toggle/SPA)
             start('Carregando...');
+            // A página descarrega → loader some com a navegação.
+            // Fallback: se NÃO descarregar (download inesperado, erro, SPA), libera o
+            // loader para não travar a tela nem poluir o contador _pending.
+            clearTimeout(_navTimer);
+            _navTimer = setTimeout(done, 8000);
         }, 0);
     }, true);
 
     /* ── Submissão de formulários ── */
+    var _submitTimer = null;
     document.addEventListener('submit', function (e) {
-        // Aguarda o handler da app (bubble) p/ saber se é form AJAX (preventDefault).
-        // Sem isso o "Processando..." fica preso em formulários que não navegam.
+        if (e.target.hasAttribute('data-no-loader')) return;
         setTimeout(function () {
             if (e.defaultPrevented) return;
             start('Processando...');
+            // Fallback: formulários AJAX (preventDefault no bubble) não descarregam a
+            // página — libera o loader para não travar a tela.
+            clearTimeout(_submitTimer);
+            _submitTimer = setTimeout(done, 8000);
         }, 0);
     }, true);
 

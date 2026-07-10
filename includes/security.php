@@ -176,6 +176,7 @@ if (!function_exists('app_purify_html')) {
 require_once __DIR__ . '/config/security_config.php';
 require_once __DIR__ . '/environment.php';
 require_once __DIR__ . '/classes/Permissions.php';
+require_once __DIR__ . '/helpers/theme_helper.php';
 
 // Profiler de performance — auto-inicia, grava apenas requests lentas (>200ms)
 if (!class_exists('PerformanceProfiler')) {
@@ -207,7 +208,22 @@ if (!defined('GLPI_SCRIPTS_INJECTED')) {
     $__perfFlag  = __DIR__ . '/config/.perf_deep_profiling';
     ob_start(function ($buf) use ($__base, $__loaderSrc, $__beaconSrc, $__perfFlag) {
         if (stripos($buf, '</body>') === false) return $buf;
-        // Base web do app exposta ao JS (evita caminhos hardcoded /glpi).
+
+        // Injeta favicon no <head> se ainda não existir (evita 404 em /favicon.ico)
+        if (stripos($buf, '</head>') !== false
+            && stripos($buf, 'rel="icon"') === false
+            && stripos($buf, "rel='icon'") === false
+            && stripos($buf, 'rel="shortcut icon"') === false
+        ) {
+            $faviconHref = (function_exists('app_base_url') ? app_base_url() : $__base) . 'favicon.ico';
+            $buf = str_ireplace(
+                '</head>',
+                '<link rel="icon" type="image/x-icon" href="' . htmlspecialchars($faviconHref, ENT_QUOTES, 'UTF-8') . '">' . "\n" . '</head>',
+                $buf
+            );
+        }
+
+        // Base web do app exposta ao JS (evita caminhos hardcoded /auto).
         $inject = '<script>window.APP_BASE=' . json_encode($__base) . ';</script>';
         $inject .= '<script src="' . htmlspecialchars($__loaderSrc, ENT_QUOTES, 'UTF-8') . '" defer></script>';
         if (is_file($__perfFlag)) {

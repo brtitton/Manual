@@ -112,7 +112,7 @@ try {
 } catch (Throwable $e) {}
 ?>
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR" <?= app_user_theme_html_attrs() ?>>
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -121,6 +121,7 @@ try {
     <link rel="stylesheet" href="../includes/css/fonts-local.css">
     <link rel="stylesheet" href="../includes/css/material-icons-local.css">
     <link rel="stylesheet" href="../<?= css_min('includes/css/app.css') ?>">
+    <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="../includes/css/custom-colors.css?v=<?= ver('includes/css/custom-colors.css') ?>">
     <style>
     /* Override: reduz padding do main nesta página para maximizar espaço do formulário */

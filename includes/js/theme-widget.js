@@ -1,6 +1,9 @@
 /**
  * Widget inferior de tema e acessibilidade.
  * Mantido no canto inferior; o ícone superior/lateral antigo fica desativado em theme.js.
+ *
+ * Agora sincroniza as preferências com o banco (user_preferences) para que o tema
+ * escolhido persista entre dispositivos e reinicializações do navegador.
  */
 
 (function() {
@@ -10,6 +13,57 @@
         theme: 'glpi-theme',
         a11y: 'glpi-a11y-mode'
     };
+
+    function getBaseUrl() {
+        if (typeof window.GLPI_BASE_URL !== 'undefined' && window.GLPI_BASE_URL) {
+            return window.GLPI_BASE_URL.replace(/\/$/, '') + '/';
+        }
+        return '';
+    }
+
+    function getCsrfToken() {
+        if (typeof window.GLPI_CSRF_TOKEN !== 'undefined' && window.GLPI_CSRF_TOKEN) {
+            return window.GLPI_CSRF_TOKEN;
+        }
+        return '';
+    }
+
+    function savePreference(key, value) {
+        var token = getCsrfToken();
+        if (!token) {
+            return;
+        }
+
+        var payload = {
+            csrf_token: token,
+            preferences: {}
+        };
+        payload.preferences[key] = value;
+
+        fetch(getBaseUrl() + 'includes/api/preferences/save_preferences.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify(payload)
+        }).then(function(response) {
+            return response.json().catch(function() { return null; });
+        }).then(function(data) {
+            if (data && data.success) {
+                // sincroniza sessão local (se houver)
+                if (typeof window.GLPI_USER_PREFS === 'object') {
+                    window.GLPI_USER_PREFS[key] = value;
+                }
+            }
+        }).catch(function(err) {
+            // Falha silenciosa: o estado local ainda está aplicado na tela.
+            if (window.console && window.console.warn) {
+                window.console.warn('Falha ao salvar preferência ' + key + ':', err);
+            }
+        });
+    }
 
     function createWidget() {
         if (document.getElementById('themeWidget')) return;
@@ -65,6 +119,9 @@
             button.setAttribute('data-tooltip', newTheme === 'dark' ? 'Modo Claro' : 'Modo Escuro');
         }
 
+        // Persistir no servidor
+        savePreference('theme', newTheme);
+
         // Vibração (se disponível)
         if ('vibrate' in navigator) {
             navigator.vibrate(30);
@@ -93,6 +150,9 @@
             }
         }
 
+        // Persistir no servidor
+        savePreference('a11y', newA11y);
+
         // Vibração (se disponível)
         if ('vibrate' in navigator) {
             navigator.vibrate(30);
@@ -100,12 +160,19 @@
     }
 
     // Aplicar tema e acessibilidade ao carregar
+    // O servidor (PHP) já define data-theme/data-a11y no <html>; mantemos a
+    // preferência do servidor quando existir e só usamos localStorage como
+    // fallback (útil para telas públicas ou antes do login).
     function applySettings() {
         const theme = localStorage.getItem(STORAGE_KEYS.theme) || 'light';
         const a11y = localStorage.getItem(STORAGE_KEYS.a11y) || '';
 
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.setAttribute('data-a11y', a11y);
+        if (!document.documentElement.hasAttribute('data-theme')) {
+            document.documentElement.setAttribute('data-theme', theme);
+        }
+        if (!document.documentElement.hasAttribute('data-a11y')) {
+            document.documentElement.setAttribute('data-a11y', a11y);
+        }
     }
 
     // Inicializar
