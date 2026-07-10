@@ -1281,6 +1281,7 @@ if (empty($_SESSION['csrf_token'])) {
     <script src="includes/js/admin_dynamic_forms.js?v=<?= ver('includes/js/admin_dynamic_forms.js') ?>"></script>
     <script src="includes/js/admin_scheduled_tasks.js?v=<?= ver('includes/js/admin_scheduled_tasks.js') ?>"></script>
     <script src="includes/js/admin_automation.js?v=<?= ver('includes/js/admin_automation.js') ?>"></script>
+    <script src="includes/js/admin_contratos_envio.js?v=<?= ver('includes/js/admin_contratos_envio.js') ?>"></script>
     <script src="includes/js/admin_usuarios_envio.js?v=<?= ver('includes/js/admin_usuarios_envio.js') ?>"></script>
     <script src="includes/js/admin_panel_visibility.js?v=<?= ver('includes/js/admin_panel_visibility.js') ?>"></script>
     <script>
