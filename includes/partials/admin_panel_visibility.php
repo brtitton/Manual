@@ -5,9 +5,11 @@ if (!isset($vis) || !is_array($vis)) {
     $vis = [];
 }
 
-function vis_is_on(array $vis, string $key): bool
-{
-    return ($vis[$key] ?? '1') === '1';
+if (!function_exists('vis_is_on')) {
+    function vis_is_on(array $vis, string $key): bool
+    {
+        return ($vis[$key] ?? '1') === '1';
+    }
 }
 
 $cards = [

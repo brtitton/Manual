@@ -16,6 +16,13 @@ $_perfDb   = new Database();
 $_perfConn = $_perfDb->getConnection();
 $vis       = AppSettings::getGroup($_perfConn, 'admin_visibility');
 
+if (!function_exists('vis_is_on')) {
+    function vis_is_on(array $vis, string $key): bool
+    {
+        return ($vis[$key] ?? '1') === '1';
+    }
+}
+
 // CSRF token
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
