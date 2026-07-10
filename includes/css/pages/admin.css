@@ -12344,3 +12344,111 @@ body.dark-theme .webhook-tool-matrix small {
     border-radius: var(--ui-radius-sm, 6px);
     background: var(--custom-primary-soft, rgba(47, 134, 211, 0.10));
 }
+
+/* === Painel de Visibilidade do Admin ==================================== */
+.vis-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.vis-panel-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: var(--ui-radius, 12px);
+    background: var(--custom-primary-soft, rgba(47, 134, 211, 0.08));
+    font-size: 0.82rem;
+    color: var(--custom-primary-text, #475569);
+}
+
+.vis-panel-status--success {
+    background: rgba(16, 185, 129, 0.10);
+    color: #047857;
+}
+
+.vis-panel-status--error {
+    background: rgba(239, 68, 68, 0.10);
+    color: #b91c1c;
+}
+
+.vis-panel-status span {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.vis-panel-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.vis-panel-group-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary, #111827);
+    margin: 0;
+}
+
+.vis-panel-group-title span {
+    font-size: 20px;
+    color: var(--custom-primary, #2f86d3);
+}
+
+.vis-panel-group-desc {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--text-secondary, #6b7280);
+}
+
+.vis-panel-toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 8px;
+}
+
+.vis-toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--ui-radius, 12px);
+    border: 1px solid var(--border-color, #e5e7eb);
+    background: var(--card-bg, #fff);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.vis-toggle-row:hover {
+    border-color: var(--custom-primary, #2f86d3);
+}
+
+.vis-toggle-icon {
+    font-size: 20px;
+    color: var(--custom-primary, #2f86d3);
+    flex-shrink: 0;
+}
+
+.vis-toggle-label {
+    flex: 1;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-primary, #111827);
+    user-select: none;
+}
+
+.vis-toggle-input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--custom-primary, #2f86d3);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.vis-toggle-track {
+    display: none;
+}

@@ -22,7 +22,7 @@ function app_settings_require_admin_json()
 }
 
 $sensitiveKeys  = array('smtp_pass', 'n8n_api_token', 'n8n_encryption_key');
-$allowedGroups  = array('system', 'smtp', 'timezone', 'n8n', 'security');
+$allowedGroups  = array('system', 'smtp', 'timezone', 'n8n', 'security', 'admin_visibility');
 
 function app_settings_mask_sensitive(array $data, array $sensitiveKeys)
 {
@@ -247,6 +247,17 @@ if ($action === 'save') {
         $linkMax = (int)($incoming['password_link_max_seconds'] ?? 0);
         if ($linkMin < 10 || $linkMax > 3600 || $linkMin >= $linkMax) {
             $errors[] = 'Tempo da página de senha inválido (mínimo e máximo devem estar entre 10 e 3600 segundos e mínimo deve ser menor que o máximo).';
+        }
+    }
+
+    if ($group === 'admin_visibility') {
+        foreach ($incoming as $k => $v) {
+            if (strpos($k, 'admin_vis_') !== 0) {
+                $errors[] = 'Chave de visibilidade inválida: ' . htmlspecialchars($k, ENT_QUOTES, 'UTF-8');
+            }
+            if (!in_array((string)$v, array('0', '1'), true)) {
+                $errors[] = 'Valor inválido para ' . htmlspecialchars($k, ENT_QUOTES, 'UTF-8') . ': use 0 ou 1.';
+            }
         }
     }
 

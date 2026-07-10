@@ -10,9 +10,11 @@ $isDeveloper = security_is_developer();
 require_once __DIR__ . '/includes/config/database.php';
 require_once __DIR__ . '/includes/classes/EnvComparator.php';
 require_once __DIR__ . '/includes/classes/ModuleRegistryAuditor.php';
+require_once __DIR__ . '/includes/classes/AppSettings.php';
 require_once __DIR__ . '/includes/components/perf_poll_inject.php';
 $_perfDb   = new Database();
 $_perfConn = $_perfDb->getConnection();
+$vis       = AppSettings::getGroup($_perfConn, 'admin_visibility');
 
 // CSRF token
 if (empty($_SESSION['csrf_token'])) {
@@ -66,26 +68,48 @@ if (empty($_SESSION['csrf_token'])) {
 
             <div class="admin-grid">
                 <?php if ($isAdmin): ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_chamados')): ?>
                 <div class="card" data-target="chamados"><span class="material-symbols-outlined">confirmation_number</span><strong>Chamados</strong></div>
+                <?php endif; ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_avisos')): ?>
                 <div class="card" data-target="avisos"><span class="material-symbols-outlined">campaign</span><strong>Avisos</strong></div>
+                <?php endif; ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_tarefas')): ?>
                 <div class="card" data-target="tarefas"><span class="material-symbols-outlined">event_repeat</span><strong>Agendamento de Tarefas</strong></div>
+                <?php endif; ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_auditoria')): ?>
                 <div class="card" data-target="auditoria"><span class="material-symbols-outlined">manage_search</span><strong>Auditoria</strong></div>
+                <?php endif; ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_gestao_conhecimento')): ?>
                 <div class="card" onclick="window.location.href='kb_v2.php'"><span class="material-symbols-outlined">school</span><strong>Gestão do Conhecimento</strong></div>
                 <?php endif; ?>
+                <?php endif; ?>
                 <?php if ($isDeveloper): ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_check_servidor')): ?>
                 <div class="card" data-target="checkServidor"><span class="material-symbols-outlined">health_and_safety</span><strong>Check servidor</strong></div>
                 <?php endif; ?>
+                <?php endif; ?>
                 <?php if ($isAdmin || $isDeveloper): ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_automacao')): ?>
                 <div class="card" data-target="automacao"><span class="material-symbols-outlined">settings_ethernet</span><strong>Automação</strong></div>
+                <?php endif; ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_automacao_studio')): ?>
                 <div class="card" onclick="window.location.href='automationstudio.php'"><span class="material-symbols-outlined">account_tree</span><strong>Automação Studio</strong></div>
+                <?php endif; ?>
                 <div class="card" data-target="configuracoesSistema"><span class="material-symbols-outlined">tune</span><strong>Configurações do Sistema</strong></div>
                 <?php endif; ?>
                 <?php if ($isDeveloper): ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_formularios')): ?>
                 <div class="card" data-target="formulariosDinamicos"><span class="material-symbols-outlined">dynamic_form</span><strong>Formulários Dinâmicos</strong></div>
                 <?php endif; ?>
+                <?php endif; ?>
                 <?php if ($isAdmin): ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_usuarios')): ?>
                 <div class="card" data-target="usuarios"><span class="material-symbols-outlined">groups</span><strong>Usuários</strong></div>
+                <?php endif; ?>
+                <?php if (vis_is_on($vis, 'admin_vis_card_informacoes')): ?>
                 <div class="card" data-target="informacoes"><span class="material-symbols-outlined">info</span><strong>Informações</strong></div>
+                <?php endif; ?>
                 <?php endif; ?>
             </div>
 
@@ -94,38 +118,51 @@ if (empty($_SESSION['csrf_token'])) {
                 <!-- ABA CHAMADOS -->
                 <div id="chamados" class="content-section">
                     <div class="chamados-subnav">
+                        <?php if (vis_is_on($vis, 'admin_vis_cham_tipos')): ?>
                         <button class="chamados-subtab" type="button" data-subtab="tiposChamado">
                             <span class="material-symbols-outlined">category</span>
                             Tipos de chamados
                         </button>
+                        <?php endif; ?>
 
+                        <?php if (vis_is_on($vis, 'admin_vis_cham_atribuir')): ?>
                         <button class="chamados-subtab" type="button" data-subtab="atribuirChamado">
                             <span class="material-symbols-outlined">assignment_ind</span>
                             Atribuir chamado
                         </button>
+                        <?php endif; ?>
 
+                        <?php if (vis_is_on($vis, 'admin_vis_cham_sla')): ?>
                         <button class="chamados-subtab" type="button" data-subtab="slaChamado">
                             <span class="material-symbols-outlined">timer</span>
                             SLA
                         </button>
+                        <?php endif; ?>
 
+                        <?php if (vis_is_on($vis, 'admin_vis_cham_usuario_novo')): ?>
                         <button class="chamados-subtab" type="button" data-subtab="usuarioNovoAcessos">
                             <span class="material-symbols-outlined">person_add</span>
                             Usuário Novo
                         </button>
+                        <?php endif; ?>
 
+                        <?php if (vis_is_on($vis, 'admin_vis_cham_templates')): ?>
                         <button class="chamados-subtab" type="button" data-subtab="templatesChamado">
                             <span class="material-symbols-outlined">quickreply</span>
                             Respostas Rápidas
                         </button>
+                        <?php endif; ?>
 
+                        <?php if (vis_is_on($vis, 'admin_vis_cham_workflow')): ?>
                         <button class="chamados-subtab" type="button" data-subtab="workflowChamado">
                             <span class="material-icons">swap_horiz</span>
                             Workflow
                         </button>
+                        <?php endif; ?>
                     </div>
 
                     <!-- SUBABA: TIPOS -->
+                    <?php if (vis_is_on($vis, 'admin_vis_cham_tipos')): ?>
                     <div id="tiposChamado" class="chamados-subcontent">
                         <div class="ticket-types-header">
                             <h2>Tipos de Chamado</h2>
@@ -139,8 +176,10 @@ if (empty($_SESSION['csrf_token'])) {
                             <div class="loading-types">Carregando tipos...</div>
                         </div>
                     </div>
+                    <?php endif; ?>
 
                     <!-- SUBABA: ATRIBUIR -->
+                    <?php if (vis_is_on($vis, 'admin_vis_cham_atribuir')): ?>
                     <div id="atribuirChamado" class="chamados-subcontent">
                         <div class="assign-section">
 
@@ -257,23 +296,31 @@ if (empty($_SESSION['csrf_token'])) {
 
                         </div>
                     </div>
+                    <?php endif; ?>
 
                     <!-- SUBABA: SLA -->
+                    <?php if (vis_is_on($vis, 'admin_vis_cham_sla')): ?>
                     <div id="slaChamado" class="chamados-subcontent">
                         <?php require __DIR__ . '/includes/partials/admin_sla_panel.php'; ?>
                     </div>
+                    <?php endif; ?>
 
                     <!-- SUBABA: TEMPLATES DE RESPOSTA -->
+                    <?php if (vis_is_on($vis, 'admin_vis_cham_templates')): ?>
                     <div id="templatesChamado" class="chamados-subcontent">
                         <?php require __DIR__ . '/includes/partials/admin_templates_panel.php'; ?>
                     </div>
+                    <?php endif; ?>
 
                     <!-- SUBABA: WORKFLOW -->
+                    <?php if (vis_is_on($vis, 'admin_vis_cham_workflow')): ?>
                     <div id="workflowChamado" class="chamados-subcontent">
                         <?php require __DIR__ . '/includes/partials/admin_workflow_panel.php'; ?>
                     </div>
+                    <?php endif; ?>
 
                     <!-- SUBABA: USUÁRIO NOVO - ACESSOS -->
+                    <?php if (vis_is_on($vis, 'admin_vis_cham_usuario_novo')): ?>
                     <div id="usuarioNovoAcessos" class="chamados-subcontent">
                         <div class="ticket-types-header">
                             <h2>Acessos — Formulário Usuário Novo</h2>
@@ -305,10 +352,10 @@ if (empty($_SESSION['csrf_token'])) {
                             </div>
                         </div>
                     </div>
+                    <?php endif; ?>
                 </div>
 
                 <?php require __DIR__ . '/includes/partials/admin_notifications_panel.php'; ?>
-
                 <?php require __DIR__ . '/includes/partials/admin_scheduled_tasks_panel.php'; ?>
                 <?php if ($isDeveloper) require __DIR__ . '/includes/partials/admin_server_check_panel.php'; ?>
                 <?php if ($isAdmin || $isDeveloper): ?>
@@ -325,6 +372,7 @@ if (empty($_SESSION['csrf_token'])) {
 
                         <div class="server-accordion-list">
                             <?php if ($isDeveloper): ?>
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_sessao')): ?>
                             <details class="server-accordion">
                                 <summary>
                                     <span class="material-symbols-outlined">timer</span>
@@ -381,7 +429,9 @@ if (empty($_SESSION['csrf_token'])) {
                                 </div>
                             </details>
                             <?php endif; ?>
+                            <?php endif; ?>
                             <?php if ($isDeveloper): ?>
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_smtp')): ?>
                             <!-- SMTP -->
                             <details class="server-accordion" id="accordionSmtp">
                                 <summary>
@@ -471,7 +521,9 @@ if (empty($_SESSION['csrf_token'])) {
                                     </form>
                                 </div>
                             </details>
+                            <?php endif; ?>
 
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_seguranca')): ?>
                             <!-- Segurança -->
                             <details class="server-accordion" id="accordionSecurity">
                                 <summary>
@@ -561,15 +613,27 @@ if (empty($_SESSION['csrf_token'])) {
                                 </div>
                             </details>
                             <?php endif; ?>
+                            <?php endif; ?>
                             <?php if ($isAdmin || $isDeveloper): ?>
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_email_ticket')): ?>
                             <?php require __DIR__ . '/includes/partials/admin_email_ticket_panel.php'; ?>
+                            <?php endif; ?>
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_ip_blacklist')): ?>
                             <?php require __DIR__ . '/includes/partials/admin_ip_blacklist_panel.php'; ?>
+                            <?php endif; ?>
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_desempenho')): ?>
                             <?php require __DIR__ . '/includes/partials/admin_performance_panel.php'; ?>
                             <?php endif; ?>
+                            <?php endif; ?>
                             <?php if ($isDeveloper): ?>
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_cadastros')): ?>
                             <?php require __DIR__ . '/includes/partials/admin_technical_catalogs_panel.php'; ?>
                             <?php endif; ?>
+                            <?php endif; ?>
+                            <?php if (vis_is_on($vis, 'admin_vis_conf_calendario')): ?>
                             <?php require __DIR__ . '/includes/partials/admin_calendar_panel.php'; ?>
+                            <?php endif; ?>
+                            <?php require __DIR__ . '/includes/partials/admin_panel_visibility.php'; ?>
                         </div>
                     </div>
                 </div>
@@ -1218,6 +1282,7 @@ if (empty($_SESSION['csrf_token'])) {
     <script src="includes/js/admin_dynamic_forms.js?v=<?= ver('includes/js/admin_dynamic_forms.js') ?>"></script>
     <script src="includes/js/admin_scheduled_tasks.js?v=<?= ver('includes/js/admin_scheduled_tasks.js') ?>"></script>
     <script src="includes/js/admin_automation.js?v=<?= ver('includes/js/admin_automation.js') ?>"></script>
+    <script src="includes/js/admin_panel_visibility.js?v=<?= ver('includes/js/admin_panel_visibility.js') ?>"></script>
     <script>
     let ticketFecharAtual = null;
 
