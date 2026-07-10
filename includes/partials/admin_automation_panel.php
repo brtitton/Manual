@@ -84,6 +84,14 @@ try {
                 <span class="material-symbols-outlined">terminal</span>
                 Fila
             </button>
+            <button type="button" class="automation-tab" data-automation-tab="envio-lote" role="tab" aria-selected="false" aria-controls="automation-panel-envio-lote" id="automation-tab-envio-lote">
+                <span class="material-symbols-outlined">contact_mail</span>
+                Envio em Lote
+            </button>
+            <button type="button" class="automation-tab" data-automation-tab="modulos" role="tab" aria-selected="false" aria-controls="automation-panel-modulos" id="automation-tab-modulos">
+                <span class="material-symbols-outlined">folder_zip</span>
+                Módulos
+            </button>
         </nav>
 
         <div class="automation-tab-hint" id="automationTabHint" aria-live="polite">
@@ -1010,6 +1018,13 @@ try {
                     </div>
                 </div>
             </details>
+        </section>
+
+        <?php require __DIR__ . '/admin_contratos_envio_panel.php'; ?>
+
+        <!-- TAB: Download de Módulos -->
+        <section class="automation-tab-panel" data-automation-panel="modulos" id="automation-panel-modulos" role="tabpanel" aria-labelledby="automation-tab-modulos" hidden>
+            <?php require __DIR__ . '/admin_module_zip_panel.php'; ?>
         </section>
     </div>
 </div>

@@ -50,6 +50,11 @@
             icon: "terminal",
             title: "Fila e operação",
             text: "Acompanhe jobs, crie testes de fila e faça manutenção de execuções com erro."
+        },
+        "envio-lote": {
+            icon: "contact_mail",
+            title: "Envio em Lote",
+            text: "Importe contratos do xlsx, gerencie templates de e-mail com anexo e envie em lote para os titulares."
         }
     };
 

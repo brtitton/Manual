@@ -1,0 +1,313 @@
+{
+  "modulos": [
+    {
+      "id": "overview",
+      "nome": "Visão Geral da Automação",
+      "tab": "overview",
+      "descricao": "KPIs da fila, mapa operacional, modelos rápidos e lista de automações cadastradas",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/classes/AppSettings.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "builder",
+      "nome": "Construtor de Automação (Regras)",
+      "tab": "builder",
+      "descricao": "Formulário de criação e edição de regras de automação: gatilho, executor, ação e retorno",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/api/admin/admin_automation.php",
+        "includes/classes/AutomationEngine.php",
+        "includes/classes/AutomationQueue.php",
+        "includes/classes/AutomationAgent.php",
+        "includes/classes/AppSettings.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "automationAgentsCard",
+      "nome": "Conectores — Agentes Python/n8n/custom",
+      "tab": "connectors",
+      "descricao": "Cadastro e gerenciamento de agentes de automação (Python, n8n, custom)",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/api/admin/admin_automation.php",
+        "includes/classes/AutomationAgent.php",
+        "includes/classes/AppSettings.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "automationN8nSettingsCard",
+      "nome": "Conectores — Configurações n8n",
+      "tab": "connectors",
+      "descricao": "URL base do n8n e webhooks de saída: criar usuário, grupo, e-mail, VPN",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/api/admin/admin_automation.php",
+        "includes/classes/N8nClient.php",
+        "includes/classes/AppSettings.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "automationBridgeCard",
+      "nome": "Webhooks — Ponte Agente Python",
+      "tab": "integrations",
+      "descricao": "Exibe a URL da ponte Linux usada pelo agente Python (GLPI_BRIDGE_URL)",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/api/automation/linux_bridge.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "automationWebhookReceiverCard",
+      "nome": "Webhooks — Receptor GLPI",
+      "tab": "integrations",
+      "descricao": "Configura receptor de eventos externos que cria/atualiza/fecha chamados automaticamente",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/api/automation/webhook_receiver.php",
+        "includes/api/admin/admin_automation.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "automationOutgoingWebhooksCard",
+      "nome": "Webhooks — Saída n8n/API",
+      "tab": "integrations",
+      "descricao": "URLs dos webhooks de saída para n8n: criar usuário, grupo, e-mail, VPN, senha e períodos",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/api/admin/admin_automation.php",
+        "includes/api/n8n/disparar_webhook.php",
+        "includes/api/n8n/n8n_email_tickets.php",
+        "includes/api/n8n/n8n_password_tasks.php",
+        "includes/api/n8n/n8n_periodos_usuarios.php",
+        "includes/classes/N8nClient.php",
+        "includes/classes/AppSettings.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionWebhookEndpoints",
+      "nome": "Webhook Manager — Receptores de Entrada",
+      "tab": "integrations",
+      "descricao": "CRUD de receptores webhook com slug, token, handler, plataforma e fila de execução",
+      "arquivos": [
+        "includes/partials/admin_webhook_manager_panel.php",
+        "includes/api/admin/admin_webhook_manager.php",
+        "includes/api/webhook/receive.php",
+        "includes/classes/WebhookManager.php",
+        "includes/classes/WebhookHandlerInterface.php",
+        "includes/classes/webhook_handlers/UniversalWebhookHandler.php",
+        "includes/classes/webhook_handlers/SghBoletoHandler.php",
+        "includes/js/admin_webhook_manager.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionWebhookLogs",
+      "nome": "Webhook Manager — Logs de Entrada",
+      "tab": "integrations",
+      "descricao": "Histórico de payloads recebidos, status HTTP, tempo de resposta e limpeza de logs antigos",
+      "arquivos": [
+        "includes/partials/admin_webhook_manager_panel.php",
+        "includes/api/admin/admin_webhook_logs.php",
+        "includes/classes/WebhookManager.php",
+        "includes/js/admin_webhook_manager.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionSghBoleto",
+      "nome": "Webhook — SGH/COHAB Boletos Recebidos",
+      "tab": "integrations",
+      "descricao": "Painel de boletos recebidos via receptor SGH com busca, paginação e exportação CSV",
+      "arquivos": [
+        "includes/partials/admin_webhook_manager_panel.php",
+        "includes/api/admin/admin_sgh_boleto_panel.php",
+        "includes/classes/webhook_handlers/SghBoletoHandler.php",
+        "includes/classes/WebhookManager.php",
+        "includes/js/admin_webhook_manager.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "ops",
+      "nome": "Fila de Execução (Ops)",
+      "tab": "ops",
+      "descricao": "Filas por agente, disparo de job de teste, jobs pendentes, em execução e com erro",
+      "arquivos": [
+        "includes/partials/admin_automation_panel.php",
+        "includes/api/admin/admin_automation.php",
+        "includes/classes/AutomationQueue.php",
+        "includes/classes/AutomationAgent.php",
+        "includes/classes/AutomationEngine.php",
+        "includes/js/admin_automation.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionContratosGrid",
+      "nome": "Envio em Lote — Contratos Importados",
+      "tab": "envio-lote",
+      "descricao": "Importação de planilha XLSX, envio de e-mail em lote, PDF por contrato, exportação CSV/JSON/links WPP, vinculação automática de PDFs, padronização de campos e importação de CPFs",
+      "arquivos": [
+        "includes/partials/admin_contratos_envio_panel.php",
+        "includes/api/contratos/listar_contratos.php",
+        "includes/api/contratos/importar_planilha.php",
+        "includes/api/contratos/validar_planilha.php",
+        "includes/api/contratos/_planilha_parser.php",
+        "includes/api/contratos/modelo_planilha.php",
+        "includes/api/contratos/importar_cpf.php",
+        "includes/api/contratos/modelo_cpf.php",
+        "includes/api/contratos/editar_contrato.php",
+        "includes/api/contratos/exportar_contratos.php",
+        "includes/api/contratos/validar_vinculos.php",
+        "includes/api/contratos/vincular_pdf_auto.php",
+        "includes/api/contratos/anexar_pdf_cpf.php",
+        "includes/api/contratos/limpar_pdf_import.php",
+        "includes/api/contratos/listar_cpfs_grid.php",
+        "includes/api/contratos/importar_boletos_upload.php",
+        "includes/api/contratos/desvincular_pdf.php",
+        "includes/api/contratos/desvincular_link.php",
+        "includes/api/contratos/visualizar_pdf.php",
+        "includes/api/contratos/padronizar_campos.php",
+        "includes/api/contratos/selecionar_ids.php",
+        "includes/api/contratos/gerar_link_pdf.php",
+        "includes/api/contratos/upload_anexo.php",
+        "includes/api/contratos/_boleto_link.php",
+        "includes/api/contratos/confirmar_recebimento.php",
+        "includes/api/contratos/confirmar_email.php",
+        "includes/api/contratos/reter_contrato.php",
+        "includes/api/contratos/email_lote_config.php",
+        "includes/classes/SystemMailer.php",
+        "includes/classes/EmailValidator.php",
+        "includes/classes/EmailConfirmados.php",
+        "includes/classes/EmailLog.php",
+        "database/migrations/20260706_0001_contratos_retencao_por_canal.sql",
+        "database/migrations/20260706_0002_email_confirmados.sql",
+        "database/migrations/20260706_0003_status_email_aguardando.sql",
+        "database/migrations/20260710_add_status_contrato_whatsapp_contratos.sql",
+        "includes/sql/whatsapp_contratos.sql",
+        "includes/js/admin_contratos_envio.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionPdfIndexer",
+      "nome": "Envio em Lote — Indexador de PDFs",
+      "tab": "envio-lote",
+      "descricao": "Varre contratos_anexos/ (ou diretório escolhido dentro de includes/docs/) recursivamente, extrai campos de boletos COHAB via pdftotext (ou por coordenada exata para os modelos 5 e 6) e gera index.json. Inclui geração de boleto DAE em PDF a partir dos dados extraídos, com roteamento automático de modelo pelo prefixo do arquivo (Boleto_5_ → modelo 5, Boleto_6_ → modelo 6)",
+      "arquivos": [
+        "includes/partials/admin_contratos_envio_panel.php",
+        "includes/api/contratos/extrair_pdf_info.php",
+        "includes/api/contratos/download_pdf_index.php",
+        "includes/api/contratos/listar_pdf_index.php",
+        "includes/api/contratos/gerar_boleto_indexado.php",
+        "includes/classes/BoletoDaeRenderer.php",
+        "includes/classes/BoletoDae05Renderer.php",
+        "includes/classes/BoletoModelo5Parser.php",
+        "includes/classes/BoletoDae06Renderer.php",
+        "includes/classes/BoletoModelo6Parser.php",
+        "includes/classes/BarcodeITF.php",
+        "includes/modelos/modelo_1_a4.png",
+        "includes/modelos/modelo_5.png",
+        "includes/modelos/modelo_6.png",
+        "includes/js/admin_contratos_envio.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionBoletoCorreios",
+      "nome": "Envio em Lote — Gerar Boleto (Correios)",
+      "tab": "envio-lote",
+      "descricao": "Lê o arquivo e-Carta dos Correios (includes/correios/*.txt) e gera o DAE em PDF por registro, com busca e paginação",
+      "arquivos": [
+        "includes/partials/admin_contratos_envio_panel.php",
+        "includes/api/contratos/listar_correios.php",
+        "includes/api/contratos/gerar_boleto_correios.php",
+        "includes/api/contratos/upload_correios.php",
+        "includes/api/contratos/excluir_correios.php",
+        "includes/classes/CorreiosServicoParser.php",
+        "includes/classes/BoletoDaeRenderer.php",
+        "includes/classes/BarcodeITF.php",
+        "includes/modelos/modelo_1_a4.png",
+        "includes/js/admin_contratos_envio.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "mzAccordion",
+      "nome": "Download de Módulos (ZIP)",
+      "tab": "modulos",
+      "descricao": "Catálogo de módulos com download .zip individual, editor JSON do manifesto e detecção de módulos não catalogados",
+      "arquivos": [
+        "includes/partials/admin_module_zip_panel.php",
+        "includes/api/admin/module_zip_download.php",
+        "includes/api/admin/module_zip_save.php",
+        "includes/api/admin/module_zip_scan.php",
+        "includes/config/module_zip_manifest.json",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionTemplatesEmail",
+      "nome": "Envio em Lote — Templates de E-mail",
+      "tab": "envio-lote",
+      "descricao": "CRUD de templates de e-mail com assunto, corpo HTML, PDF/arquivo vinculado e link externo",
+      "arquivos": [
+        "includes/partials/admin_contratos_envio_panel.php",
+        "includes/api/contratos/salvar_template.php",
+        "includes/api/contratos/listar_anexos.php",
+        "includes/api/contratos/upload_anexo.php",
+        "includes/api/contratos/enviar_email_contrato.php",
+        "includes/api/contratos/confirmar_recebimento.php",
+        "includes/api/contratos/_boleto_link.php",
+        "includes/classes/SystemMailer.php",
+        "includes/sql/whatsapp_contratos.sql",
+        "includes/js/admin_contratos_envio.js",
+        "includes/css/pages/admin.css"
+      ]
+    },
+    {
+      "id": "accordionUsuariosTemplates",
+      "nome": "Usuários — Templates de E-mail e Envio em Lote",
+      "tab": "usuarios",
+      "descricao": "Accordion no módulo Usuários: CRUD de templates de e-mail (nome, assunto, corpo HTML, anexo) e grade de usuários com seleção por checkbox para envio em lote. Variáveis: {nome} {cpf} {matricula} {email} {email_particular} {telefone} {telefone_particular} {cargo} {setor}",
+      "arquivos": [
+        "includes/partials/admin_usuarios_panel.php",
+        "includes/api/usuarios/salvar_template_usuario.php",
+        "includes/api/usuarios/upload_template_usuario_anexo.php",
+        "includes/api/usuarios/listar_usuarios_grid.php",
+        "includes/api/usuarios/enviar_email_usuario.php",
+        "includes/classes/SystemMailer.php",
+        "includes/classes/EmailValidator.php",
+        "includes/classes/EmailConfirmados.php",
+        "includes/classes/EmailLog.php",
+        "database/migrations/20260705_0001_usuarios_email_template.sql",
+        "includes/js/admin_usuarios_envio.js",
+        "includes/css/pages/admin.css"
+      ]
+    }
+  ],
+  "helpers_compartilhados": [
+    "includes/security.php",
+    "includes/config/database.php",
+    "includes/audit.php",
+    "includes/classes/AppSettings.php",
+    "includes/js/confirm-dialog.js",
+    "includes/js/toast.js"
+  ]
+}
