@@ -653,15 +653,7 @@ if (empty($_SESSION['csrf_token'])) {
 
                 <!-- ABA USUÁRIOS -->
                 <div id="usuarios" class="content-section">
-                    <div class="usuarios-redirect-box">
-                        <span class="material-symbols-outlined usuarios-redirect-icon">groups</span>
-                        <h3 class="usuarios-redirect-title">Gerenciar Usuários</h3>
-                        <p class="usuarios-redirect-text">Clique no botão abaixo para acessar a página de usuários</p>
-                        <a href="users.php" class="btn-primary usuarios-redirect-link">
-                            <span class="material-symbols-outlined">arrow_forward</span>
-                            Ir para Usuários
-                        </a>
-                    </div>
+                    <?php require __DIR__ . '/includes/partials/admin_usuarios_panel.php'; ?>
                 </div>
 
                 <div id="informacoes" class="content-section"></div>
@@ -1289,6 +1281,7 @@ if (empty($_SESSION['csrf_token'])) {
     <script src="includes/js/admin_dynamic_forms.js?v=<?= ver('includes/js/admin_dynamic_forms.js') ?>"></script>
     <script src="includes/js/admin_scheduled_tasks.js?v=<?= ver('includes/js/admin_scheduled_tasks.js') ?>"></script>
     <script src="includes/js/admin_automation.js?v=<?= ver('includes/js/admin_automation.js') ?>"></script>
+    <script src="includes/js/admin_usuarios_envio.js?v=<?= ver('includes/js/admin_usuarios_envio.js') ?>"></script>
     <script src="includes/js/admin_panel_visibility.js?v=<?= ver('includes/js/admin_panel_visibility.js') ?>"></script>
     <script>
     let ticketFecharAtual = null;
