@@ -283,10 +283,6 @@ window.GLPIPresetThemes = (function() {
                 // Aplicar ícones
                 if (theme.icons) {
                     localStorage.setItem('glpi-icon-style', theme.icons);
-                    // Trigger apply icons (se função existir)
-                    if (typeof window.applyGLPIIconStyle === 'function') {
-                        window.applyGLPIIconStyle(theme.icons);
-                    }
                 }
 
                 // Sincronizar com banco

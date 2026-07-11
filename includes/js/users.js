@@ -888,36 +888,25 @@ function initNotifyBadge() {
     const badge        = document.getElementById("navNotifyBadge");
     const isNotifyPage = window.location.pathname.toLowerCase().includes("notify.php");
 
-    console.log("Badge encontrada?", !!badge);
-
-    async function loadUnreadCount() {
+    function updateBadge(count) {
         if (!badge) return;
-        try {
-            const res  = await fetch("includes/api/notificacoes/notifications_unread_count.php", {
-                credentials: "same-origin",
-                cache: "no-store"
-            });
-            const data = await res.json();
-            console.log("Contador notify:", data);
-            if (!res.ok || !data.ok) return;
-
-            const count = Number(data.unread || 0);
-
-            if (isNotifyPage || count === 0) {
-                badge.style.display = "none";
-            } else {
-                badge.textContent   = count > 9 ? "9+" : String(count);
-                badge.style.display = "inline-block";
-            }
-        } catch (err) {
-            console.error("Erro ao carregar contador de notificações:", err);
+        if (isNotifyPage || count === 0) {
+            badge.style.display = "none";
+        } else {
+            badge.textContent   = count > 9 ? "9+" : String(count);
+            badge.style.display = "inline-block";
         }
     }
 
-    loadUnreadCount();
-    setInterval(loadUnreadCount, window.NOTIFY_POLL_INTERVAL || 10000);
-    // Poll imediato ao voltar para a aba (tempo real sem aumentar carga em 2o plano)
-    document.addEventListener("visibilitychange", function () { if (!document.hidden) loadUnreadCount(); });
-    // Hook global: ações relevantes podem forcar atualizacao imediata do contador
-    window.glpiRefreshNotify = loadUnreadCount;
+    // Ouvir evento global do notify-badge.js (único polling)
+    document.addEventListener('glpi:notify:count', function(e) {
+        updateBadge(e.detail.count);
+    });
+
+    // Hook global: ações relevantes podem forçar atualização imediata
+    window.glpiRefreshNotify = function() {
+        if (typeof window.glpiRefreshNotify === 'function') {
+            window.glpiRefreshNotify();
+        }
+    };
 }

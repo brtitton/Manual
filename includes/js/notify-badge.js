@@ -10,6 +10,20 @@
 
         var isNotifyPage = window.location.pathname.toLowerCase().includes("notify.php");
 
+        function updateBadgeUI(count) {
+            if (isNotifyPage || count === 0) {
+                badge.style.display = "none";
+                if (!isNotifyPage) {
+                    badge.textContent = "";
+                }
+            } else {
+                badge.textContent = count > 9 ? "9+" : String(count);
+                badge.style.display = "inline-block";
+            }
+            // Emitir evento para outras páginas ouvirem
+            document.dispatchEvent(new CustomEvent('glpi:notify:count', { detail: { count: count } }));
+        }
+
         async function loadUnreadCount() {
             try {
                 var res = await fetch("includes/api/notificacoes/notifications_unread_count.php", {
@@ -22,16 +36,7 @@
                 if (!res.ok || !data.ok) return;
 
                 var count = Number(data.unread || 0);
-
-                if (isNotifyPage || count === 0) {
-                    badge.style.display = "none";
-                    if (!isNotifyPage) {
-                        badge.textContent = "";
-                    }
-                } else {
-                    badge.textContent = count > 9 ? "9+" : String(count);
-                    badge.style.display = "inline-block";
-                }
+                updateBadgeUI(count);
             } catch (err) {
                 console.error("Erro ao carregar contador de notificacoes:", err);
             }

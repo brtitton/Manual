@@ -78,6 +78,29 @@ $_colorSchemes = array(
     'royal'     => array('gradient' => 'linear-gradient(135deg,#1e3a8a 0%,#1e2a6b 100%)',    'primary' => '#1e3a8a', 'primaryDark' => '#1e2a6b'),
 );
 
+// Mapas de fontes — espelho do custom-colors.js
+$_fontFamilies = array(
+    'system'    => "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif",
+    'roboto'    => "'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    'opensans'  => "'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    'montserrat'=> "'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    'poppins'   => "'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    'nunito'    => "'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    'arial'     => "Arial, 'Helvetica Neue', Helvetica, sans-serif",
+    'calibri'   => "Calibri, 'Segoe UI', Tahoma, sans-serif",
+    'verdana'   => "Verdana, Geneva, Tahoma, sans-serif",
+    'georgia'   => "Georgia, 'Times New Roman', Times, serif",
+    'times'     => "'Times New Roman', Times, Georgia, serif",
+    'lucida'    => "'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', sans-serif"
+);
+
+$_fontSizes = array(
+    'small'  => array('base' => '12px', 'small' => '10px', 'large' => '14px', 'heading' => '20px', 'lineHeight' => '1.4'),
+    'medium' => array('base' => '14px', 'small' => '12px', 'large' => '16px', 'heading' => '24px', 'lineHeight' => '1.5'),
+    'large'  => array('base' => '16px', 'small' => '14px', 'large' => '18px', 'heading' => '28px', 'lineHeight' => '1.6'),
+    'xlarge' => array('base' => '18px', 'small' => '16px', 'large' => '20px', 'heading' => '32px', 'lineHeight' => '1.7')
+);
+
 // Carregar prefs da sessão ou do banco (UMA vez por sessão, ou quando o user_id mudar)
 $__currentUserId = (int) ($_SESSION['user_id'] ?? 0);
 $__prefsOwnerId  = (int) ($_SESSION['user_prefs_user_id'] ?? 0);
@@ -120,6 +143,21 @@ if ($__currentUserId > 0 && ($__prefsOwnerId !== $__currentUserId || !isset($_SE
 $_colorKey = isset($_SESSION['user_prefs']['color']) ? $_SESSION['user_prefs']['color'] : 'green';
 $_scheme   = isset($_colorSchemes[$_colorKey]) ? $_colorSchemes[$_colorKey] : $_colorSchemes['green'];
 
+// Resolver fonte
+$_fontKey = isset($_SESSION['user_prefs']['font']) ? $_SESSION['user_prefs']['font'] : 'system';
+$_font    = isset($_fontFamilies[$_fontKey]) ? $_fontFamilies[$_fontKey] : $_fontFamilies['system'];
+
+// Resolver tamanho de fonte
+$_sizeKey = isset($_SESSION['user_prefs']['size']) ? $_SESSION['user_prefs']['size'] : 'medium';
+$_size    = isset($_fontSizes[$_sizeKey]) ? $_fontSizes[$_sizeKey] : $_fontSizes['medium'];
+
+// Resolver fonte e tamanho
+$_fontKey = isset($_SESSION['user_prefs']['font']) ? $_SESSION['user_prefs']['font'] : 'system';
+$_font    = isset($_fontFamilies[$_fontKey]) ? $_fontFamilies[$_fontKey] : $_fontFamilies['system'];
+
+$_sizeKey = isset($_SESSION['user_prefs']['size']) ? $_SESSION['user_prefs']['size'] : 'medium';
+$_size    = isset($_fontSizes[$_sizeKey]) ? $_fontSizes[$_sizeKey] : $_fontSizes['medium'];
+
 // Resolver tema e acessibilidade (fonte de verdade do servidor)
 $_theme = function_exists('app_resolve_user_theme') ? app_resolve_user_theme() : 'light';
 $_a11y  = function_exists('app_resolve_user_a11y') ? app_resolve_user_a11y() : '';
@@ -159,6 +197,12 @@ $_rgb = hexdec(substr($_hex, 0, 2)) . ',' . hexdec(substr($_hex, 2, 2)) . ',' . 
     --custom-primary-hover:  <?= _userThemeRgba($_p, '0.12') ?>;
     --custom-primary-shadow: <?= _userThemeRgba($_p, '0.18') ?>;
     --custom-primary-text:   <?= htmlspecialchars($_pd, ENT_QUOTES) ?>;
+    --custom-font-family:    <?= htmlspecialchars($_font, ENT_QUOTES) ?>;
+    --custom-font-size-base: <?= htmlspecialchars($_size['base'],     ENT_QUOTES) ?>;
+    --custom-font-size-small:<?= htmlspecialchars($_size['small'],    ENT_QUOTES) ?>;
+    --custom-font-size-large:<?= htmlspecialchars($_size['large'],    ENT_QUOTES) ?>;
+    --custom-font-size-heading:<?= htmlspecialchars($_size['heading'], ENT_QUOTES) ?>;
+    --custom-line-height:    <?= htmlspecialchars($_size['lineHeight'], ENT_QUOTES) ?>;
 }
 </style>
 <script>
@@ -174,6 +218,8 @@ $_rgb = hexdec(substr($_hex, 0, 2)) . ',' . hexdec(substr($_hex, 2, 2)) . ',' . 
         if (typeof localStorage !== 'undefined') {
             localStorage.setItem('glpi-theme', theme);
             localStorage.setItem('glpi-banner-color', <?= json_encode($_colorKey) ?>);
+            localStorage.setItem('glpi-font-family', <?= json_encode($_fontKey) ?>);
+            localStorage.setItem('glpi-font-size', <?= json_encode($_sizeKey) ?>);
             if (a11y) {
                 localStorage.setItem('glpi-a11y-mode', a11y);
             } else {
@@ -195,4 +241,4 @@ $_rgb = hexdec(substr($_hex, 0, 2)) . ',' . hexdec(substr($_hex, 2, 2)) . ',' . 
 </script>
 <?php
 // Limpar variáveis temporárias do escopo global
-unset($_colorSchemes, $_colorKey, $_scheme, $_p, $_pd, $_hex, $_rgb, $_theme, $_a11y);
+unset($_colorSchemes, $_fontFamilies, $_fontSizes, $_colorKey, $_fontKey, $_sizeKey, $_scheme, $_font, $_size, $_p, $_pd, $_hex, $_rgb, $_theme, $_a11y);
