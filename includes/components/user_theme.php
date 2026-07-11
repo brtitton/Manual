@@ -151,13 +151,6 @@ $_font    = isset($_fontFamilies[$_fontKey]) ? $_fontFamilies[$_fontKey] : $_fon
 $_sizeKey = isset($_SESSION['user_prefs']['size']) ? $_SESSION['user_prefs']['size'] : 'medium';
 $_size    = isset($_fontSizes[$_sizeKey]) ? $_fontSizes[$_sizeKey] : $_fontSizes['medium'];
 
-// Resolver fonte e tamanho
-$_fontKey = isset($_SESSION['user_prefs']['font']) ? $_SESSION['user_prefs']['font'] : 'system';
-$_font    = isset($_fontFamilies[$_fontKey]) ? $_fontFamilies[$_fontKey] : $_fontFamilies['system'];
-
-$_sizeKey = isset($_SESSION['user_prefs']['size']) ? $_SESSION['user_prefs']['size'] : 'medium';
-$_size    = isset($_fontSizes[$_sizeKey]) ? $_fontSizes[$_sizeKey] : $_fontSizes['medium'];
-
 // Resolver tema e acessibilidade (fonte de verdade do servidor)
 $_theme = function_exists('app_resolve_user_theme') ? app_resolve_user_theme() : 'light';
 $_a11y  = function_exists('app_resolve_user_a11y') ? app_resolve_user_a11y() : '';
