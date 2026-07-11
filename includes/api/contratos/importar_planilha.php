@@ -97,18 +97,54 @@ if (empty($parsed)) {
     exit;
 }
 
+// Linhas que o usuário escolheu descartar ao resolver duplicatas internas
+// (mesmo protocolo+contrato repetido na planilha) — enviado pelo modal de
+// resolução na fase de análise. Nunca confia cegamente: filtra e revalida.
+$excluirLinhas = [];
+if (!empty($_POST['excluir_linhas'])) {
+    $decoded = json_decode($_POST['excluir_linhas'], true);
+    if (is_array($decoded)) {
+        $excluirLinhas = array_flip(array_map('intval', $decoded));
+    }
+}
+if (!empty($excluirLinhas)) {
+    $parsed = array_values(array_filter($parsed, fn($row) => !isset($excluirLinhas[$row['linha']])));
+}
+
+// Revalida: se ainda houver duplicata de protocolo+contrato (resolução
+// incompleta, ou a planilha mudou entre analisar e confirmar), bloqueia em
+// vez de deixar o INSERT IGNORE descartar silenciosamente.
+$duplicatasRestantes = ce_detectar_duplicatas_internas($parsed);
+if (!empty($duplicatasRestantes)) {
+    echo json_encode([
+        'success'     => false,
+        'message'     => 'Ainda há linhas duplicadas (mesmo protocolo + contrato) na planilha. Resolva a duplicata antes de confirmar.',
+        'duplicatas'  => $duplicatasRestantes,
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
 // Preserva CPF, arquivo_pdf e link_exp_date antes de reimportar
 $preservados = [];
-$rows_antes = $conn->query(
-    "SELECT numero_contrato, cpf, arquivo_pdf, link_exp_date FROM whatsapp_contratos
-     WHERE (cpf IS NOT NULL AND cpf != '') OR (arquivo_pdf IS NOT NULL AND arquivo_pdf != '')"
-)->fetchAll(PDO::FETCH_ASSOC);
-foreach ($rows_antes as $cr) {
-    $seg  = substr($cr['numero_contrato'], (int)strrpos($cr['numero_contrato'], '.') + 1);
-    $key  = str_replace('-', '', $seg);
-    $data = ['cpf' => $cr['cpf'], 'arquivo_pdf' => $cr['arquivo_pdf'], 'link_exp_date' => $cr['link_exp_date']];
-    $preservados[$key]              = $data;
-    $preservados[ltrim($key, '0')] = $data;
+try {
+    $rows_antes = $conn->query(
+        "SELECT numero_contrato, cpf, arquivo_pdf, link_exp_date FROM whatsapp_contratos
+         WHERE (cpf IS NOT NULL AND cpf != '') OR (arquivo_pdf IS NOT NULL AND arquivo_pdf != '')"
+    )->fetchAll(PDO::FETCH_ASSOC);
+    foreach ($rows_antes as $cr) {
+        $seg  = substr($cr['numero_contrato'], (int)strrpos($cr['numero_contrato'], '.') + 1);
+        $key  = str_replace('-', '', $seg);
+        $data = ['cpf' => $cr['cpf'], 'arquivo_pdf' => $cr['arquivo_pdf'], 'link_exp_date' => $cr['link_exp_date']];
+        $preservados[$key]              = $data;
+        $preservados[ltrim($key, '0')] = $data;
+    }
+} catch (Throwable $e) {
+    echo json_encode([
+        'success' => false,
+        'message' => 'Erro ao ler os contratos atuais para preservar CPF/PDF/validade: ' . $e->getMessage()
+            . '. Nenhum dado foi alterado. Verifique se a tabela whatsapp_contratos está com o schema atualizado.',
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 
 // PASSO 2 — backup de segurança da tabela ATUAL antes de qualquer gravação

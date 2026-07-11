@@ -109,14 +109,20 @@ foreach ($parsed as $pRow) {
 
 $totalAtual = (int)$conn->query('SELECT COUNT(*) FROM whatsapp_contratos')->fetchColumn();
 
+// Linhas com o mesmo protocolo+contrato dentro da própria planilha — a
+// tabela tem unique key nessa dupla, então o usuário precisa escolher qual
+// manter antes de confirmar a importação.
+$duplicatas = ce_detectar_duplicatas_internas($parsed);
+
 echo json_encode([
-    'success' => true,
-    'message' => 'Planilha validada com sucesso.',
-    'resumo'  => [
+    'success'     => true,
+    'message'     => 'Planilha validada com sucesso.',
+    'resumo'      => [
         'total_linhas'    => count($parsed),
         'novos_contratos' => count($parsed) - $atualizacoes,
         'atualizacoes'    => $atualizacoes,
         'total_atual_base'=> $totalAtual,
     ],
-    'avisos'  => $avisos,
+    'avisos'      => $avisos,
+    'duplicatas'  => $duplicatas,
 ], JSON_UNESCAPED_UNICODE);

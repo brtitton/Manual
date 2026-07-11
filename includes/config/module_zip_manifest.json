@@ -200,6 +200,7 @@
         "database/migrations/20260706_0002_email_confirmados.sql",
         "database/migrations/20260706_0003_status_email_aguardando.sql",
         "database/migrations/20260710_add_status_contrato_whatsapp_contratos.sql",
+        "database/migrations/20260710_whatsapp_contratos_paridade_glpi.sql",
         "includes/sql/whatsapp_contratos.sql",
         "includes/js/admin_contratos_envio.js",
         "includes/css/pages/admin.css"

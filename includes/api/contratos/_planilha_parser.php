@@ -243,6 +243,42 @@ function ce_validar_linhas(array $rows, array $colMap): array {
 }
 
 /**
+ * Detecta linhas com a mesma chave (protocolo + número do contrato) dentro
+ * da PRÓPRIA planilha — a tabela tem unique key (protocolo, numero_contrato),
+ * então duas linhas assim colidem. Retorna só os grupos com mais de 1 linha,
+ * com os campos necessários para o usuário escolher qual manter.
+ */
+function ce_detectar_duplicatas_internas(array $parsed): array {
+    $grupos = [];
+    foreach ($parsed as $row) {
+        $c   = $row['campos'];
+        $key = trim($c['protocolo']) . '|' . trim($c['numero_contrato']);
+        if (trim($c['protocolo']) === '' && trim($c['numero_contrato']) === '') continue;
+        $grupos[$key][] = [
+            'linha'           => $row['linha'],
+            'protocolo'       => $c['protocolo'],
+            'numero_contrato' => $c['numero_contrato'],
+            'nome_titular'    => $c['nome_titular'],
+            'meio_envio'      => $c['meio_envio'],
+            'whatsapp'        => $c['whatsapp'],
+            'email'           => $c['email'],
+        ];
+    }
+
+    $duplicatas = [];
+    foreach ($grupos as $key => $linhas) {
+        if (count($linhas) > 1) {
+            $duplicatas[] = [
+                'protocolo'       => $linhas[0]['protocolo'],
+                'numero_contrato' => $linhas[0]['numero_contrato'],
+                'linhas'          => $linhas,
+            ];
+        }
+    }
+    return $duplicatas;
+}
+
+/**
  * Monta um preview das primeiras N linhas já interpretadas (campo => valor,
  * com o rótulo de exibição) para o usuário CONFERIR visualmente o que caiu
  * em cada coluna — essencial quando o erro é causado por colunas fora de

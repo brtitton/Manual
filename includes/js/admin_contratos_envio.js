@@ -1336,64 +1336,117 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         openModal('ceModalCpfUpload');
     }
 
+    function renderResultadoCpf(atualizados, nao_encontrados, erros) {
+        const nAtual = atualizados ?? 0;
+        const nNao   = nao_encontrados?.length ?? 0;
+        const nErro  = erros?.length ?? 0;
+
+        let html = `<div style="display:grid;grid-template-columns:${nErro?'1fr 1fr 1fr':'1fr 1fr'};gap:.6rem;margin-bottom:1rem">
+            <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:.65rem .75rem;text-align:center">
+                <div style="font-size:1.5rem;font-weight:600;color:#166534">${nAtual}</div>
+                <div style="font-size:.72rem;color:#15803d;margin-top:2px">CPFs atualizados</div>
+            </div>
+            <div style="background:${nNao?'#fffbeb':'#f9fafb'};border:1px solid ${nNao?'#fde68a':'#e5e7eb'};border-radius:8px;padding:.65rem .75rem;text-align:center">
+                <div style="font-size:1.5rem;font-weight:600;color:${nNao?'#92400e':'#9ca3af'}">${nNao}</div>
+                <div style="font-size:.72rem;color:${nNao?'#b45309':'#9ca3af'};margin-top:2px">Não encontrados</div>
+            </div>
+            ${nErro ? `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:.65rem .75rem;text-align:center">
+                <div style="font-size:1.5rem;font-weight:600;color:#991b1b">${nErro}</div>
+                <div style="font-size:.72rem;color:#b91c1c;margin-top:2px">Linhas com erro</div>
+            </div>` : ''}
+        </div>`;
+
+        if (nErro > 0) {
+            html += `<details open style="font-size:.82rem;margin-bottom:.6rem"><summary style="cursor:pointer;color:#b91c1c;font-weight:500;margin-bottom:.4rem">Ver linhas com erro (${nErro})</summary>
+                <ul style="margin:.4rem 0 0 0;padding:0 0 0 1.25rem;line-height:1.9">${erros.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+            </details>`;
+        }
+
+        if (nNao > 0) {
+            html += `<details style="font-size:.82rem"><summary style="cursor:pointer;color:#b45309;font-weight:500;margin-bottom:.4rem">Ver contratos não encontrados (${nNao})</summary>
+                <ul style="margin:.4rem 0 0 0;padding:0 0 0 1.25rem;line-height:1.9">${nao_encontrados.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+            </details>`;
+        }
+
+        $('ceCpfResult').innerHTML = html;
+        if (nAtual > 0) loadContratos();
+    }
+
+    // Importação de CPFs em 2 fases: 'iniciar' resolve tudo contra a base
+    // (sem gravar) e devolve um token + total de linhas; 'lote' grava fatias
+    // de 100 em 100, atualizando a barra a cada resposta — progresso real
+    // (X/Y), não um spinner cego numa request só.
+    const CE_CPF_LOTE = 100;
+
     async function importarCpf() {
         const file = $('ceCpfFileInput').files[0];
         if (!file) return;
 
         closeModal('ceModalCpfUpload');
+        $('ceCpfResultLoadingMsg').textContent = 'Analisando planilha…';
+        $('ceCpfProgressoBar').style.width = '0%';
+        $('ceCpfProgressoTexto').textContent = '0 / 0';
         $('ceCpfResultLoading').style.display = 'flex';
         $('ceCpfResult').style.display = 'none';
         $('ceCpfResult').innerHTML = '';
         openModal('ceModalCpfResult');
 
         const form = new FormData();
+        form.append('acao', 'iniciar');
         form.append('planilha_cpf', file);
         form.append('csrf_token', window.CSRF_TOKEN);
 
         try {
-            const resp = await fetch('includes/api/contratos/importar_cpf.php', {
+            const respIni = await fetch('includes/api/contratos/importar_cpf.php', {
                 method: 'POST', body: form, credentials: 'same-origin',
             });
-            const text = await resp.text();
-            let d;
-            try { d = JSON.parse(text); } catch (_) {
-                throw new Error('Resposta inválida:\n' + text.substring(0, 300));
+            const textIni = await respIni.text();
+            let dIni;
+            try { dIni = JSON.parse(textIni); } catch (_) {
+                throw new Error('Resposta inválida:\n' + textIni.substring(0, 300));
             }
-            if (!d.success) throw new Error(d.message || 'Erro desconhecido.');
+            if (!dIni.success) throw new Error(dIni.message || 'Erro desconhecido.');
 
-            const nAtual = d.atualizados ?? 0;
-            const nNao   = d.nao_encontrados?.length ?? 0;
-            const nErro  = d.erros?.length ?? 0;
-
-            let html = `<div style="display:grid;grid-template-columns:${nErro?'1fr 1fr 1fr':'1fr 1fr'};gap:.6rem;margin-bottom:1rem">
-                <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:.65rem .75rem;text-align:center">
-                    <div style="font-size:1.5rem;font-weight:600;color:#166534">${nAtual}</div>
-                    <div style="font-size:.72rem;color:#15803d;margin-top:2px">CPFs atualizados</div>
-                </div>
-                <div style="background:${nNao?'#fffbeb':'#f9fafb'};border:1px solid ${nNao?'#fde68a':'#e5e7eb'};border-radius:8px;padding:.65rem .75rem;text-align:center">
-                    <div style="font-size:1.5rem;font-weight:600;color:${nNao?'#92400e':'#9ca3af'}">${nNao}</div>
-                    <div style="font-size:.72rem;color:${nNao?'#b45309':'#9ca3af'};margin-top:2px">Não encontrados</div>
-                </div>
-                ${nErro ? `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:.65rem .75rem;text-align:center">
-                    <div style="font-size:1.5rem;font-weight:600;color:#991b1b">${nErro}</div>
-                    <div style="font-size:.72rem;color:#b91c1c;margin-top:2px">Linhas com erro</div>
-                </div>` : ''}
-            </div>`;
-
-            if (nErro > 0) {
-                html += `<details open style="font-size:.82rem;margin-bottom:.6rem"><summary style="cursor:pointer;color:#b91c1c;font-weight:500;margin-bottom:.4rem">Ver linhas com erro (${nErro})</summary>
-                    <ul style="margin:.4rem 0 0 0;padding:0 0 0 1.25rem;line-height:1.9">${d.erros.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-                </details>`;
+            const total = dIni.total || 0;
+            $('ceCpfProgressoTexto').textContent = `0 / ${total}`;
+            if (total === 0) {
+                renderResultadoCpf(0, [], []);
+                return;
             }
 
-            if (nNao > 0) {
-                html += `<details style="font-size:.82rem"><summary style="cursor:pointer;color:#b45309;font-weight:500;margin-bottom:.4rem">Ver contratos não encontrados (${nNao})</summary>
-                    <ul style="margin:.4rem 0 0 0;padding:0 0 0 1.25rem;line-height:1.9">${d.nao_encontrados.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
-                </details>`;
+            $('ceCpfResultLoadingMsg').textContent = 'Gravando…';
+            let atualizados = 0;
+            const nao_encontrados = [];
+            const erros = [];
+
+            for (let offset = 0; offset < total; offset += CE_CPF_LOTE) {
+                const fd = new FormData();
+                fd.append('acao', 'lote');
+                fd.append('token', dIni.token);
+                fd.append('offset', offset);
+                fd.append('limit', CE_CPF_LOTE);
+                fd.append('csrf_token', window.CSRF_TOKEN);
+
+                const respLote = await fetch('includes/api/contratos/importar_cpf.php', {
+                    method: 'POST', body: fd, credentials: 'same-origin',
+                });
+                const textLote = await respLote.text();
+                let dLote;
+                try { dLote = JSON.parse(textLote); } catch (_) {
+                    throw new Error('Resposta inválida:\n' + textLote.substring(0, 300));
+                }
+                if (!dLote.success) throw new Error(dLote.message || 'Erro ao gravar lote.');
+
+                atualizados += dLote.atualizados || 0;
+                nao_encontrados.push(...(dLote.nao_encontrados || []));
+                erros.push(...(dLote.erros || []));
+
+                const processado = dLote.processado ?? Math.min(offset + CE_CPF_LOTE, total);
+                $('ceCpfProgressoBar').style.width = Math.round((processado / total) * 100) + '%';
+                $('ceCpfProgressoTexto').textContent = `${processado} / ${total}`;
             }
 
-            $('ceCpfResult').innerHTML = html;
-            if (nAtual > 0) loadContratos();
+            renderResultadoCpf(atualizados, nao_encontrados, erros);
         } catch (e) {
             $('ceCpfResult').innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.5rem 0;text-align:center">
                 <span class="material-symbols-outlined" style="font-size:2.2rem;color:#ef4444">error_outline</span>
@@ -2390,6 +2443,81 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         });
     }
 
+    function fecharModalDuplicatasPlanilha() {
+        document.getElementById('ceModalDupPlan')?.remove();
+        document.getElementById('ceModalDupPlanBackdrop')?.remove();
+    }
+
+    // Duplicatas de protocolo+contrato DENTRO da própria planilha. Usuário
+    // escolhe, por grupo, qual linha manter; onResolver(excluirLinhas) recebe
+    // os números de linha (Excel) a descartar.
+    function abrirModalDuplicatasPlanilha(duplicatas, onResolver) {
+        fecharModalDuplicatasPlanilha();
+        const fmt = v => v == null || v === '' ? '—' : esc(String(v));
+        const cardGrupo = (grupo, idx) => {
+            const opcoes = grupo.linhas.map((l, i) => `
+                <label style="display:flex;gap:.5rem;align-items:flex-start;padding:.5rem .6rem;border:1px solid #e5e7eb;border-radius:8px;cursor:pointer;margin-top:.4rem">
+                    <input type="radio" name="dp_${idx}" value="${l.linha}" ${i === 0 ? 'checked' : ''} style="margin-top:2px">
+                    <div style="font-size:.8rem;line-height:1.35;min-width:0">
+                        <div style="font-weight:600">Linha ${l.linha} — ${fmt(l.nome_titular)}</div>
+                        <div style="color:#64748b">Meio: ${fmt(l.meio_envio)} · WhatsApp: ${fmt(l.whatsapp)}</div>
+                        <div style="color:#64748b">E-mail: ${fmt(l.email)}</div>
+                    </div>
+                </label>`).join('');
+            return `
+                <div class="dp-item" data-dp="${idx}" style="border:1px solid #fde68a;background:#fffbeb;border-radius:10px;padding:.75rem;margin-bottom:.75rem">
+                    <div style="font-size:.82rem;font-weight:700;color:#92400e">Protocolo ${fmt(grupo.protocolo)} · Contrato ${fmt(grupo.numero_contrato)}</div>
+                    <div style="font-size:.75rem;color:#b45309;margin-bottom:.2rem">${grupo.linhas.length} linhas com essa mesma chave — escolha qual manter:</div>
+                    ${opcoes}
+                </div>`;
+        };
+
+        const backdrop = document.createElement('div');
+        backdrop.id = 'ceModalDupPlanBackdrop';
+        backdrop.className = 'modal-backdrop is-open';
+        const modal = document.createElement('div');
+        modal.id = 'ceModalDupPlan';
+        modal.className = 'modal is-open';
+        modal.setAttribute('role', 'dialog');
+        modal.style.background = 'transparent';
+        modal.innerHTML = `
+            <div class="modal-card" style="width:100%;max-width:600px;padding:0;overflow:hidden">
+                <div class="modal-header" style="background:var(--custom-gradient)">
+                    <div class="modal-title" style="color:#fff">
+                        <span class="material-symbols-outlined">rule</span>
+                        <h3>Resolver duplicatas da planilha</h3>
+                    </div>
+                    <button class="modal-close" type="button" id="ceDpClose"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <div class="modal-body" style="padding:1.25rem;max-height:62vh;overflow-y:auto">
+                    <p style="font-size:.85rem;color:var(--text-muted,#6b7280);margin:0 0 .75rem">
+                        <strong>${duplicatas.length}</strong> grupo(s) de linhas com o mesmo protocolo/contrato — a tabela não aceita repetir essa combinação. Escolha qual linha manter em cada caso; as demais serão ignoradas nesta importação.
+                    </p>
+                    ${duplicatas.map(cardGrupo).join('')}
+                </div>
+                <div class="modal-footer" style="display:flex;justify-content:flex-end;gap:.5rem;padding:.75rem 1.25rem;border-top:1px solid #e5e7eb;background:#fff">
+                    <button type="button" class="btn-secondary" id="ceDpCancelar" style="font-size:.875rem;padding:.45rem 1rem">Cancelar</button>
+                    <button type="button" class="btn-add-type" id="ceDpConfirmar" style="font-size:.875rem;padding:.45rem 1rem;justify-content:center">
+                        <span class="material-symbols-outlined" style="font-size:18px">check</span> Usar esta escolha
+                    </button>
+                </div>
+            </div>`;
+        document.body.appendChild(backdrop);
+        document.body.appendChild(modal);
+
+        modal.querySelector('#ceDpClose').addEventListener('click', fecharModalDuplicatasPlanilha);
+        modal.querySelector('#ceDpCancelar').addEventListener('click', fecharModalDuplicatasPlanilha);
+        modal.querySelector('#ceDpConfirmar').addEventListener('click', () => {
+            const excluir = [];
+            duplicatas.forEach((grupo, idx) => {
+                const escolhida = Number(modal.querySelector(`input[name="dp_${idx}"]:checked`)?.value);
+                grupo.linhas.forEach(l => { if (Number(l.linha) !== escolhida) excluir.push(Number(l.linha)); });
+            });
+            fecharModalDuplicatasPlanilha();
+            onResolver(excluir);
+        });
+    }
+
     function abrirModalRestaurar() {
         carregarListaBackups();
         const input = $('ceRestaurarArquivo');
@@ -2519,8 +2647,9 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         $('ceImpFlowTotalAtual').textContent   = r.total_atual_base ?? 0;
 
         const avisosEl = $('ceImpFlowAvisos');
-        if (d.avisos && d.avisos.length) {
-            avisosEl.innerHTML = d.avisos.map(a => esc(a)).join('<br>');
+        const avisosHtml = (d.avisos && d.avisos.length) ? d.avisos.map(a => esc(a)).join('<br>') : '';
+        if (avisosHtml) {
+            avisosEl.innerHTML = avisosHtml;
             avisosEl.style.display = 'block';
         } else {
             avisosEl.style.display = 'none';
@@ -2536,6 +2665,36 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         btnConfirmar.replaceWith(novoConfirmar);
         btnCancelar.replaceWith(novoCancelar);
 
+        // Duplicatas de protocolo+contrato dentro da própria planilha — precisa
+        // resolver (escolher qual linha manter) antes de poder confirmar.
+        let excluirLinhas = [];
+        const duplicatas = d.duplicatas || [];
+        if (duplicatas.length) {
+            novoConfirmar.disabled = true;
+            novoConfirmar.title = 'Resolva as linhas duplicadas antes de confirmar.';
+            const dupBox = document.createElement('div');
+            dupBox.style.cssText = 'font-size:.8rem;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:.6rem .75rem;margin-bottom:.75rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap';
+            dupBox.innerHTML = `
+                <span><span class="material-symbols-outlined" style="font-size:15px;vertical-align:-3px">warning</span>
+                ${duplicatas.length} grupo(s) de linhas duplicadas (mesmo protocolo+contrato) na planilha.</span>
+                <button type="button" class="btn-secondary btn-sm" id="ceImpFlowResolverDup" style="font-size:.8rem;padding:.35rem .75rem">Resolver duplicatas</button>`;
+            avisosEl.parentNode.insertBefore(dupBox, avisosEl);
+
+            dupBox.querySelector('#ceImpFlowResolverDup').addEventListener('click', () => {
+                abrirModalDuplicatasPlanilha(duplicatas, (excluir) => {
+                    excluirLinhas = excluir;
+                    novoConfirmar.disabled = false;
+                    novoConfirmar.title = '';
+                    dupBox.style.background = '#f0fdf4';
+                    dupBox.style.borderColor = '#bbf7d0';
+                    dupBox.style.color = '#166534';
+                    dupBox.querySelector('span').innerHTML =
+                        `<span class="material-symbols-outlined" style="font-size:15px;vertical-align:-3px">check_circle</span> Duplicatas resolvidas (${excluir.length} linha(s) serão ignoradas).`;
+                    dupBox.querySelector('#ceImpFlowResolverDup').textContent = 'Revisar escolha';
+                });
+            });
+        }
+
         novoCancelar.addEventListener('click', () => {
             closeModal('ceModalImportFlow');
             $('cePlanilhaInput').value = '';
@@ -2543,19 +2702,22 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         novoConfirmar.addEventListener('click', async () => {
             setImpFlowEstado('gravando');
             try {
-                await importarPlanilha(file);
+                await importarPlanilha(file, excluirLinhas);
             } finally {
                 closeModal('ceModalImportFlow');
             }
         });
     }
 
-    async function importarPlanilha(file) {
+    async function importarPlanilha(file, excluirLinhas) {
         $('ceProgress').style.display = 'flex';
         $('ceProgressMsg').textContent = 'Enviando planilha…';
         const fd = new FormData();
         fd.append('planilha', file);
         fd.append('csrf_token', window.CSRF_TOKEN);
+        if (excluirLinhas && excluirLinhas.length) {
+            fd.append('excluir_linhas', JSON.stringify(excluirLinhas));
+        }
         try {
             const r = await fetch('includes/api/contratos/importar_planilha.php', {
                 method: 'POST', body: fd, credentials: 'same-origin',
@@ -2571,6 +2733,13 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
                 state.selectedIds.clear();
                 state.anexosList = [];
                 loadContratos();
+            } else if (d.duplicatas && d.duplicatas.length) {
+                // Rede de segurança: servidor revalidou e ainda achou duplicata
+                // (resolução incompleta ou planilha mudou) — pede pra resolver de novo.
+                showToast(d.message, 'error');
+                abrirModalDuplicatasPlanilha(d.duplicatas, (excluir) => {
+                    importarPlanilha(file, excluir);
+                });
             } else {
                 showToast(d.message, 'error');
                 if (d.errors && d.errors.length) {

@@ -857,9 +857,9 @@
 
         </div>
         <div class="modal-footer" id="ceImpFlowFooter" style="display:none;justify-content:flex-end;gap:.5rem;padding:.75rem 1.25rem;border-top:1px solid #e5e7eb;background:#fff">
-            <button type="button" class="btn-secondary" id="ceImpFlowCancelar" style="min-width:120px;justify-content:center">Cancelar</button>
-            <button type="button" class="btn-add-type" id="ceImpFlowConfirmar" style="min-width:160px;justify-content:center">
-                <span class="material-symbols-outlined">check</span>
+            <button type="button" class="btn-secondary" id="ceImpFlowCancelar" style="font-size:.875rem;padding:.45rem 1rem;justify-content:center">Cancelar</button>
+            <button type="button" class="btn-add-type" id="ceImpFlowConfirmar" style="font-size:.875rem;padding:.45rem 1rem;justify-content:center">
+                <span class="material-symbols-outlined" style="font-size:18px">check</span>
                 Confirmar importação
             </button>
         </div>
@@ -1744,9 +1744,13 @@
             </button>
         </div>
         <div class="modal-body" style="padding:1.25rem;max-height:460px;overflow-y:auto">
-            <div id="ceCpfResultLoading" style="display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1.5rem 0;color:var(--text-muted,#6b7280)">
-                <span class="material-symbols-outlined ce-spin" style="font-size:2.5rem;color:var(--custom-primary,#22c55e)">autorenew</span>
-                <span style="font-size:.9rem">Importando CPFs…</span>
+            <div id="ceCpfResultLoading" style="display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:1.5rem 0;color:var(--text-muted,#6b7280)">
+                <span class="material-symbols-outlined ce-spin" style="font-size:2.2rem;color:var(--custom-primary,#22c55e)">autorenew</span>
+                <span id="ceCpfResultLoadingMsg" style="font-size:.9rem">Analisando planilha…</span>
+                <div style="width:100%;background:#e5e7eb;border-radius:999px;height:10px;overflow:hidden">
+                    <div id="ceCpfProgressoBar" style="background:var(--custom-gradient);height:100%;width:0%;transition:width .2s"></div>
+                </div>
+                <p id="ceCpfProgressoTexto" style="font-size:.78rem;color:var(--text-muted,#6b7280);margin:0">0 / 0</p>
             </div>
             <div id="ceCpfResult" style="display:none"></div>
         </div>
