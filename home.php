@@ -159,7 +159,7 @@ try {
     </script>
     <link rel="stylesheet" href="includes/css/fonts-local.css?v=<?= ver('includes/css/fonts-local.css') ?>">
     <link rel="stylesheet" href="includes/css/material-icons-local.css">
-    <link rel="stylesheet" href="<?= css_min('includes/css/app-home.css') ?>" />
+    <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
     <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         (function() {

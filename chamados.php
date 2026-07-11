@@ -978,7 +978,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
     <link rel="stylesheet" href="includes/css/fonts-local.css?v=<?= ver('includes/css/fonts-local.css') ?>">
     <link rel="stylesheet" href="includes/css/material-icons-local.css">
     <script src="includes/debug_console.php?page=chamados.php&v=20260509_debug"></script>
-    <link rel="stylesheet" href="<?= css_min('includes/css/app-chamados.css') ?>" />
+    <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
     <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         window.CSRF_TOKEN = <?= json_encode($csrfToken, JSON_UNESCAPED_UNICODE) ?>;

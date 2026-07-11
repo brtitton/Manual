@@ -2282,7 +2282,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 		
     </style>
     <script src="includes/debug_console.php?page=openticket.php&v=20260509_debug"></script>
-    <link rel="stylesheet" href="<?= css_min('includes/css/app-openticket.css') ?>" />
+    <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
     <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         (function() {
