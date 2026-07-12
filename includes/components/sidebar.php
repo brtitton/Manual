@@ -15,6 +15,9 @@ if (!isset($basePath))  $basePath  = '';
 if (!isset($userNome))  $userNome  = isset($_SESSION['user_name'])  ? $_SESSION['user_name']  : 'Usuário';
 if (!isset($userCargo)) $userCargo = isset($_SESSION['user_cargo']) ? $_SESSION['user_cargo'] : '';
 if (!isset($userFoto))  $userFoto  = $basePath . 'includes/logos/profile-img.png';
+
+// Helper global de visibilidade de interface
+require_once __DIR__ . '/../helpers/visibility.php';
 if (function_exists('app_user_foto_url')) {
     $userFoto = app_user_foto_url($userFoto, $basePath . 'includes/logos/profile-img.png');
 }
@@ -49,24 +52,29 @@ function _sb_active($condition) { return $condition ? ' class="active"' : ''; }
     </div>
 
     <ul class="sidebar-links">
+        <?php if (app_vis_is_on('sidebar_inicio')): ?>
         <li<?= _sb_active($_pageFile === 'home.php') ?>>
             <a href="<?= $basePath ?>home.php">
                 <span class="material-icons">home</span>
                 Início
             </a>
         </li>
+        <?php endif; ?>
+        <?php if (app_vis_is_on('sidebar_analytics')): ?>
         <li<?= _sb_active($_pageFile === 'analytic.php') ?>>
             <a href="<?= $basePath ?>analytic.php">
                 <span class="material-icons">insights</span>
                 Analytics
             </a>
         </li>
+        <?php endif; ?>
 
         <h4>
             <span>Geral</span>
             <div class="menu-separator"></div>
         </h4>
 
+        <?php if (app_vis_is_on('sidebar_chamado')): ?>
         <li class="has-submenu<?= $_chamadoOpen ? ' open' : '' ?>">
             <a href="#" class="submenu-toggle">
                 <span class="material-icons">inbox</span>
@@ -74,31 +82,39 @@ function _sb_active($condition) { return $condition ? ' class="active"' : ''; }
                 <span class="submenu-caret">&#9662;</span>
             </a>
             <ul class="submenu">
+                <?php if (app_vis_is_on('sidebar_chamado_abrir')): ?>
                 <li<?= _sb_active($_pageFile === 'openticket.php' || $_pageFile === 'abrir.php') ?>>
                     <a href="<?= $basePath ?>openticket.php">
                         <span class="material-icons">add_circle</span>
                         Abrir Chamado
                     </a>
                 </li>
+                <?php endif; ?>
+                <?php if (app_vis_is_on('sidebar_chamado_lista')): ?>
                 <li<?= _sb_active($_pageFile === 'chamados.php' || $_pageFile === 'index.php' && $_inV2) ?>>
                     <a href="<?= $basePath ?>chamados.php">
                         <span class="material-icons">list_alt</span>
                         Chamados
                     </a>
                 </li>
-                <?php if (chamados_v2_ativo($userNivel) && Permissions::canManageTicketsFor($userNivel, $userCargo ?? '')): ?>
+                <?php endif; ?>
+                <?php if (app_vis_is_on('sidebar_chamado_dashboard') && chamados_v2_ativo($userNivel) && Permissions::canManageTicketsFor($userNivel, $userCargo ?? '')): ?>
                 <li<?= _sb_active($_pageFile === 'dashboard.php' && $_inV2) ?>>
                     <a href="<?= $basePath ?>chamados_v2/dashboard.php">
                         <span class="material-icons">dashboard</span>
                         Dashboard
                     </a>
                 </li>
+                <?php endif; ?>
+                <?php if (app_vis_is_on('sidebar_chamado_tecnico') && chamados_v2_ativo($userNivel) && Permissions::canManageTicketsFor($userNivel, $userCargo ?? '')): ?>
                 <li<?= _sb_active($_pageFile === 'tecnico.php' && $_inV2) ?>>
                     <a href="<?= $basePath ?>chamados_v2/tecnico.php">
                         <span class="material-icons">support_agent</span>
                         Painel do Técnico
                     </a>
                 </li>
+                <?php endif; ?>
+                <?php if (app_vis_is_on('sidebar_chamado_relatorios') && chamados_v2_ativo($userNivel) && Permissions::canManageTicketsFor($userNivel, $userCargo ?? '')): ?>
                 <li<?= _sb_active($_pageFile === 'relatorios.php') ?>>
                     <a href="<?= $basePath ?>relatorios.php">
                         <span class="material-icons">bar_chart</span>
@@ -108,30 +124,38 @@ function _sb_active($condition) { return $condition ? ' class="active"' : ''; }
                 <?php endif; ?>
             </ul>
         </li>
+        <?php endif; ?>
 
+        <?php if (app_vis_is_on('sidebar_kb')): ?>
         <li<?= _sb_active($_pageFile === 'kb_v2.php' || $_pageFile === 'kb.php' || $_pageFile === 'kb_article.php') ?>>
             <a href="<?= $basePath ?>kb_v2.php">
                 <span class="material-icons">school</span>
                 Gestão do Conhecimento
             </a>
         </li>
+        <?php endif; ?>
 
+        <?php if (app_vis_is_on('sidebar_informacoes')): ?>
         <li>
             <a href="#">
                 <span class="material-icons">info</span>
                 Informações
             </a>
         </li>
+        <?php endif; ?>
 
 <?php /* "Configurações" migrado para Admin → Configurações do Sistema (accordions) */ ?>
 
+        <?php if (app_vis_is_on('sidebar_usuarios')): ?>
         <li<?= _sb_active($_pageFile === 'users.php') ?>>
             <a href="<?= $basePath ?>users.php">
                 <span class="material-icons">groups</span>
                 Usuários
             </a>
         </li>
+        <?php endif; ?>
 
+        <?php if (app_vis_is_on('sidebar_notificacoes')): ?>
         <li class="nav-notify-item"<?= _sb_active($_pageFile === 'notificacoes.php') ?>>
             <a href="<?= $basePath ?>notificacoes.php">
                 <span class="nav-icon-wrap">
@@ -141,8 +165,9 @@ function _sb_active($condition) { return $condition ? ' class="active"' : ''; }
                 Notificações
             </a>
         </li>
+        <?php endif; ?>
 
-        <?php if (isset($userNivel) && Permissions::isAdminLevel($userNivel)): ?>
+        <?php if (isset($userNivel) && Permissions::isAdminLevel($userNivel) && app_vis_is_on('sidebar_admin')): ?>
         <li<?= _sb_active($_pageFile === 'admin.php') ?>>
             <a href="<?= $basePath ?>admin.php">
                 <span class="material-icons">admin_panel_settings</span>

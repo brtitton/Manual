@@ -568,9 +568,14 @@ DROP TABLE IF EXISTS `contratos_email_template`;
 CREATE TABLE `contratos_email_template` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `nome` varchar(100) NOT NULL DEFAULT '',
+  `canal` enum('email','whatsapp') NOT NULL DEFAULT 'email',
+  `protocolo_tipo` varchar(20) NOT NULL DEFAULT '',
   `assunto` varchar(200) NOT NULL DEFAULT '',
   `corpo_html` longtext NOT NULL,
   `arquivo_anexo` varchar(300) NOT NULL DEFAULT '',
+  `anexo_modo` enum('fixo','contrato') NOT NULL DEFAULT 'fixo',
+  `link_externo` varchar(500) NOT NULL DEFAULT '',
+  `link_modo` enum('fixo','contrato') NOT NULL DEFAULT 'fixo',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`)

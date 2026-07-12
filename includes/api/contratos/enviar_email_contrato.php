@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../security.php';
 require_once __DIR__ . '/../../classes/Permissions.php';
+require_once __DIR__ . '/../../helpers/email_template.php';
 security_require_login_redirect('../../../Index.php');
 
 header('Content-Type: application/json; charset=UTF-8');
@@ -48,7 +49,7 @@ if (!$conn) {
     exit;
 }
 
-// Buscar template
+// Buscar template principal
 $stmtTpl = $conn->prepare('SELECT * FROM contratos_email_template WHERE id=?');
 $stmtTpl->execute([$template_id]);
 $tpl = $stmtTpl->fetch(PDO::FETCH_ASSOC);
@@ -57,6 +58,9 @@ if (!$tpl) {
     echo json_encode(['success' => false, 'message' => 'Template não encontrado.']);
     exit;
 }
+
+// Garante template interno de confirmação de e-mail (double opt-in). Se não existir, cria.
+$tplConfirmacao = contratos_ensure_confirmacao_email_template($conn);
 
 // Montar anexo e link PDF fixos do template (usados quando anexo_modo/link_modo = 'fixo')
 $attachmentsFixo  = [];
@@ -131,14 +135,14 @@ foreach ($contatos as $c) {
             . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f6f8;padding:24px 0;">'
             . '<tr><td align="center">'
             . '<table role="presentation" width="480" cellspacing="0" cellpadding="0" border="0" style="background:#ffffff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08);">'
-            . '<tr><td style="background:#16a34a;padding:24px;text-align:center;">'
+            . '<tr><td style="background:#2563eb;padding:24px;text-align:center;">'
             . '<h1 style="margin:0;color:#ffffff;font-size:20px;font-weight:700;">COHAB</h1>'
             . '</td></tr>'
             . '<tr><td style="padding:32px 28px;color:#334155;font-size:15px;line-height:1.6;">'
             . '<p style="margin-top:0;">Olá, <strong>' . $nomeHtml . '</strong>.</p>'
             . '<p>Para começar a receber as comunicações da COHAB neste endereço de e-mail, confirme que ele pertence a você.</p>'
             . '<p style="text-align:center;margin:32px 0;">'
-            . '<a href="' . htmlspecialchars($linkValidacao) . '" style="display:inline-block;background:#16a34a;color:#ffffff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Confirmar meu e-mail</a>'
+            . '<a href="' . htmlspecialchars($linkValidacao) . '" style="display:inline-block;background:#2563eb;color:#ffffff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Confirmar meu e-mail</a>'
             . '</p>'
             . '<p style="font-size:13px;color:#64748b;margin-bottom:0;">Se você não reconhece este contato, ignore esta mensagem. O link expira em 60 dias.</p>'
             . '</td></tr>'
@@ -146,7 +150,18 @@ foreach ($contatos as $c) {
             . 'COHAB — Companhia de Habitação de Minas Gerais'
             . '</td></tr>'
             . '</table></td></tr></table></body></html>';
-        $rv = SystemMailer::send([$email => $c['nome_titular']], 'Confirme seu e-mail — COHAB', $corpoVal, '', [], $conn);
+
+        // Usa template interno quando cadastrado; fallback para o HTML acima.
+        if ($tplConfirmacao) {
+            $corpoVal = str_replace(
+                ['{nome}', '{link_validacao}'],
+                [$nomeHtml, htmlspecialchars($linkValidacao)],
+                $tplConfirmacao['corpo_html']
+            );
+        }
+
+        $assuntoConfirmacao = $tplConfirmacao['assunto'] ?? 'Confirme seu e-mail — COHAB';
+        $rv = SystemMailer::send([$email => $c['nome_titular']], $assuntoConfirmacao, $corpoVal, '', [], $conn);
         if ($rv['success']) {
             $stmtUpd->execute(['aguardando', 'E-mail de validação enviado — aguardando confirmação do titular.', $c['id']]);
             EmailLog::record('contrato_validacao', 'ok', ['to' => $email, 'extra' => ['id' => (int)$c['id']]]);

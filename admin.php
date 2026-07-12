@@ -1276,6 +1276,7 @@ if (empty($_SESSION['csrf_token'])) {
     </script>
     <?php perf_inject_poll_js($_perfConn, 'admin'); ?>
     <script src="includes/js/toast.js?v=<?= ver('includes/js/toast.js') ?>"></script>
+    <script src="includes/js/notify-badge.js?v=<?= ver('includes/js/notify-badge.js') ?>"></script>
     <script src="includes/js/admin.js?v=<?= ver('includes/js/admin.js') ?>"></script>
     <script src="includes/js/admin_audit.js?v=<?= ver('includes/js/admin_audit.js') ?>"></script>
     <script src="includes/js/admin_sla.js?v=<?= ver('includes/js/admin_sla.js') ?>"></script>
@@ -1347,6 +1348,32 @@ if (empty($_SESSION['csrf_token'])) {
         }
     });
 </script>
+    <script>
+    /* ===== ABRIR PRIMEIRO ACCORDION DE CONFIGURAÇÕES DO SISTEMA ===== */
+    (function () {
+        function openFirstVisibleAccordion() {
+            const section = document.getElementById('configuracoesSistema');
+            if (!section) return;
+            const accordions = section.querySelectorAll('.server-accordion-list > .server-accordion, .server-accordion');
+            for (var i = 0; i < accordions.length; i++) {
+                var acc = accordions[i];
+                if (acc.offsetParent !== null && !acc.open) {
+                    acc.open = true;
+                    break;
+                }
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', openFirstVisibleAccordion);
+        } else {
+            openFirstVisibleAccordion();
+        }
+
+        // Se o usuário navegar diretamente para #configuracoesSistema, reavalia
+        window.addEventListener('hashchange', openFirstVisibleAccordion);
+    })();
+    </script>
     <script src="includes/js/custom-colors.js?v=<?= ver('includes/js/custom-colors.js') ?>"></script>
     <script src="includes/js/theme.js?v=<?= ver('includes/js/theme.js') ?>"></script>
 

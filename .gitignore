@@ -53,3 +53,9 @@ Desktop.ini
 
 # Node
 node_modules/
+
+# Heap snapshots
+*.heapsnapshot
+
+# Anexos de contratos (dados gerados/upload)
+/includes/docs/contratos_anexos/

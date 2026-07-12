@@ -162,3 +162,50 @@ if (!function_exists('email_render_html')) {
         . '</body></html>';
     }
 }
+
+if (!function_exists('contratos_ensure_confirmacao_email_template')) {
+    /**
+     * Garante que o template interno de confirmação de e-mail (_confirmacao_email)
+     * exista na tabela contratos_email_template. Se não existir, cria automaticamente.
+     * Retorna o registro do template.
+     */
+    function contratos_ensure_confirmacao_email_template(PDO $conn): ?array
+    {
+        $nome = '_confirmacao_email';
+        $stmt = $conn->prepare('SELECT * FROM contratos_email_template WHERE nome = ? LIMIT 1');
+        $stmt->execute([$nome]);
+        $tpl = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($tpl) {
+            return $tpl;
+        }
+
+        $assunto = 'Confirme seu e-mail — COHAB';
+        $corpo   = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6f8;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;">'
+            . '<tr><td align="center">'
+            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 4px 14px rgba(15,23,42,.06);">'
+            . '<tr><td style="background:#2563eb;padding:24px;text-align:center;">'
+            . '<h2 style="margin:0;font-size:20px;color:#ffffff;">Confirme seu e-mail</h2>'
+            . '</td></tr>'
+            . '<tr><td style="padding:28px;font-size:14px;line-height:1.65;color:#1e293b;">'
+            . '<p>Olá <strong>{nome}</strong>,</p>'
+            . '<p>Recebemos uma solicitação para envio de documentos para o seu e-mail. Para continuar, confirme que este endereço pertence a você clicando no botão abaixo:</p>'
+            . '<p style="text-align:center;margin:28px 0;">'
+            . '<a href="{link_validacao}" style="display:inline-block;background:#2563eb;color:#ffffff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Confirmar meu e-mail</a>'
+            . '</p>'
+            . '<p style="color:#64748b;font-size:13px;">Se você não solicitou este envio, ignore esta mensagem.</p>'
+            . '</td></tr>'
+            . '<tr><td style="padding:14px 28px;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;">'
+            . 'Este é um e-mail automático — não responda diretamente.'
+            . '</td></tr>'
+            . '</table>'
+            . '</td></tr>'
+            . '</table>';
+
+        $insert = $conn->prepare('INSERT INTO contratos_email_template (nome, canal, protocolo_tipo, assunto, corpo_html, arquivo_anexo, anexo_modo, link_externo, link_modo) VALUES (?,?,?,?,?,?,?,?,?)');
+        $insert->execute([$nome, 'email', '', $assunto, $corpo, '', 'fixo', '', 'fixo']);
+
+        $stmt = $conn->prepare('SELECT * FROM contratos_email_template WHERE nome = ? LIMIT 1');
+        $stmt->execute([$nome]);
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+}

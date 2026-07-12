@@ -77,6 +77,9 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         { key: 'telefone_2',      label: 'Tel. 2',       def: false, render: r => `<small>${esc(r.telefone_2||'—')}</small>` },
         { key: 'telefone_3',      label: 'Tel. 3',       def: false, render: r => `<small>${esc(r.telefone_3||'—')}</small>` },
         { key: 'email',           label: 'E-mail',       def: true,  render: r => `<small class="${!r.email?'ce-sem-email':''}">${esc(r.email||'—')}</small>` },
+        { key: 'email_confirmado', label: 'E-mail confirmado', def: true, render: r => r.email_confirmado
+            ? '<span class="ce-status ce-status--enviado" style="font-size:.68rem;padding:.1rem .45rem">Sim</span>'
+            : '<span class="ce-status ce-status--pendente" style="font-size:.68rem;padding:.1rem .45rem">Não</span>' },
         { key: 'email_2',         label: 'E-mail 2',     def: false, render: r => `<small class="${!r.email_2?'ce-sem-email':''}">${esc(r.email_2||'—')}</small>` },
         { key: 'arquivo_pdf',     label: 'PDF',          def: true,  render: r => r.arquivo_pdf
             ? (() => {
@@ -332,8 +335,25 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
     --------------------------------------------------------------- */
     async function api(url, opts = {}) {
         const r = await fetch(url, { ...opts, credentials: 'same-origin' });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
+        const text = await r.text();
+        if (!r.ok) {
+            let msg = 'HTTP ' + r.status;
+            try {
+                const body = JSON.parse(text);
+                if (body && body.message) msg = body.message + ' (' + msg + ')';
+            } catch (_) {
+                // Resposta nao e JSON — inclui trecho do HTML/texto para diagnostico.
+                const snippet = text.replace(/\s+/g, ' ').trim().substring(0, 200);
+                if (snippet) msg += ' — ' + snippet;
+            }
+            throw new Error(msg);
+        }
+        try {
+            return JSON.parse(text);
+        } catch (e) {
+            const snippet = text.replace(/\s+/g, ' ').trim().substring(0, 200);
+            throw new Error('Resposta invalida do servidor' + (snippet ? ': ' + snippet : '') + ' (' + e.message + ')');
+        }
     }
 
     /* ---------------------------------------------------------------
@@ -1188,7 +1208,7 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
                 state.templatesCached = false;
                 loadTemplates();
             } else { showToast(d.message, 'error'); }
-        } catch (e) { showToast('Erro ao salvar template.', 'error'); }
+        } catch (e) { showToast('Erro ao salvar template: ' + (e.message || 'falha na comunicação'), 'error'); }
     }
 
     /* ---------------------------------------------------------------
@@ -3079,6 +3099,17 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
 
             // Checa se o painel já está visível (sessionStorage restaurou antes do init)
             if (!painel.hidden) onPanelVisible();
+        }
+
+        // Recarrega a grid também quando o accordion "Contratos Importados" for aberto
+        // (garante que os registros apareçam mesmo se o carregamento inicial falhou).
+        const accordionContratos = document.getElementById('accordionContratosGrid');
+        if (accordionContratos) {
+            accordionContratos.addEventListener('toggle', () => {
+                if (accordionContratos.open) {
+                    loadContratos();
+                }
+            });
         }
     }
 

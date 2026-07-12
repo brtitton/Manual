@@ -252,7 +252,8 @@ if ($action === 'save') {
 
     if ($group === 'admin_visibility') {
         foreach ($incoming as $k => $v) {
-            if (strpos($k, 'admin_vis_') !== 0) {
+            $prefixOk = (strpos($k, 'admin_vis_') === 0) || (strpos($k, 'sidebar_') === 0);
+            if (!$prefixOk) {
                 $errors[] = 'Chave de visibilidade inválida: ' . htmlspecialchars($k, ENT_QUOTES, 'UTF-8');
             }
             if (!in_array((string)$v, array('0', '1'), true)) {

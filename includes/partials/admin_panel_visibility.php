@@ -35,6 +35,22 @@ $chamadosSubtabs = [
     ['key' => 'admin_vis_cham_workflow',      'label' => 'Workflow',           'icon' => 'swap_horiz'],
 ];
 
+$sidebarItems = [
+    ['key' => 'sidebar_inicio',                  'label' => 'Início',                     'icon' => 'home'],
+    ['key' => 'sidebar_analytics',               'label' => 'Analytics',                  'icon' => 'insights'],
+    ['key' => 'sidebar_chamado',                 'label' => 'Chamado (grupo)',            'icon' => 'inbox'],
+    ['key' => 'sidebar_chamado_abrir',           'label' => 'Abrir Chamado',              'icon' => 'add_circle'],
+    ['key' => 'sidebar_chamado_lista',           'label' => 'Lista de Chamados',          'icon' => 'list_alt'],
+    ['key' => 'sidebar_chamado_dashboard',       'label' => 'Dashboard',                  'icon' => 'dashboard'],
+    ['key' => 'sidebar_chamado_tecnico',         'label' => 'Painel do Técnico',          'icon' => 'support_agent'],
+    ['key' => 'sidebar_chamado_relatorios',      'label' => 'Relatórios',                 'icon' => 'bar_chart'],
+    ['key' => 'sidebar_kb',                      'label' => 'Gestão do Conhecimento',     'icon' => 'school'],
+    ['key' => 'sidebar_informacoes',             'label' => 'Informações',                'icon' => 'info'],
+    ['key' => 'sidebar_usuarios',                'label' => 'Usuários',                   'icon' => 'groups'],
+    ['key' => 'sidebar_notificacoes',            'label' => 'Notificações',               'icon' => 'notifications'],
+    ['key' => 'sidebar_admin',                   'label' => 'Administração',              'icon' => 'admin_panel_settings'],
+];
+
 $confSubs = [
     ['key' => 'admin_vis_conf_sessao',        'label' => 'Sessão, ambiente e diagnóstico',    'icon' => 'timer'],
     ['key' => 'admin_vis_conf_smtp',          'label' => 'E-mail (SMTP)',                      'icon' => 'email'],
@@ -45,15 +61,17 @@ $confSubs = [
     ['key' => 'admin_vis_conf_performance',   'label' => 'Performance & Monitoramento',         'icon' => 'monitoring'],
     ['key' => 'admin_vis_conf_cadastros',     'label' => 'Cadastros técnicos',                  'icon' => 'inventory_2'],
     ['key' => 'admin_vis_conf_calendario',    'label' => 'Calendário operacional',              'icon' => 'calendar_month'],
+    ['key' => 'admin_vis_conf_visibilidade',  'label' => 'Visibilidade do Painel ⚠️',           'icon' => 'visibility'],
 ];
 ?>
 
+<?php if (vis_is_on($vis, 'admin_vis_conf_visibilidade')): ?>
 <details class="server-accordion" id="accordionPanelVisibility">
     <summary>
         <span class="material-symbols-outlined">visibility</span>
         <div>
             <strong>Visibilidade do Painel</strong>
-            <small>Habilitar ou desabilitar cards, seções e sub-funcionalidades do Painel de Administração.</small>
+            <small>Habilitar ou desabilitar cards, seções, sidebar e sub-funcionalidades do Painel de Administração.</small>
         </div>
     </summary>
     <div class="server-accordion-body">
@@ -71,6 +89,24 @@ $confSubs = [
                 <p class="vis-panel-group-desc">Itens exibidos na grade inicial do Painel de Administração.</p>
                 <div class="vis-panel-toggles">
                     <?php foreach ($cards as $item): ?>
+                    <label class="vis-toggle-row" data-key="<?= e($item['key']) ?>">
+                        <span class="material-symbols-outlined vis-toggle-icon"><?= e($item['icon']) ?></span>
+                        <span class="vis-toggle-label"><?= e($item['label']) ?></span>
+                        <input type="checkbox" class="vis-toggle-input" data-key="<?= e($item['key']) ?>" <?= vis_is_on($vis, $item['key']) ? 'checked' : '' ?>>
+                        <span class="vis-toggle-track"></span>
+                    </label>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="vis-panel-group">
+                <h4 class="vis-panel-group-title">
+                    <span class="material-symbols-outlined">menu</span>
+                    Sidebar / Navegação Global
+                </h4>
+                <p class="vis-panel-group-desc">Itens exibidos no menu lateral de todas as páginas do sistema.</p>
+                <div class="vis-panel-toggles">
+                    <?php foreach ($sidebarItems as $item): ?>
                     <label class="vis-toggle-row" data-key="<?= e($item['key']) ?>">
                         <span class="material-symbols-outlined vis-toggle-icon"><?= e($item['icon']) ?></span>
                         <span class="vis-toggle-label"><?= e($item['label']) ?></span>
@@ -119,3 +155,4 @@ $confSubs = [
         </div>
     </div>
 </details>
+<?php endif; ?>

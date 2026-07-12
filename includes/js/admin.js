@@ -396,13 +396,6 @@ document.addEventListener("DOMContentLoaded", () => {
         updateBadge(e.detail.count);
     });
 
-    // Hook global
-    window.glpiRefreshNotify = function() {
-        if (typeof window.glpiRefreshNotify === 'function') {
-            window.glpiRefreshNotify();
-        }
-    };
-
     /* =========================
        TABS ADMIN
     ========================== */
@@ -481,7 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const shell = document.createElement("details");
         shell.className = "admin-module-accordion";
-        shell.open = false;
+        shell.open = true;
         shell.innerHTML = `
             <summary>
                 <span class="material-symbols-outlined">${escapeHtml(meta.icon)}</span>
@@ -541,6 +534,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.AdminShared.hideAllSections = hideAllSections;
 
+    function openSectionAccordions(section) {
+        if (!section) return;
+
+        const shell = section.querySelector(":scope > details.admin-module-accordion");
+        if (shell) shell.open = true;
+
+        const accordionSelector = [
+            ".server-accordion",
+            ".automation-accordion",
+            ".admin-module-accordion",
+            ".admin-standard-accordion",
+            ".task-page-accordion",
+            ".dynamic-forms-accordion",
+            ".num-accordion"
+        ].join(", ");
+
+        // Abre apenas accordions de primeiro nível (principais), ignorando sub-accordions
+        // aninhados dentro de outros <details>.
+        section.querySelectorAll(accordionSelector).forEach((acc) => {
+            const parent = acc.parentElement;
+            if (!parent) return;
+            const isInsideAnotherAccordion = parent.closest("details") !== null;
+            if (!isInsideAnotherAccordion) {
+                acc.open = true;
+            }
+        });
+    }
+
     function toggleSection(targetId) {
         if (!targetId) return;
 
@@ -554,7 +575,10 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const targetSection = document.getElementById(targetId);
-        if (targetSection) fadeIn(targetSection);
+        if (targetSection) {
+            fadeIn(targetSection);
+            openSectionAccordions(targetSection);
+        }
 
         adminCards.forEach((c) => c.classList.remove("selected"));
         const selected = document.querySelector(`.admin-grid .card[data-target="${targetId}"]`);
@@ -2307,8 +2331,8 @@ modalAvisoSave?.addEventListener("click", async () => {
         closeAvisoModal();
         await loadAdminNotifications();
 
-        if (typeof loadUnreadCount === "function") {
-            loadUnreadCount();
+        if (typeof window.glpiRefreshNotify === "function") {
+            window.glpiRefreshNotify();
         }
     } catch (error) {
         console.error("[AVISO] erro ao salvar:", error);
@@ -2452,8 +2476,8 @@ document.addEventListener("click", async function (e) {
         showToast("Aviso excluído com sucesso!", "success");
         await loadAdminNotifications();
 
-        if (typeof loadUnreadCount === "function") {
-            loadUnreadCount();
+        if (typeof window.glpiRefreshNotify === "function") {
+            window.glpiRefreshNotify();
         }
     } catch (error) {
         console.error(error);
@@ -2556,5 +2580,7 @@ document.addEventListener("click", function (e) {
     /* =========================
        INIT
     ========================== */
-    loadUnreadCount();
+    if (typeof window.glpiRefreshNotify === "function") {
+        window.glpiRefreshNotify();
+    }
 });

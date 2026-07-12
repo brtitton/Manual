@@ -211,6 +211,25 @@ foreach ($rows as &$row) {
 }
 unset($row);
 
+// Adiciona flag de e-mail confirmado (double opt-in) para cada registro.
+$emailsConfirmados = [];
+if ($rows) {
+    $emails = array_values(array_unique(array_filter(array_map(function ($r) {
+        return strtolower(trim($r['email'] ?? ''));
+    }, $rows))));
+    if ($emails) {
+        $ph = implode(',', array_fill(0, count($emails), '?'));
+        $stmtConf = $conn->prepare("SELECT LOWER(email) AS email FROM email_confirmados WHERE email IN ($ph)");
+        $stmtConf->execute($emails);
+        $emailsConfirmados = array_flip(array_map('strval', $stmtConf->fetchAll(PDO::FETCH_COLUMN)));
+    }
+}
+foreach ($rows as &$row) {
+    $emailKey = strtolower(trim($row['email'] ?? ''));
+    $row['email_confirmado'] = isset($emailsConfirmados[$emailKey]) ? 1 : 0;
+}
+unset($row);
+
 $stmtStats = $conn->query("SELECT status_email, COUNT(*) as n FROM whatsapp_contratos GROUP BY status_email");
 $stats = ['pendente' => 0, 'enviado' => 0, 'erro' => 0, 'total' => 0];
 foreach ($stmtStats->fetchAll(PDO::FETCH_ASSOC) as $s) {
