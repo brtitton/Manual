@@ -219,7 +219,7 @@ Veja `.env.example` para o formato completo. Principais:
 
 - Tabela principal de chamados: `chamados`.
 - Schema deve ser alterado apenas via migrations SQL em `database/migrations/`.
-- Nomeie migrations com data: `YYYYMMDD_descricao.sql`.
+- Nomeie migrations com data: `YYYYMMDD_descricao.sql`. Quando houver mais de uma migration no mesmo dia, use `YYYYMMDD_N_descricao.sql` (onde `N` é um sequencial, ex.: `20260712_1_ticket_types_catalog.sql`).
 - Sempre crie um script de verificação antes de aplicar alterações destrutivas.
 
 ---
