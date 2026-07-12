@@ -22,6 +22,7 @@
 /* Componentes de estrutura */
 @import url('page-header.css');
 @import url('components/theme-widget.css');
+@import url('components/color-picker.css');
 
 /* Pagina inicial */
 @import url('pages/home.css');

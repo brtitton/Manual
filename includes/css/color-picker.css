@@ -97,6 +97,16 @@
     border-radius: 4px;
 }
 
+/* Variantes compactas para modais de KB */
+.kb-modal-body .color-picker-wrapper { gap: 10px; align-items: center; }
+.kb-modal-body .color-picker-preview { width: 30px; height: 30px; border-radius: 6px; }
+.kb-modal-body .color-picker-native { width: 34px; height: 28px; }
+.kb-modal-body .color-picker-hex-input { padding: 6px 9px; font-size: 12px; max-width: 130px; }
+.kb-modal-body .color-picker-input-group { margin-bottom: 8px; gap: 6px; }
+.kb-modal-body .color-picker-palette { grid-template-columns: repeat(16, 1fr); gap: 4px; max-width: 420px; }
+.kb-modal-body .color-picker-swatch { border-radius: 4px; border-width: 1px; }
+.kb-modal-body .color-picker-palette-label { font-size: 11px; margin-bottom: 5px; }
+
 .color-picker-swatch:hover {
     transform: scale(1.1);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);

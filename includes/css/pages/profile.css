@@ -431,14 +431,6 @@
     background: var(--custom-primary, #2f86d3);
     color: #fff;
 }
-.crop-container {
-    width: 100%;
-    height: 380px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #f3f4f6;
-    position: relative;
-}
 
 .crop-container img {
     display: block;
