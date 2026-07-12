@@ -30,22 +30,10 @@ Ponto de parada da sessão de desenvolvimento. Último status registrado antes d
 
 ### Versionamento
 - Commit local realizado: `95e92f9`.
+- Commit `2122a11` adicionando este checkpoint.
 - `.gitignore` atualizado para ignorar `*.heapsnapshot` e `includes/docs/contratos_anexos/`.
-
----
-
-## ⏳ Pendente
-
-### Push para repositório remoto
-- Remote configurado: `origin https://github.com/brtitton/Manual.git`
-- Falta autenticação com **Personal Access Token (PAT)** do GitHub.
-- Passos para finalizar:
-  1. Gerar token em https://github.com/settings/tokens (permissão `repo`).
-  2. No terminal do Laragon/Git Bash, dentro de `C:\laragon\www\auto`, executar:
-     ```bash
-     git push -u origin master
-     ```
-  3. Usar como usuário `brtitton` e como senha o token gerado.
+- Push realizado para `origin master` em `https://github.com/brtitton/Manual.git`.
+- Credenciais salvas via `git config --global credential.helper store`.
 
 ---
 
