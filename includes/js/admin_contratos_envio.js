@@ -628,13 +628,13 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
                 showToast('Link copiado! Envie via WhatsApp.', 'success');
                 // Oferece reter este contrato por WhatsApp (o link foi enviado manualmente).
                 const id = Number(btn.dataset.id);
-                if (!id || !window.confirmDialog) return;
-                const ok = await confirmDialog({
+                if (!id) return;
+        const ok = await confirmDialog({
                     type: 'info',
                     title: 'Reter por WhatsApp?',
                     message: `Você enviou o link de "${btn.dataset.nome || 'este contrato'}" por WhatsApp? Reter para não reencaminhar até a validade do link.`,
                 });
-                if (!ok) return;
+        if (!ok) return;
                 try {
                     const d = await api('includes/api/contratos/reter_contrato.php', {
                         method: 'POST',
@@ -702,8 +702,7 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         const ids = [...state.selectedIds];
         if (!ids.length) { showToast('Nenhum registro marcado.', 'error'); return; }
         const canalLabel = canal === 'wpp' ? 'WhatsApp' : 'e-mail';
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({
+        const ok = await confirmDialog({
                 type: acao === 'reter' ? 'warning' : 'info',
                 title: (acao === 'reter' ? 'Reter' : 'Liberar') + ' por ' + canalLabel,
                 message: acao === 'reter'
@@ -1040,10 +1039,8 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
     }
 
     async function excluirTemplate(id) {
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({ type: 'danger', title: 'Excluir template', message: 'Esta ação não pode ser desfeita.' });
-            if (!ok) return;
-        } else { if (!confirm('Excluir este template?')) return; }
+        const ok = await confirmDialog({ type: 'danger', title: 'Excluir template', message: 'Esta ação não pode ser desfeita.' });
+        if (!ok) return;
         try {
             const d = await api('includes/api/contratos/salvar_template.php', {
                 method: 'POST',
@@ -1661,14 +1658,12 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
         const arquivos = _lastVincularResult?.nao_encontrados || [];
         if (!arquivos.length) return;
 
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({
-                type: 'warning',
-                title: 'Remover arquivos sem correspondência',
-                message: `Remove ${arquivos.length} arquivo(s) de contratos_pdf_import/ que não têm CPF/N° Contrato correspondente. O arquivo é apagado do disco — não é possível desfazer.`,
-            });
-            if (!ok) return;
-        }
+        const ok = await confirmDialog({
+            type: 'warning',
+            title: 'Remover arquivos sem correspondência',
+            message: `Remove ${arquivos.length} arquivo(s) de contratos_pdf_import/ que não têm CPF/N° Contrato correspondente. O arquivo é apagado do disco — não é possível desfazer.`,
+        });
+        if (!ok) return;
 
         const btn = $('ceBtnLimparNaoEncontrados');
         btn.disabled = true;
@@ -1864,10 +1859,8 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
 
         if (!ops.length) { showToast('Selecione ao menos uma operação.', 'error'); return; }
 
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({ type: 'warning', title: 'Padronizar campos', message: `Aplica ${ops.length} operação(ões) a todos os registros. Não pode ser desfeito.` });
-            if (!ok) return;
-        } else if (!confirm('Aplicar padronização a todos os registros?')) return;
+        const ok = await confirmDialog({ type: 'warning', title: 'Padronizar campos', message: `Aplica ${ops.length} operação(ões) a todos os registros. Não pode ser desfeito.` });
+        if (!ok) return;
 
         const btn = $('ceBtnAplicarPadronizar');
         btn.disabled = true;
@@ -2022,10 +2015,8 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
        Desvincular PDF
     --------------------------------------------------------------- */
     async function desvinularPdf(id) {
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({ type: 'warning', title: 'Desvincular PDF', message: 'Remove o vínculo deste PDF com o contrato. O arquivo não é excluído.' });
-            if (!ok) return;
-        } else if (!confirm('Desvincular este PDF?')) return;
+        const ok = await confirmDialog({ type: 'warning', title: 'Desvincular PDF', message: 'Remove o vínculo deste PDF com o contrato. O arquivo não é excluído.' });
+        if (!ok) return;
         try {
             const d = await api('includes/api/contratos/desvincular_pdf.php', {
                 method: 'POST',
@@ -2038,10 +2029,8 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
     }
 
     async function desvinularLink(id) {
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({ type: 'warning', title: 'Desativar link', message: 'Desativa o link de acesso ao boleto (fica inválido para quem tentar abrir). O PDF continua vinculado ao contrato — para reativar, edite o contrato e informe uma nova validade.' });
-            if (!ok) return;
-        } else if (!confirm('Desativar este link (mantendo o PDF vinculado)?')) return;
+        const ok = await confirmDialog({ type: 'warning', title: 'Desativar link', message: 'Desativa o link de acesso ao boleto (fica inválido para quem tentar abrir). O PDF continua vinculado ao contrato — para reativar, edite o contrato e informe uma nova validade.' });
+        if (!ok) return;
         try {
             const d = await api('includes/api/contratos/desvincular_link.php', {
                 method: 'POST',
@@ -2054,10 +2043,8 @@ window.resolverPagina = window.resolverPagina || function (cmd, atual, total) {
     }
 
     async function desvinularTodos() {
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({ type: 'danger', title: 'Desvincular todos os PDFs', message: 'Remove o vínculo de PDF de TODOS os contratos. Os arquivos não são excluídos. Esta ação não pode ser desfeita.' });
-            if (!ok) return;
-        } else if (!confirm('Desvincular TODOS os PDFs?')) return;
+        const ok = await confirmDialog({ type: 'danger', title: 'Desvincular todos os PDFs', message: 'Remove o vínculo de PDF de TODOS os contratos. Os arquivos não são excluídos. Esta ação não pode ser desfeita.' });
+        if (!ok) return;
         try {
             const d = await api('includes/api/contratos/desvincular_pdf.php', {
                 method: 'POST',
@@ -3748,14 +3735,12 @@ async function gerarBoletoIndexado(registro, btn) {
 
     async function excluirArquivoCorreios() {
         if (!stateCr.arquivo) { showToast('Nenhum arquivo selecionado.', 'error'); return; }
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({
+        const ok = await confirmDialog({
                 type: 'danger',
                 title: 'Excluir arquivo',
                 message: `Excluir o arquivo "${stateCr.arquivo}" inteiro? Ele será movido para a pasta excluidos/ (recuperável pelo suporte).`,
             });
-            if (!ok) return;
-        } else if (!confirm(`Excluir o arquivo "${stateCr.arquivo}"?`)) return;
+        if (!ok) return;
 
         if (await excluirCorreios({ acao: 'arquivo', arquivo: stateCr.arquivo })) {
             stateCr.arquivo = '';
@@ -3765,14 +3750,12 @@ async function gerarBoletoIndexado(registro, btn) {
     }
 
     async function excluirLinhaCorreios(linha, nome) {
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({
+        const ok = await confirmDialog({
                 type: 'danger',
                 title: 'Excluir registro',
                 message: `Excluir o registro de "${nome}" do arquivo? A linha é removida do .txt e não pode ser desfeita.`,
             });
-            if (!ok) return;
-        } else if (!confirm(`Excluir o registro de "${nome}"?`)) return;
+        if (!ok) return;
 
         if (await excluirCorreios({ acao: 'linha', arquivo: stateCr.arquivo, linha })) {
             stateCr.selectedLinhas.delete(linha);
@@ -3785,14 +3768,12 @@ async function gerarBoletoIndexado(registro, btn) {
     async function excluirSelecionados() {
         const linhas = [...stateCr.selectedLinhas];
         if (!linhas.length) { showToast('Nenhum registro selecionado.', 'error'); return; }
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({
-                type: 'danger',
-                title: 'Excluir selecionados',
-                message: `Excluir ${linhas.length} registro(s) do arquivo? As linhas serão removidas do .txt e não poderão ser desfeitas.`,
-            });
-            if (!ok) return;
-        } else if (!confirm(`Excluir ${linhas.length} registro(s)?`)) return;
+        const ok = await confirmDialog({
+            type: 'danger',
+            title: 'Excluir selecionados',
+            message: `Excluir ${linhas.length} registro(s) do arquivo? As linhas serão removidas do .txt e não poderão ser desfeitas.`,
+        });
+        if (!ok) return;
 
         if (await excluirCorreios({ acao: 'linhas', arquivo: stateCr.arquivo, linhas })) {
             linhas.forEach(l => stateCr.selectedLinhas.delete(l));
@@ -3954,14 +3935,12 @@ async function gerarBoletoIndexado(registro, btn) {
     async function enviarEmailSelecionados() {
         const ids = stateCr.rowsCache.filter(r => stateCr.selectedLinhas.has(r._linha)).map(r => r.id);
         if (!ids.length) { showToast('Nenhum registro selecionado.', 'error'); return; }
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({
-                type: 'warning',
-                title: 'Enviar e-mail',
-                message: `Enviar e-mail para ${ids.length} registro(s) selecionado(s)?`,
-            });
-            if (!ok) return;
-        } else if (!confirm(`Enviar e-mail para ${ids.length} registro(s)?`)) return;
+        const ok = await confirmDialog({
+            type: 'warning',
+            title: 'Enviar e-mail',
+            message: `Enviar e-mail para ${ids.length} registro(s) selecionado(s)?`,
+        });
+        if (!ok) return;
 
         try {
             const r = await fetch('includes/api/contratos/enviar_email_correios.php', {

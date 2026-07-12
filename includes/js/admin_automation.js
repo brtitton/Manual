@@ -1036,20 +1036,11 @@
             }
 
             if (remove) {
-                const confirmed = window.adminConfirm
-                    ? await window.adminConfirm({
-                        title: "Excluir automação",
-                        message: "Essa regra sera removida do painel.",
-                        confirmText: "Excluir",
-                        icon: "delete"
-                    })
-                    : (window.confirmDialog
-                        ? await window.confirmDialog({
-                              type: "danger",
-                              title: "Excluir automação",
-                              message: "Essa regra sera removida do painel."
-                          })
-                        : true);
+                const confirmed = await window.confirmDialog({
+                    type: "danger",
+                    title: "Excluir automação",
+                    message: "Essa regra sera removida do painel."
+                });
                 if (!confirmed) return;
 
                 const data = await request({

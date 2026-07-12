@@ -784,8 +784,7 @@
     }
 
     function confirmDialog(opts) {
-        if (window.confirmDialog) return window.confirmDialog(opts);
-        return Promise.resolve(confirm(opts.message));
+        return window.confirmDialog(opts);
     }
 
     document.addEventListener('DOMContentLoaded', init);

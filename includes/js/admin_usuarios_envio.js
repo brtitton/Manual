@@ -204,10 +204,8 @@
     }
 
     async function excluirTemplate(id) {
-        if (window.confirmDialog) {
-            const ok = await confirmDialog({ type: 'danger', title: 'Excluir template', message: 'Esta ação não pode ser desfeita.' });
-            if (!ok) return;
-        } else if (!confirm('Excluir este template?')) return;
+        const ok = await confirmDialog({ type: 'danger', title: 'Excluir template', message: 'Esta ação não pode ser desfeita.' });
+        if (!ok) return;
         try {
             const d = await api('includes/api/usuarios/salvar_template_usuario.php', {
                 method: 'POST',
