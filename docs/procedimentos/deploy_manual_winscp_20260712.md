@@ -24,7 +24,13 @@ Também faça backup da pasta do projeto (compacte ou copie para outro local).
 
 ## 2. Arquivos que precisam ser enviados
 
-Foram alterados/criados **92 arquivos** no total. Envie todos eles para o servidor, mantendo a estrutura de pastas.
+Foram alterados/criados **94 arquivos** no total. Um arquivo ZIP já foi gerado localmente com todos eles, preservando a estrutura de pastas:
+
+```
+backup/deploy_20260712.zip
+```
+
+Use esse ZIP no WinSCP para extrair os arquivos diretamente na pasta do projeto no servidor, ou envie os arquivos individualmente conforme a lista abaixo.
 
 ### Arquivos novos (precisam ser criados no servidor)
 
@@ -141,6 +147,7 @@ includes/partials/admin_workflow_panel.php
 #### CSS
 ```
 includes/css/app.css
+includes/css/app.min.css
 includes/css/automationstudio.css
 includes/css/color-picker.css
 includes/css/pages/chamados-v2-detalhe.css
@@ -166,9 +173,28 @@ includes/js/admin_webhook_manager.js
 
 ## 3. Como enviar pelo WinSCP
 
+### Opção rápida — usar o ZIP `backup/deploy_20260712.zip`
+
+1. Abra o WinSCP e conecte-se ao servidor de produção.
+2. No lado local, navegue até `C:\laragon\www\auto\backup` e localize `deploy_20260712.zip`.
+3. No lado remoto, navegue até a pasta do projeto (ex.: `/var/www/glpi` ou `/var/www/html/glpi`).
+4. Arraste o arquivo ZIP para a pasta raiz do projeto no servidor.
+5. Acesse o servidor via SSH (PuTTY) e execute:
+
+   ```bash
+   cd /var/www/glpi
+   unzip -o deploy_20260712.zip
+   ```
+
+   > O parâmetro `-o` sobrescreve os arquivos existentes sem perguntar.
+
+6. Verifique se os arquivos foram extraídos nas pastas corretas.
+
+### Opção manual — arquivo por arquivo
+
 1. Abra o WinSCP e conecte-se ao servidor de produção.
 2. No lado local, navegue até `C:\laragon\www\auto`.
-3. No lado remoto, navegue até a pasta do projeto (ex.: `/var/www/glpi` ou `/var/www/html/glpi`).
+3. No lado remoto, navegue até a pasta do projeto.
 4. Para cada arquivo da lista acima:
    - Localize o arquivo no WinSCP.
    - Arraste-o para a pasta correspondente no servidor.
