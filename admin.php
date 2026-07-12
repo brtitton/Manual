@@ -44,6 +44,7 @@ if (empty($_SESSION['csrf_token'])) {
 
     <!-- CSS PRINCIPAL -->
     <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
+    <link rel="stylesheet" href="includes/css/components/perf-toggle.css?v=<?= ver('includes/css/components/perf-toggle.css') ?>" />
     <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script src="includes/debug_console.php?page=admin.php&v=20260509_debug"></script>
     <script>
@@ -781,9 +782,10 @@ if (empty($_SESSION['csrf_token'])) {
                     </div>
 
                     <div class="form-row">
-                        <label class="label-toggle">
-                            <input type="checkbox" id="tipoAllowConfidential" checked />
-                            <span>Permite chamado sigiloso</span>
+                        <label class="perf-toggle">
+                            <input type="checkbox" id="tipoAllowConfidential" class="perf-toggle-input" checked />
+                            <span class="perf-toggle-track"></span>
+                            <span class="perf-toggle-label">Permite chamado sigiloso</span>
                         </label>
                         <small class="help">Quando desmarcado, o usuário não pode marcar chamados deste tipo como sigilosos.</small>
                     </div>
@@ -1106,13 +1108,15 @@ if (empty($_SESSION['csrf_token'])) {
                     <input type="number" id="acessoOrdemInput" value="0" min="0" style="width:100%;border:1.5px solid #d1d5db;border-radius:10px;padding:10px 14px;font-size:13px;font-family:Poppins,sans-serif;outline:none;">
                 </div>
                 <div style="display:flex;gap:20px;align-items:center;">
-                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500;color:#374151;">
-                        <input type="checkbox" id="acessoExigePerfilInput" style="width:17px;height:17px;accent-color:var(--custom-primary,#10b981);">
-                        Exige perfil específico
+                    <label class="perf-toggle">
+                        <input type="checkbox" id="acessoExigePerfilInput" class="perf-toggle-input">
+                        <span class="perf-toggle-track"></span>
+                        <span class="perf-toggle-label">Exige perfil específico</span>
                     </label>
-                    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:500;color:#374151;">
-                        <input type="checkbox" id="acessoAtivoInput" checked style="width:17px;height:17px;accent-color:var(--custom-primary,#10b981);">
-                        Ativo
+                    <label class="perf-toggle">
+                        <input type="checkbox" id="acessoAtivoInput" class="perf-toggle-input" checked>
+                        <span class="perf-toggle-track"></span>
+                        <span class="perf-toggle-label">Ativo</span>
                     </label>
                 </div>
             </div>

@@ -1,0 +1,52 @@
+.perf-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: var(--text-base, 0.875rem);
+    font-weight: 600;
+}
+
+.perf-toggle-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.perf-toggle-track {
+    width: 44px;
+    height: 24px;
+    background: var(--border, #d1d5db);
+    border-radius: 12px;
+    position: relative;
+    display: inline-block;
+    transition: background 0.2s;
+}
+
+.perf-toggle-input:checked + .perf-toggle-track,
+.perf-toggle-track.on {
+    background: var(--custom-primary, #10b981);
+}
+
+.perf-toggle-track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    transition: left 0.2s;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.perf-toggle-input:checked + .perf-toggle-track::after,
+.perf-toggle-track.on::after {
+    left: 23px;
+}
+
+.perf-toggle-label {
+    color: var(--text-primary, #374151);
+}

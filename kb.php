@@ -61,6 +61,7 @@ if (empty($userFoto) || !is_string($userFoto) || (!filter_var($userFoto, FILTER_
     <link rel="stylesheet" href="includes/css/material-icons-local.css?v=<?= ver('includes/css/material-icons-local.css') ?>">
     <link rel="stylesheet" href="includes/css/material-symbols-local.css?v=<?= ver('includes/css/material-symbols-local.css') ?>">
     <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
+    <link rel="stylesheet" href="includes/css/components/perf-toggle.css?v=<?= ver('includes/css/components/perf-toggle.css') ?>" />
     <link rel="stylesheet" href="includes/css/theme-dark.css" media="print" onload="this.media='all'" />
     <script>
         window.CSRF_TOKEN = <?= json_encode(security_csrf_token()) ?>;
@@ -1140,13 +1141,14 @@ if (empty($userFoto) || !is_string($userFoto) || (!filter_var($userFoto, FILTER_
                                     </div>
                                     <div class="form-group kb-form-group-center">
                                         <label>&nbsp;</label>
-                                        <div class="kb-checkbox-row">
-                                            <input type="checkbox" id="article-featured" class="kb-checkbox">
-                                            <label for="article-featured">
-                                                <span class="material-icons">star</span>
+                                        <label class="perf-toggle">
+                                            <input type="checkbox" id="article-featured" class="perf-toggle-input">
+                                            <span class="perf-toggle-track"></span>
+                                            <span class="perf-toggle-label">
+                                                <span class="material-icons" style="font-size:1rem;vertical-align:middle">star</span>
                                                 Marcar como destaque
-                                            </label>
-                                        </div>
+                                            </span>
+                                        </label>
                                     </div>
                                 </div>
 
@@ -1344,13 +1346,14 @@ if (empty($userFoto) || !is_string($userFoto) || (!filter_var($userFoto, FILTER_
                                 </div>
 
                                 <div class="kb-modal-section-title"><span class="material-icons">toggle_on</span>Status</div>
-                                <div class="kb-checkbox-row" style="width:fit-content">
-                                    <input type="checkbox" id="application-active" class="kb-checkbox" checked>
-                                    <label for="application-active">
-                                        <span class="material-icons" style="color:#10b981">check_circle</span>
+                                <label class="perf-toggle" style="width:fit-content">
+                                    <input type="checkbox" id="application-active" class="perf-toggle-input" checked>
+                                    <span class="perf-toggle-track"></span>
+                                    <span class="perf-toggle-label">
+                                        <span class="material-icons" style="font-size:1rem;vertical-align:middle;color:var(--custom-primary,#10b981)">check_circle</span>
                                         Aplicação ativa — visível na base
-                                    </label>
-                                </div>
+                                    </span>
+                                </label>
 
                             </div>
                             <div class="kb-modal-footer">
