@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 require_once __DIR__ . '/../../security.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../classes/AppSettings.php';
@@ -7,7 +9,7 @@ require_once __DIR__ . '/../../classes/Permissions.php';
 security_start_session();
 header('Content-Type: application/json; charset=utf-8');
 
-function app_settings_require_admin_json()
+function app_settings_require_admin_json(): void
 {
     if (!isset($_SESSION['user_id'])) {
         http_response_code(401);
@@ -24,7 +26,7 @@ function app_settings_require_admin_json()
 $sensitiveKeys  = array('smtp_pass', 'n8n_api_token', 'n8n_encryption_key');
 $allowedGroups  = array('system', 'smtp', 'timezone', 'n8n', 'security', 'admin_visibility');
 
-function app_settings_mask_sensitive(array $data, array $sensitiveKeys)
+function app_settings_mask_sensitive(array $data, array $sensitiveKeys): array
 {
     foreach ($sensitiveKeys as $key) {
         if (array_key_exists($key, $data)) {

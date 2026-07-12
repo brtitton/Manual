@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * importar_planilha.php — Importação real (grava no banco). Sempre revalida
  * a planilha do zero (mesmas regras de validar_planilha.php — nunca confia

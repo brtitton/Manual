@@ -1,4 +1,6 @@
 <?php
+declare(strict_types=1);
+
 /**
  * confirmar_email.php — endpoint PÚBLICO (sem login): quem acessa é o titular
  * pelo link de VALIDAÇÃO de e-mail recebido. Registra o endereço em
