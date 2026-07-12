@@ -179,9 +179,9 @@ $_rgb = hexdec(substr($_hex, 0, 2)) . ',' . hexdec(substr($_hex, 2, 2)) . ',' . 
 ?>
 <style id="glpi-user-theme">
 :root {
-    --custom-gradient:       <?= htmlspecialchars($_scheme['gradient'],  ENT_QUOTES) ?>;
-    --custom-primary:        <?= htmlspecialchars($_p,                   ENT_QUOTES) ?>;
-    --custom-primary-dark:   <?= htmlspecialchars($_pd,                  ENT_QUOTES) ?>;
+    --custom-gradient:       <?= e($_scheme['gradient']) ?>;
+    --custom-primary:        <?= e($_p) ?>;
+    --custom-primary-dark:   <?= e($_pd) ?>;
     --custom-primary-rgb:    <?= $_rgb ?>;
     --custom-primary-soft:   <?= _userThemeRgba($_p, '0.10') ?>;
     --custom-primary-soft-2: <?= _userThemeRgba($_p, '0.16') ?>;
@@ -189,13 +189,13 @@ $_rgb = hexdec(substr($_hex, 0, 2)) . ',' . hexdec(substr($_hex, 2, 2)) . ',' . 
     --custom-primary-border: <?= _userThemeRgba($_p, '0.24') ?>;
     --custom-primary-hover:  <?= _userThemeRgba($_p, '0.12') ?>;
     --custom-primary-shadow: <?= _userThemeRgba($_p, '0.18') ?>;
-    --custom-primary-text:   <?= htmlspecialchars($_pd, ENT_QUOTES) ?>;
-    --custom-font-family:    <?= htmlspecialchars($_font, ENT_QUOTES) ?>;
-    --custom-font-size-base: <?= htmlspecialchars($_size['base'],     ENT_QUOTES) ?>;
-    --custom-font-size-small:<?= htmlspecialchars($_size['small'],    ENT_QUOTES) ?>;
-    --custom-font-size-large:<?= htmlspecialchars($_size['large'],    ENT_QUOTES) ?>;
-    --custom-font-size-heading:<?= htmlspecialchars($_size['heading'], ENT_QUOTES) ?>;
-    --custom-line-height:    <?= htmlspecialchars($_size['lineHeight'], ENT_QUOTES) ?>;
+    --custom-primary-text:   <?= e($_pd) ?>;
+    --custom-font-family:    <?= e($_font) ?>;
+    --custom-font-size-base: <?= e($_size['base']) ?>;
+    --custom-font-size-small:<?= e($_size['small']) ?>;
+    --custom-font-size-large:<?= e($_size['large']) ?>;
+    --custom-font-size-heading:<?= e($_size['heading']) ?>;
+    --custom-line-height:    <?= e($_size['lineHeight']) ?>;
 }
 </style>
 <script>

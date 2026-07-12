@@ -168,7 +168,7 @@ if (!$statusRow) {
 
 if (!$statusRow) {
     http_response_code(400);
-    echo json_encode(['success' => false, 'message' => 'Status inválido: ' . htmlspecialchars($statusInput)], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => false, 'message' => 'Status inválido: ' . e($statusInput)], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
@@ -308,9 +308,9 @@ if ($stmt->rowCount() > 0) {
     if ($novoStatus === 'RESOLVIDO') {
         $color = email_color_for_user($conn, (int)$chamado['usuario_id']);
 
-        $nomeSafe    = htmlspecialchars($nome,    ENT_QUOTES, 'UTF-8');
-        $assuntoSafe = htmlspecialchars($assunto, ENT_QUOTES, 'UTF-8');
-        $statusSafe  = htmlspecialchars($statusNome, ENT_QUOTES, 'UTF-8');
+        $nomeSafe    = e($nome);
+        $assuntoSafe = e($assunto);
+        $statusSafe  = e($statusNome);
         $idSafe      = (int)$id;
 
         $body = '<p style="margin:0 0 12px;">Olá <strong>' . $nomeSafe . '</strong>,</p>'
@@ -360,7 +360,7 @@ if ($stmt->rowCount() > 0) {
                         'status_badge' => ['label' => $statusNome, 'kind' => 'success'],
                         'footer_note'  => 'Cópia de arquivo — chamado #' . (int)$id . ' resolvido em '
                             . date('d/m/Y H:i') . ' por '
-                            . htmlspecialchars($user['nome'] ?? 'Sistema', ENT_QUOTES, 'UTF-8'),
+                            . e($user['nome'] ?? 'Sistema'),
                     ]
                 );
                 $tiTitulo = '[ARQUIVO] Chamado #' . $id . ' resolvido — ' . $assunto;

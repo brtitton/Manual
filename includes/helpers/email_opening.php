@@ -43,10 +43,10 @@ if (!function_exists('email_dispatch_opening')) {
             return $out;
         }
 
-        $assuntoSafe = htmlspecialchars((string)$c['assunto'],   ENT_QUOTES, 'UTF-8');
-        $nomeSafe    = htmlspecialchars((string)$c['sol_nome'],  ENT_QUOTES, 'UTF-8');
-        $descSafe    = nl2br(htmlspecialchars((string)$c['descricao'], ENT_QUOTES, 'UTF-8'));
-        $statusSafe  = htmlspecialchars((string)$c['status'],    ENT_QUOTES, 'UTF-8');
+        $assuntoSafe = e((string)$c['assunto']);
+        $nomeSafe    = e((string)$c['sol_nome']);
+        $descSafe    = nl2br(e((string)$c['descricao']));
+        $statusSafe  = e((string)$c['status']);
 
         $color = email_color_for_user($conn, (int)$c['usuario_id']);
 
@@ -89,7 +89,7 @@ if (!function_exists('email_dispatch_opening')) {
                 $bodySup = '<p style="margin:0 0 12px;">Novo chamado aberto. Detalhes para triagem:</p>'
                          . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0;font-size:14px;">'
                          . '<tr><td style="padding:6px 0;color:#64748b;width:120px;">Chamado</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">#' . (int)$ticketId . '</td></tr>'
-                         . '<tr><td style="padding:6px 0;color:#64748b;">Solicitante</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . $nomeSafe . ' &lt;' . htmlspecialchars((string)$c['sol_email'], ENT_QUOTES, 'UTF-8') . '&gt;</td></tr>'
+                         . '<tr><td style="padding:6px 0;color:#64748b;">Solicitante</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . $nomeSafe . ' &lt;' . e((string)$c['sol_email']) . '&gt;</td></tr>'
                          . '<tr><td style="padding:6px 0;color:#64748b;">Assunto</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . $assuntoSafe . '</td></tr>'
                          . '<tr><td style="padding:6px 0;color:#64748b;">Status</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . $statusSafe . '</td></tr>'
                          . '</table>'

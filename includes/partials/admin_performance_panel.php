@@ -72,7 +72,7 @@ $perfCfg = AppSettings::getMany($_perfConn, $perfKeys, $perfDefaults);
                 $default = (int)($perfBaseDefaults[$key] ?? 30000); ?>
             <div class="cfg-field-row">
                 <label style="flex:1">
-                    <?= htmlspecialchars($meta[0]) ?> <small style="color:var(--color-text-subtle,#9ca3af)">(<?= htmlspecialchars($meta[1]) ?>)</small>
+                    <?= e($meta[0]) ?> <small style="color:var(--color-text-subtle,#9ca3af)">(<?= e($meta[1]) ?>)</small>
                     <div style="display:flex;align-items:center;gap:8px">
                         <input type="number" class="perf-poll-input" id="perfPoll_<?= $key ?>" data-page="<?= $key ?>" data-default="<?= $default ?>"
                                min="<?= $default ?>" max="<?= (int)PerformanceTuner::MAX_MS ?>" step="5000" value="<?= $ms ?>" style="width:120px">

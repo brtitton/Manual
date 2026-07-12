@@ -169,10 +169,10 @@ function ticket_password_reset_create_for_ticket($conn, $chamadoId, $usuarioId, 
     $stmt->execute([$chamadoId, $usuarioId, $tokenHash, $motivo, $expiraEm, ticket_password_reset_client_ip()]);
 
     $link = ticket_password_reset_base_url() . '/senha_chamado.php?token=' . urlencode($token);
-    $nomeHtml = htmlspecialchars($nome, ENT_QUOTES, 'UTF-8');
-    $motivoHtml = htmlspecialchars($motivo, ENT_QUOTES, 'UTF-8');
-    $linkHtml = htmlspecialchars($link, ENT_QUOTES, 'UTF-8');
-    $chamadoHtml = htmlspecialchars((string)$chamadoId, ENT_QUOTES, 'UTF-8');
+    $nomeHtml = e($nome);
+    $motivoHtml = e($motivo);
+    $linkHtml = e($link);
+    $chamadoHtml = e((string)$chamadoId);
 
     $assunto = 'Definição de senha - Chamado #' . $chamadoId;
 

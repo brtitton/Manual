@@ -56,7 +56,7 @@ try {
         'tables' => $result['tables'],
         'counts' => $result['counts'],
         'total'  => count($result['tables']),
-        'dev_file' => htmlspecialchars($file['name'], ENT_QUOTES),
+        'dev_file' => e($file['name']),
     ]);
 } catch (Throwable $e) {
     echo json_encode(['ok' => false, 'error' => 'Erro interno: ' . $e->getMessage()]);

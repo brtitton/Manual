@@ -277,33 +277,33 @@ $nome = isset($dados['nome']) ? $dados['nome'] : '';
     <script src="includes/debug_console.php?page=senha_chamado.php&v=20260515_password_ticket"></script>
     <?php endif; ?>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
     <main class="card">
         <section class="card-header">
-            <div class="eyebrow"><?= htmlspecialchars($tituloChamado, ENT_QUOTES, 'UTF-8') ?></div>
+            <div class="eyebrow"><?= e($tituloChamado) ?></div>
             <h1>Definir senha para atendimento</h1>
             <p class="subtitle">Informe a senha que será usada exclusivamente para processar sua solicitação técnica.</p>
         </section>
         <section class="card-body">
             <?php if ($erro): ?>
-                <div class="alert alert-error"><?= htmlspecialchars($erro, ENT_QUOTES, 'UTF-8') ?></div>
+                <div class="alert alert-error"><?= e($erro) ?></div>
             <?php endif; ?>
             <?php if ($sucesso): ?>
-                <div class="alert alert-success"><?= htmlspecialchars($sucesso, ENT_QUOTES, 'UTF-8') ?></div>
+                <div class="alert alert-success"><?= e($sucesso) ?></div>
             <?php endif; ?>
 
             <?php if ($dados): ?>
                 <div class="ticket-box">
-                    <strong>Solicitante:</strong> <?= htmlspecialchars($nome, ENT_QUOTES, 'UTF-8') ?><br>
-                    <strong>Motivo:</strong> <?= htmlspecialchars($motivo, ENT_QUOTES, 'UTF-8') ?><br>
-                    <strong>Validade:</strong> <?= htmlspecialchars(date('d/m/Y H:i', strtotime((string)$dados['expira_em'])), ENT_QUOTES, 'UTF-8') ?>
+                    <strong>Solicitante:</strong> <?= e($nome) ?><br>
+                    <strong>Motivo:</strong> <?= e($motivo) ?><br>
+                    <strong>Validade:</strong> <?= e(date('d/m/Y H:i', strtotime((string)$dados['expira_em'])), ENT_QUOTES, 'UTF-8') ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($tokenValido): ?>
                 <form method="post" autocomplete="off">
-                    <input type="hidden" name="token" value="<?= htmlspecialchars($token, ENT_QUOTES, 'UTF-8') ?>">
-                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden" name="token" value="<?= e($token) ?>">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
                     <div class="requirements">
                         A senha deve ter pelo menos 10 caracteres, letra maiúscula, letra minúscula, número e caractere especial.

@@ -263,7 +263,7 @@ try {
             break;
 
         default:
-            security_json(['success' => false, 'message' => 'Ação inválida: ' . htmlspecialchars($action)], 400);
+            security_json(['success' => false, 'message' => 'Ação inválida: ' . e($action)], 400);
     }
 
 } catch (Throwable $e) {

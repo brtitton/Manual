@@ -106,7 +106,7 @@ if ($token) {
     <div class="card-header">
         <h1>⭐ Avalie seu atendimento</h1>
         <?php if ($chamado && !empty($chamado['assunto'])): ?>
-        <p>Chamado #<?= (int)$chamado['ticket_id'] ?> — <?= htmlspecialchars($chamado['assunto'],ENT_QUOTES,'UTF-8') ?></p>
+        <p>Chamado #<?= (int)$chamado['ticket_id'] ?> — <?= e($chamado['assunto']) ?></p>
         <?php else: ?>
         <p>Central de Serviços de TI</p>
         <?php endif; ?>
@@ -117,7 +117,7 @@ if ($token) {
         <div class="error-wrap">
             <span class="icon">⚠️</span>
             <h2>Link inválido</h2>
-            <p><?= htmlspecialchars($errorMsg,ENT_QUOTES,'UTF-8') ?></p>
+            <p><?= e($errorMsg) ?></p>
         </div>
 
         <?php elseif ($sucesso && $submitted): ?>
@@ -129,13 +129,13 @@ if ($token) {
             echo '<span class="big-star">'.($emojis[$nota]??'⭐').'</span>';
             ?>
             <h2><?= str_repeat('⭐',$nota) ?></h2>
-            <p style="font-size:16px;font-weight:600;color:#1e293b;margin-bottom:8px;"><?= htmlspecialchars($msgs[$nota]??'Obrigado!',ENT_QUOTES,'UTF-8') ?></p>
+            <p style="font-size:16px;font-weight:600;color:#1e293b;margin-bottom:8px;"><?= e($msgs[$nota]??'Obrigado!') ?></p>
             <p>Sua avaliação foi registrada com sucesso.<br>Ela nos ajuda a melhorar continuamente.</p>
         </div>
 
         <?php elseif ($chamado && !$submitted): ?>
         <form method="POST">
-            <input type="hidden" name="token" value="<?= htmlspecialchars($token,ENT_QUOTES,'UTF-8') ?>">
+            <input type="hidden" name="token" value="<?= e($token) ?>">
             <input type="hidden" name="nota" id="notaInput" value="<?= $notaGet > 0 ? $notaGet : '' ?>">
 
             <p style="font-size:14px;color:#374151;text-align:center;margin-bottom:4px;">Clique nas estrelas para avaliar:</p>

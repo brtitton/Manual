@@ -134,7 +134,7 @@ if (!class_exists('WebhookManager')) require_once __DIR__ . '/../classes/Webhook
 
         <div class="webhook-url-tip">
             <span class="material-symbols-outlined" style="font-size:1rem;vertical-align:middle;">info</span>
-            URL base: <code><?= htmlspecialchars((isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/')) ?>/includes/api/webhook/receive.php?slug=<em>slug</em></code>
+            URL base: <code><?= e((isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/')) ?>/includes/api/webhook/receive.php?slug=<em>slug</em></code>
         </div>
     </div>
 </details>
@@ -357,7 +357,7 @@ if (!class_exists('WebhookManager')) require_once __DIR__ . '/../classes/Webhook
                         Handler <span style="color:var(--danger)">*</span>
                         <select id="webhookHandler" required>
                             <?php foreach (WebhookManager::HANDLERS as $class => $label): ?>
-                                <option value="<?= htmlspecialchars($class) ?>"><?= htmlspecialchars($label) ?></option>
+                                <option value="<?= e($class) ?>"><?= e($label) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </label>

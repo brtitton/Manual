@@ -578,7 +578,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
     </script>
 <script src="includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
 
     <?php require_once 'includes/components/sidebar.php'; ?>
 
@@ -602,7 +602,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
         <section class="card analytics-profile-card">
             <div class="profile-dashboard-header">
                 <div>
-                    <span class="profile-badge"><?= htmlspecialchars(strtoupper($dashboardPerfil), ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="profile-badge"><?= e(strtoupper($dashboardPerfil)) ?></span>
                     <h2>Dashboard por perfil</h2>
                     <p>
                         <?php if ($dashboardPerfil === 'admin'): ?>
@@ -760,7 +760,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                         <?php if (!empty($tiposChamados)): ?>
                             <?php foreach ($tiposChamados as $tipo): ?>
                                 <div class="table-row">
-                                    <span><?= htmlspecialchars((string) ($tipo['nome'] ?? 'Sem tipo')) ?></span>
+                                    <span><?= e((string) ($tipo['nome'] ?? 'Sem tipo')) ?></span>
                                     <strong><?= (int) ($tipo['total'] ?? 0) ?></strong>
                                 </div>
                             <?php endforeach; ?>
@@ -797,7 +797,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                         <?php if (!empty($statusChamados)): ?>
                             <?php foreach ($statusChamados as $status): ?>
                                 <div class="table-row">
-                                    <span><?= htmlspecialchars((string) ($status['nome'] ?? 'SEM STATUS')) ?></span>
+                                    <span><?= e((string) ($status['nome'] ?? 'SEM STATUS')) ?></span>
                                     <strong><?= (int) ($status['total'] ?? 0) ?></strong>
                                 </div>
                             <?php endforeach; ?>
@@ -842,8 +842,8 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                                 <option value="">Todos os setores</option>
                                 <?php foreach ($chamadoSetoresFiltroOptions as $setorFiltro): ?>
                                     <?php $setorFiltro = (string)$setorFiltro; ?>
-                                    <option value="<?= htmlspecialchars($setorFiltro, ENT_QUOTES, 'UTF-8') ?>" <?= $chamadoSetorFiltro === $setorFiltro ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($setorFiltro, ENT_QUOTES, 'UTF-8') ?>
+                                    <option value="<?= e($setorFiltro) ?>" <?= $chamadoSetorFiltro === $setorFiltro ? 'selected' : '' ?>>
+                                        <?= e($setorFiltro) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -855,8 +855,8 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                                 <option value="">Todos os tipos</option>
                                 <?php foreach ($chamadoTiposFiltroOptions as $tipoFiltro): ?>
                                     <?php $tipoFiltro = (string)$tipoFiltro; ?>
-                                    <option value="<?= htmlspecialchars($tipoFiltro, ENT_QUOTES, 'UTF-8') ?>" <?= $chamadoTipoFiltro === $tipoFiltro ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($tipoFiltro, ENT_QUOTES, 'UTF-8') ?>
+                                    <option value="<?= e($tipoFiltro) ?>" <?= $chamadoTipoFiltro === $tipoFiltro ? 'selected' : '' ?>>
+                                        <?= e($tipoFiltro) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -874,7 +874,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                                         $usuarioFiltroNome = (string)($usuarioFiltro['nome'] ?? 'Sem usuário');
                                     ?>
                                     <option value="<?= $usuarioFiltroId ?>" <?= $chamadoUsuarioFiltro === $usuarioFiltroId ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($usuarioFiltroNome, ENT_QUOTES, 'UTF-8') ?>
+                                        <?= e($usuarioFiltroNome) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -914,12 +914,12 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                                     : '-';
                             ?>
                             <div class="sector-type-row">
-                                <strong><?= htmlspecialchars((string)($item['setor_nome'] ?? 'Sem setor'), ENT_QUOTES, 'UTF-8') ?></strong>
-                                <span><?= htmlspecialchars((string)($item['tipo_nome'] ?? 'Sem tipo'), ENT_QUOTES, 'UTF-8') ?></span>
+                                <strong><?= e((string)($item['setor_nome'] ?? 'Sem setor')) ?></strong>
+                                <span><?= e((string)($item['tipo_nome'] ?? 'Sem tipo')) ?></span>
                                 <span class="sector-type-count"><?= (int)($item['total_chamados'] ?? 0) ?></span>
                                 <span><?= (int)($item['total_abertos'] ?? 0) ?></span>
                                 <span><?= (int)($item['total_resolvidos'] ?? 0) ?></span>
-                                <span><?= htmlspecialchars($ultimaAberturaSetor, ENT_QUOTES, 'UTF-8') ?></span>
+                                <span><?= e($ultimaAberturaSetor) ?></span>
                             </div>
                         <?php endforeach; ?>
                     </div>
@@ -962,8 +962,8 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                                 <option value="">Todos os tipos</option>
                                 <?php foreach ($kbTiposFiltroOptions as $tipoFiltro): ?>
                                     <?php $tipoFiltro = (string)$tipoFiltro; ?>
-                                    <option value="<?= htmlspecialchars($tipoFiltro, ENT_QUOTES, 'UTF-8') ?>" <?= $kbTipoFiltro === $tipoFiltro ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($tipoFiltro, ENT_QUOTES, 'UTF-8') ?>
+                                    <option value="<?= e($tipoFiltro) ?>" <?= $kbTipoFiltro === $tipoFiltro ? 'selected' : '' ?>>
+                                        <?= e($tipoFiltro) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -981,7 +981,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                                         $usuarioFiltroNome = (string)($usuarioFiltro['nome'] ?? 'Sem usuário');
                                     ?>
                                     <option value="<?= $usuarioFiltroId ?>" <?= $kbUsuarioFiltro === $usuarioFiltroId ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($usuarioFiltroNome, ENT_QUOTES, 'UTF-8') ?>
+                                        <?= e($usuarioFiltroNome) ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -1018,10 +1018,10 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                             <article class="kb-opportunity-item">
                                 <div class="kb-opportunity-main">
                                     <span class="kb-opportunity-type">
-                                        <?= htmlspecialchars((string)($item['tipo_nome'] ?? 'Sem tipo'), ENT_QUOTES, 'UTF-8') ?>
+                                        <?= e((string)($item['tipo_nome'] ?? 'Sem tipo')) ?>
                                     </span>
-                                    <strong><?= htmlspecialchars((string)($item['usuario_nome'] ?? 'Sem usuário'), ENT_QUOTES, 'UTF-8') ?></strong>
-                                    <small><?= htmlspecialchars((string)($item['usuario_email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></small>
+                                    <strong><?= e((string)($item['usuario_nome'] ?? 'Sem usuário')) ?></strong>
+                                    <small><?= e((string)($item['usuario_email'] ?? '')) ?></small>
                                 </div>
 
                                 <div class="kb-opportunity-metrics">
@@ -1041,7 +1041,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
 
                                 <div class="kb-opportunity-footer">
                                     <span class="kb-risk-badge <?= $criticidadeClasseKb ?>"><?= $criticidadeKb ?></span>
-                                    <span>Último chamado: <?= htmlspecialchars($ultimaAberturaKb, ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span>Último chamado: <?= e($ultimaAberturaKb) ?></span>
                                 </div>
                             </article>
                         <?php endforeach; ?>
@@ -1081,15 +1081,15 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                                 <div class="tech-solution-card">
                                     <div class="tech-solution-header">
                                         <div>
-                                            <h4><?= htmlspecialchars($tecnico['usuario_nome']) ?></h4>
-                                            <span><?= htmlspecialchars($tecnico['usuario_nivel']) ?></span>
+                                            <h4><?= e($tecnico['usuario_nome']) ?></h4>
+                                            <span><?= e($tecnico['usuario_nivel']) ?></span>
                                         </div>
                                     </div>
 
                                     <div class="tech-solution-types">
                                         <?php foreach ($tecnico['tipos'] as $tipo): ?>
                                             <div class="tech-type-row">
-                                                <span><?= htmlspecialchars($tipo['tipo_nome']) ?></span>
+                                                <span><?= e($tipo['tipo_nome']) ?></span>
                                                 <strong><?= (int)$tipo['total_resolvidos'] ?></strong>
                                             </div>
                                         <?php endforeach; ?>
@@ -1116,7 +1116,7 @@ foreach ($solucoesPorTecnico as $tecnicoResumo) {
                     </span>
                     <span class="analytics-accordion-meta">
                         <strong>Excel</strong>
-                        <small>grupo <?= htmlspecialchars($analyticsExtractionGroupLetter, ENT_QUOTES, 'UTF-8') ?></small>
+                        <small>grupo <?= e($analyticsExtractionGroupLetter) ?></small>
                     </span>
                     <span class="material-icons analytics-accordion-chevron">expand_more</span>
                 </button>

@@ -64,8 +64,8 @@ if (!function_exists('app_resolve_user_a11y')) {
 if (!function_exists('app_user_theme_html_attrs')) {
     function app_user_theme_html_attrs(): string
     {
-        $theme = htmlspecialchars(app_resolve_user_theme(), ENT_QUOTES, 'UTF-8');
-        $a11y  = htmlspecialchars(app_resolve_user_a11y(), ENT_QUOTES, 'UTF-8');
+        $theme = e(app_resolve_user_theme());
+        $a11y  = e(app_resolve_user_a11y());
         $attrs = 'data-theme="' . $theme . '"';
         if ($a11y !== '') {
             $attrs .= ' data-a11y="' . $a11y . '"';

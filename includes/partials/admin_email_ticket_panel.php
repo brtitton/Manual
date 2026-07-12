@@ -174,7 +174,7 @@ try {
                 </label>
                 <label style="flex:3">
                     Caixa monitorada pelo n8n
-                    <input type="email" id="etMailbox" name="email_ticket_mailbox" maxlength="160" value="<?= htmlspecialchars($etCfg['email_ticket_mailbox']) ?>">
+                    <input type="email" id="etMailbox" name="email_ticket_mailbox" maxlength="160" value="<?= e($etCfg['email_ticket_mailbox']) ?>">
                     <small>Endereço configurado no nó IMAP do n8n</small>
                 </label>
             </div>
@@ -182,7 +182,7 @@ try {
                 <label style="flex:3">
                     API Token (Bearer)
                     <div style="display:flex;gap:6px">
-                        <input type="text" id="etToken" name="email_ticket_token" value="<?= htmlspecialchars($etCfg['email_ticket_token']) ?>" style="font-family:var(--font-family-mono,monospace);font-size:var(--text-sm,12px);flex:1" placeholder="Token de autenticação do webhook">
+                        <input type="text" id="etToken" name="email_ticket_token" value="<?= e($etCfg['email_ticket_token']) ?>" style="font-family:var(--font-family-mono,monospace);font-size:var(--text-sm,12px);flex:1" placeholder="Token de autenticação do webhook">
                         <button type="button" class="btn-secondary" id="etGenToken" title="Gerar novo token"><span class="material-symbols-outlined" style="font-size:1.125rem">refresh</span></button>
                         <button type="button" class="btn-secondary" id="etCopyToken" title="Copiar token"><span class="material-symbols-outlined" style="font-size:1.125rem">content_copy</span></button>
                     </div>
@@ -193,7 +193,7 @@ try {
                 <label style="flex:1">
                     URL do Webhook (configure no n8n)
                     <div style="display:flex;gap:6px">
-                        <input type="text" id="etEndpoint" readonly value="<?= htmlspecialchars($_etEndpoint) ?>" style="font-family:var(--font-family-mono,monospace);font-size:var(--text-sm,12px);flex:1;background:var(--surface-2,#f9fafb)">
+                        <input type="text" id="etEndpoint" readonly value="<?= e($_etEndpoint) ?>" style="font-family:var(--font-family-mono,monospace);font-size:var(--text-sm,12px);flex:1;background:var(--surface-2,#f9fafb)">
                         <button type="button" class="btn-secondary" id="etCopyEndpoint" title="Copiar URL"><span class="material-symbols-outlined" style="font-size:1.125rem">content_copy</span></button>
                     </div>
                 </label>

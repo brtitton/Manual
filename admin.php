@@ -57,7 +57,7 @@ if (empty($_SESSION['csrf_token'])) {
     </script>
 <script src="includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
 
     <?php require_once 'includes/components/sidebar.php'; ?>
 
@@ -1147,7 +1147,7 @@ if (empty($_SESSION['csrf_token'])) {
             </div>
 
             <label class="terminal-input-row" for="terminalInput">
-                <span>admin@<?= strtolower(htmlspecialchars(isset($_SESSION['user_name']) ? $_SESSION['user_name'] : 'admin', ENT_QUOTES, 'UTF-8')) ?>:~$</span>
+                <span>admin@<?= strtolower(e(isset($_SESSION['user_name']) ? $_SESSION['user_name'] : 'admin')) ?>:~$</span>
                 <input
                     id="terminalInput"
                     class="terminal-input"

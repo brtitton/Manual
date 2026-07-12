@@ -690,7 +690,7 @@ try {
                     <div class="automation-endpoint-list">
                         <label>
                             <span>GLPI_BRIDGE_URL</span>
-                            <input type="url" id="automationBridgeEndpoint" value="<?= htmlspecialchars($automationBridgeUrl, ENT_QUOTES, 'UTF-8') ?>" readonly>
+                            <input type="url" id="automationBridgeEndpoint" value="<?= e($automationBridgeUrl) ?>" readonly>
                         </label>
                     </div>
                     </div>
@@ -718,7 +718,7 @@ try {
                     <form class="automation-form system-settings-form" id="automationWebhookReceiverForm">
                         <label class="automation-endpoint-copy">
                             <span>Endpoint público do receptor</span>
-                            <input type="url" id="automationWebhookReceiverEndpoint" value="<?= htmlspecialchars($automationWebhookReceiverUrl, ENT_QUOTES, 'UTF-8') ?>" placeholder="<?= htmlspecialchars($automationWebhookReceiverUrl, ENT_QUOTES, 'UTF-8') ?>">
+                            <input type="url" id="automationWebhookReceiverEndpoint" value="<?= e($automationWebhookReceiverUrl) ?>" placeholder="<?= e($automationWebhookReceiverUrl) ?>">
                             <small class="automation-help">Edite quando houver proxy, DNS público ou outro endereço de recebimento. Use POST JSON com header <strong>X-Glpi-Webhook-Token</strong>.</small>
                         </label>
 
@@ -865,39 +865,39 @@ try {
                         <div class="automation-endpoint-list">
                             <label>
                                 <span>Endpoint e-mail para chamado n8n</span>
-                                <input type="url" value="<?= htmlspecialchars($automationN8nEmailTicketUrl, ENT_QUOTES, 'UTF-8') ?>" readonly>
+                                <input type="url" value="<?= e($automationN8nEmailTicketUrl) ?>" readonly>
                             </label>
                             <label>
                                 <span>Disparador de webhooks n8n</span>
-                                <input type="url" value="<?= htmlspecialchars($automationN8nDispatchUrl, ENT_QUOTES, 'UTF-8') ?>" readonly>
+                                <input type="url" value="<?= e($automationN8nDispatchUrl) ?>" readonly>
                             </label>
                             <label>
                                 <span>Tarefas de senha n8n</span>
-                                <input type="url" value="<?= htmlspecialchars($automationN8nPasswordTasksUrl, ENT_QUOTES, 'UTF-8') ?>" readonly>
+                                <input type="url" value="<?= e($automationN8nPasswordTasksUrl) ?>" readonly>
                             </label>
                         </div>
                         <label>
                             <span>URL base do n8n</span>
-                            <input type="text" id="n8wBaseUrl" name="n8n_base_url" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_base_url'], ENT_QUOTES, 'UTF-8') ?>" placeholder="http://localhost:5678">
+                            <input type="text" id="n8wBaseUrl" name="n8n_base_url" maxlength="255" value="<?= e($n8wCfg['n8n_base_url']) ?>" placeholder="http://localhost:5678">
                         </label>
                         <div class="automation-form-grid">
                             <label>
                                 <span>Criar usuário</span>
-                                <input type="text" id="n8wUserCreate" name="n8n_webhook_user_create" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_user_create'], ENT_QUOTES, 'UTF-8') ?>" placeholder="/webhook/criar-usuario">
+                                <input type="text" id="n8wUserCreate" name="n8n_webhook_user_create" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_user_create']) ?>" placeholder="/webhook/criar-usuario">
                             </label>
                             <label>
                                 <span>Liberar grupo/acesso</span>
-                                <input type="text" id="n8wGroupAccess" name="n8n_webhook_group_access" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_group_access'], ENT_QUOTES, 'UTF-8') ?>" placeholder="/webhook/liberar-grupo">
+                                <input type="text" id="n8wGroupAccess" name="n8n_webhook_group_access" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_group_access']) ?>" placeholder="/webhook/liberar-grupo">
                             </label>
                         </div>
                         <div class="automation-form-grid">
                             <label>
                                 <span>Criar e-mail corporativo</span>
-                                <input type="text" id="n8wEmail" name="n8n_webhook_email" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_email'], ENT_QUOTES, 'UTF-8') ?>" placeholder="/webhook/criar-email">
+                                <input type="text" id="n8wEmail" name="n8n_webhook_email" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_email']) ?>" placeholder="/webhook/criar-email">
                             </label>
                             <label>
                                 <span>Liberar VPN</span>
-                                <input type="text" id="n8wVpn" name="n8n_webhook_vpn" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_vpn'], ENT_QUOTES, 'UTF-8') ?>" placeholder="/webhook/liberar-vpn">
+                                <input type="text" id="n8wVpn" name="n8n_webhook_vpn" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_vpn']) ?>" placeholder="/webhook/liberar-vpn">
                             </label>
                         </div>
                         <div class="system-settings-status" id="n8nWebhooksStatus" hidden></div>

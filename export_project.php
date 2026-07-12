@@ -446,7 +446,7 @@ if ($conn && $userId > 0) {
         }
     </style>
 </head>
-<body class="<?php echo htmlspecialchars(app_environment_body_class('export-project-page'), ENT_QUOTES, 'UTF-8'); ?>">
+<body class="<?php echo e(app_environment_body_class('export-project-page')); ?>">
     <main>
         <div class="export-container">
             <div class="page-header">

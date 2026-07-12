@@ -106,12 +106,12 @@ try {
     <div class="wf-status-grid" id="wfStatusGrid">
         <?php foreach ($allStatusesA as $s): ?>
         <div class="wf-status-card<?= ((int)$s['is_active'] === 0) ? ' inactive' : '' ?>" data-id="<?= (int)$s['id'] ?>">
-            <div class="wf-status-color" style="background:<?= htmlspecialchars($s['color']) ?>">
-                <span class="material-icons"><?= htmlspecialchars($s['icon']) ?></span>
+            <div class="wf-status-color" style="background:<?= e($s['color']) ?>">
+                <span class="material-icons"><?= e($s['icon']) ?></span>
             </div>
             <div class="wf-status-info">
-                <div class="wf-status-name"><?= htmlspecialchars($s['name']) ?></div>
-                <div class="wf-status-slug"><?= htmlspecialchars($s['slug']) ?></div>
+                <div class="wf-status-name"><?= e($s['name']) ?></div>
+                <div class="wf-status-slug"><?= e($s['slug']) ?></div>
                 <div class="wf-status-flags">
                     <?= (int)$s['is_initial'] ? '● Inicial ' : '' ?>
                     <?= (int)$s['is_final']   ? '■ Final '   : '' ?>
@@ -120,14 +120,14 @@ try {
             </div>
             <div class="wf-status-actions">
                 <button class="wf-btn wf-edit-status" data-id="<?= (int)$s['id'] ?>"
-                    data-slug="<?= htmlspecialchars($s['slug'],ENT_QUOTES) ?>"
-                    data-name="<?= htmlspecialchars($s['name'],ENT_QUOTES) ?>"
-                    data-color="<?= htmlspecialchars($s['color'],ENT_QUOTES) ?>"
-                    data-icon="<?= htmlspecialchars($s['icon'],ENT_QUOTES) ?>"
+                    data-slug="<?= e($s['slug']) ?>"
+                    data-name="<?= e($s['name']) ?>"
+                    data-color="<?= e($s['color']) ?>"
+                    data-icon="<?= e($s['icon']) ?>"
                     data-initial="<?= (int)$s['is_initial'] ?>"
                     data-final="<?= (int)$s['is_final'] ?>"
                     data-active="<?= (int)$s['is_active'] ?>"
-                    data-roles="<?= htmlspecialchars($s['allowed_roles']??'[]',ENT_QUOTES) ?>"
+                    data-roles="<?= e($s['allowed_roles']??'[]') ?>"
                     title="Editar">
                     <span class="material-icons">edit</span>
                 </button>
@@ -163,14 +163,14 @@ try {
         <tbody id="wfTransBody">
             <?php foreach ($transitions as $tr): ?>
             <tr data-id="<?= (int)$tr['id'] ?>">
-                <td><strong><?= htmlspecialchars($tr['from_slug']) ?></strong></td>
-                <td><?= htmlspecialchars($tr['to_slug']) ?></td>
+                <td><strong><?= e($tr['from_slug']) ?></strong></td>
+                <td><?= e($tr['to_slug']) ?></td>
                 <td>
                     <div class="wf-roles-tags">
                     <?php
                     $roles = json_decode((string)$tr['allowed_roles'], true) ?: array();
                     foreach ($roles as $r): ?>
-                        <span class="wf-role-tag role-<?= htmlspecialchars($r) ?>"><?= htmlspecialchars($r) ?></span>
+                        <span class="wf-role-tag role-<?= e($r) ?>"><?= e($r) ?></span>
                     <?php endforeach; ?>
                     </div>
                 </td>
@@ -257,7 +257,7 @@ try {
                     <label>Status de origem</label>
                     <select id="wfTransFrom">
                         <?php foreach ($allStatusesA as $s): ?>
-                        <option value="<?= htmlspecialchars($s['slug'],ENT_QUOTES) ?>"><?= htmlspecialchars($s['name']) ?> (<?= htmlspecialchars($s['slug']) ?>)</option>
+                        <option value="<?= e($s['slug']) ?>"><?= e($s['name']) ?> (<?= e($s['slug']) ?>)</option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -265,7 +265,7 @@ try {
                     <label>Status de destino</label>
                     <select id="wfTransTo">
                         <?php foreach ($allStatusesA as $s): ?>
-                        <option value="<?= htmlspecialchars($s['slug'],ENT_QUOTES) ?>"><?= htmlspecialchars($s['name']) ?> (<?= htmlspecialchars($s['slug']) ?>)</option>
+                        <option value="<?= e($s['slug']) ?>"><?= e($s['name']) ?> (<?= e($s['slug']) ?>)</option>
                         <?php endforeach; ?>
                     </select>
                 </div>

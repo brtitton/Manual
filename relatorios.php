@@ -341,14 +341,14 @@ try {
         <!-- Filtro -->
         <form class="rel-filter-bar" method="get" action="">
             <label>Período</label>
-            <input type="month" name="mes" value="<?= htmlspecialchars($filtroMes) ?>">
+            <input type="month" name="mes" value="<?= e($filtroMes) ?>">
 
             <label style="margin-left:10px">Setor</label>
             <select name="setor">
                 <option value="">Todos</option>
                 <?php foreach ($porSetor as $s): ?>
-                <option value="<?= htmlspecialchars($s['setor'],ENT_QUOTES) ?>"<?= $filtroSetor===$s['setor']?' selected':'' ?>>
-                    <?= htmlspecialchars($s['setor']) ?>
+                <option value="<?= e($s['setor']) ?>"<?= $filtroSetor===$s['setor']?' selected':'' ?>>
+                    <?= e($s['setor']) ?>
                 </option>
                 <?php endforeach; ?>
             </select>
@@ -406,7 +406,7 @@ try {
         <div class="rel-card" style="margin-bottom:20px;">
             <div class="rel-card-head">
                 <span class="material-icons">bar_chart</span>
-                Volume diário — <?= htmlspecialchars($filtroMes) ?>
+                Volume diário — <?= e($filtroMes) ?>
             </div>
             <div class="rel-chart-wrap">
                 <canvas id="chartDiario" class="rel-chart" style="height:160px"></canvas>
@@ -431,7 +431,7 @@ try {
                         $pct = $s['total'] > 0 ? round($s['resolvidos']/$s['total']*100) : 0;
                     ?>
                     <tr>
-                        <td><?= htmlspecialchars($s['setor']) ?></td>
+                        <td><?= e($s['setor']) ?></td>
                         <td><strong><?= (int)$s['total'] ?></strong></td>
                         <td style="color:#10b981"><?= (int)$s['resolvidos'] ?></td>
                         <td style="color:#f59e0b"><?= (int)$s['abertos'] ?></td>
@@ -460,7 +460,7 @@ try {
                     <tbody>
                     <?php foreach ($porTipo as $t): ?>
                     <tr>
-                        <td><?= htmlspecialchars($t['tipo']) ?></td>
+                        <td><?= e($t['tipo']) ?></td>
                         <td><strong><?= (int)$t['total'] ?></strong></td>
                         <td style="color:#10b981"><?= (int)$t['resolvidos'] ?></td>
                         <td style="color:#6b7280"><?= $t['tempo_medio'] !== null ? round($t['tempo_medio'],1).'h' : '—' ?></td>
@@ -484,7 +484,7 @@ try {
                     $pct = $t['total'] > 0 ? round($t['resolvidos']/$t['total']*100) : 0;
                 ?>
                 <tr>
-                    <td><strong><?= htmlspecialchars($t['tecnico']) ?></strong></td>
+                    <td><strong><?= e($t['tecnico']) ?></strong></td>
                     <td><?= (int)$t['total'] ?></td>
                     <td style="color:#10b981"><?= (int)$t['resolvidos'] ?></td>
                     <td style="color:#f59e0b"><?= (int)$t['abertos'] ?></td>

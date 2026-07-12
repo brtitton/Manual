@@ -57,7 +57,7 @@ $breadcrumb = $article ? $kb->getCategoryBreadcrumb($article['category_id']) : [
 $related = $article ? $kb->getRelatedArticles($articleId, $article['category_id'], 5) : [];
 
 function kb_e($value) {
-    return htmlspecialchars((string)(isset($value) ? $value : ''), ENT_QUOTES, 'UTF-8');
+    return e((string)(isset($value) ? $value : ''));
 }
 
 function kb_format_size($bytes) {

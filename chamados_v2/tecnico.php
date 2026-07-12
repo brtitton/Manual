@@ -314,7 +314,7 @@ try { $allStatuses = WorkflowEngine::allStatuses($conn); } catch (Throwable $e) 
     <div class="page-header">
         <div class="page-header-content">
             <h1>Painel do Técnico</h1>
-            <p>Olá, <?= htmlspecialchars($userNome) ?> — visão de atendimento diário</p>
+            <p>Olá, <?= e($userNome) ?> — visão de atendimento diário</p>
         </div>
         <div class="page-header-actions">
             <a href="index.php" class="btn-back">

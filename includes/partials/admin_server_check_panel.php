@@ -478,7 +478,7 @@
 
                                                     <!-- Formulário de upload dos dois dumps -->
                                                     <form id="dbDumpCompareForm" enctype="multipart/form-data">
-                                                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>">
+                                                        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token'] ?? '') ?>">
 
                                                         <div class="dbc-upload-row">
                                                             <div class="dbc-upload-card dbc-dev">

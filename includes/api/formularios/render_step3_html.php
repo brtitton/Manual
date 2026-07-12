@@ -102,13 +102,13 @@ function rs3_render_field(array $field)
     $id          = (int)($field['id'] ?? 0);
     $fieldType   = (string)($field['field_type'] ?? 'text');
     $name        = "dynamic_field_{$id}";
-    $label       = htmlspecialchars((string)($field['label'] ?? 'Campo'), ENT_QUOTES, 'UTF-8');
-    $placeholder = htmlspecialchars((string)($field['placeholder'] ?? ''), ENT_QUOTES, 'UTF-8');
-    $mask        = $fieldType === 'month_year' ? '' : htmlspecialchars((string)($field['input_mask'] ?? ''), ENT_QUOTES, 'UTF-8');
+    $label       = e((string)($field['label'] ?? 'Campo'));
+    $placeholder = e((string)($field['placeholder'] ?? ''));
+    $mask        = $fieldType === 'month_year' ? '' : e((string)($field['input_mask'] ?? ''));
     $lw          = (string)($field['layout_width'] ?? 'half');
     $width       = in_array($lw, array('full','half','third'), true) ? $lw : 'half';
     $cls         = "dynamic-ticket-field dynamic-ticket-field-{$width}";
-    $help        = !empty($field['help_text']) ? '<small>' . htmlspecialchars((string)$field['help_text'], ENT_QUOTES, 'UTF-8') . '</small>' : '';
+    $help        = !empty($field['help_text']) ? '<small>' . e((string)$field['help_text']) . '</small>' : '';
     $req         = (int)($field['is_required'] ?? 0);
     $reqSpan     = $req ? '<span class="dynamic-required">*</span>' : '';
     $reqAttr     = $req ? ' data-required="1"' : '';
@@ -123,8 +123,8 @@ function rs3_render_field(array $field)
         case 'select':
             $opts = '<option value="">Selecione</option>';
             foreach ($field['options'] as $opt) {
-                $v = htmlspecialchars((string)($opt['option_value'] ?? ''), ENT_QUOTES, 'UTF-8');
-                $l = htmlspecialchars((string)($opt['option_label'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $v = e((string)($opt['option_value'] ?? ''));
+                $l = e((string)($opt['option_label'] ?? ''));
                 $opts .= '<option value="' . $v . '">' . $l . '</option>';
             }
             return '<label class="' . $cls . '" data-dynamic-field="' . $id . '"><span>' . $label . $reqSpan . '</span>'
@@ -133,8 +133,8 @@ function rs3_render_field(array $field)
         case 'multiaccess':
             $checks = '';
             foreach ($field['options'] as $opt) {
-                $v = htmlspecialchars((string)($opt['option_value'] ?? ''), ENT_QUOTES, 'UTF-8');
-                $l = htmlspecialchars((string)($opt['option_label'] ?? ''), ENT_QUOTES, 'UTF-8');
+                $v = e((string)($opt['option_value'] ?? ''));
+                $l = e((string)($opt['option_label'] ?? ''));
                 $checks .= '<label class="dynamic-ticket-check"><input type="checkbox" ' . $common . ' value="' . $v . '"><span>' . $l . '</span></label>';
             }
             if (!$checks) $checks = '<em>Nenhuma opção cadastrada.</em>';
@@ -329,7 +329,7 @@ try {
     if ($hasGrid)  $containerCls .= ' has-dynamic-grid';
     if ($hasAsset) $containerCls .= ' has-asset-network-grid';
 
-    $formName  = htmlspecialchars((string)($form['name'] ?? 'Formulário dinâmico'), ENT_QUOTES, 'UTF-8');
+    $formName  = e((string)($form['name'] ?? 'Formulário dinâmico'));
     $fieldsHtml = '';
     foreach ($fields as $f) {
         $fieldsHtml .= rs3_render_field($f);

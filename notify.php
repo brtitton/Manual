@@ -225,7 +225,7 @@ function badgePrioridade($prioridade) {
     </script>
 <script src="includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
 
     <?php require_once 'includes/components/sidebar.php'; ?>
 
@@ -329,21 +329,21 @@ function badgePrioridade($prioridade) {
                                     <tr
                                         class="<?= $notificacao['status'] === 'nao_lida' ? 'row-unread' : '' ?>"
                                         data-id="<?= (int)$notificacao['id']; ?>"
-                                        data-status="<?= htmlspecialchars($notificacao['status'], ENT_QUOTES, 'UTF-8'); ?>"
-                                        data-source="<?= htmlspecialchars($notificacao['source'] ?? 'notification', ENT_QUOTES, 'UTF-8'); ?>"
+                                        data-status="<?= e($notificacao['status']); ?>"
+                                        data-source="<?= e($notificacao['source'] ?? 'notification'); ?>"
                                     >
                                         <td>
                                             <span class="<?= badgeTipo($notificacao['tipo']); ?>">
-                                                <?= htmlspecialchars($notificacao['tipo'], ENT_QUOTES, 'UTF-8'); ?>
+                                                <?= e($notificacao['tipo']); ?>
                                             </span>
                                         </td>
 
                                         <td class="td-title">
-                                            <?= htmlspecialchars($notificacao['titulo'], ENT_QUOTES, 'UTF-8'); ?>
+                                            <?= e($notificacao['titulo']); ?>
                                         </td>
 
                                         <td class="td-message">
-                                            <?= htmlspecialchars($notificacao['mensagem'], ENT_QUOTES, 'UTF-8'); ?>
+                                            <?= e($notificacao['mensagem']); ?>
                                             <?php if (!empty($notificacao['imagem'])): ?>
                                                 <div style="margin-top:6px;">
                                                     <small style="color:#198754;font-weight:600;">Contém imagem</small>
@@ -352,7 +352,7 @@ function badgePrioridade($prioridade) {
                                         </td>
 
                                         <td>
-                                            <?= htmlspecialchars($notificacao['data'], ENT_QUOTES, 'UTF-8'); ?>
+                                            <?= e($notificacao['data']); ?>
                                         </td>
 
                                         <td>
@@ -373,15 +373,15 @@ function badgePrioridade($prioridade) {
                                                    class="action-btn view btn-open-notify"
                                                    title="Visualizar"
                                                    data-id="<?= (int)$notificacao['id']; ?>"
-                                                   data-source="<?= htmlspecialchars($notificacao['source'] ?? 'notification', ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-tipo="<?= htmlspecialchars($notificacao['tipo'], ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-titulo="<?= htmlspecialchars($notificacao['titulo'], ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-mensagem="<?= htmlspecialchars($notificacao['mensagem'], ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-data="<?= htmlspecialchars($notificacao['data'], ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-status="<?= htmlspecialchars($notificacao['status'], ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-prioridade="<?= htmlspecialchars($notificacao['prioridade'], ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-ticket-id="<?= htmlspecialchars((string)($notificacao['ticket_id'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>"
-                                                   data-image="<?= htmlspecialchars($notificacao['imagem'] ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+                                                   data-source="<?= e($notificacao['source'] ?? 'notification'); ?>"
+                                                   data-tipo="<?= e($notificacao['tipo']); ?>"
+                                                   data-titulo="<?= e($notificacao['titulo']); ?>"
+                                                   data-mensagem="<?= e($notificacao['mensagem']); ?>"
+                                                   data-data="<?= e($notificacao['data']); ?>"
+                                                   data-status="<?= e($notificacao['status']); ?>"
+                                                   data-prioridade="<?= e($notificacao['prioridade']); ?>"
+                                                   data-ticket-id="<?= e((string)($notificacao['ticket_id'] ?? '')); ?>"
+                                                   data-image="<?= e($notificacao['imagem'] ?? ''); ?>">
                                                     <span class="material-icons">visibility</span>
                                                 </a>
 

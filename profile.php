@@ -103,7 +103,7 @@ if ($conn && $userId > 0) {
     </script>
 <script src="includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
     <?php require_once 'includes/components/sidebar.php'; ?>
 
     <main>
@@ -123,7 +123,7 @@ if ($conn && $userId > 0) {
 <section class="profile-hero" id="profileHero">
     <div class="profile-left">
         <div class="profile-avatar-wrap">
-            <img src="<?= htmlspecialchars($userFoto) ?>" class="profile-avatar" alt="Foto de perfil" id="profileAvatar">
+            <img src="<?= e($userFoto) ?>" class="profile-avatar" alt="Foto de perfil" id="profileAvatar">
 
             <label for="uploadFoto" class="avatar-edit" title="Trocar foto">
                 <span class="material-icons">photo_camera</span>
@@ -133,16 +133,16 @@ if ($conn && $userId > 0) {
         </div>
 
         <div class="profile-main-info">
-            <h2><?= htmlspecialchars($userNome) ?></h2>
-            <p class="profile-role"><?= htmlspecialchars($userCargo) ?></p>
+            <h2><?= e($userNome) ?></h2>
+            <p class="profile-role"><?= e($userCargo) ?></p>
 
             <div class="profile-badges">
                 <span class="badge badge-blue">
-                    <?= htmlspecialchars(strtoupper($userNivel)) ?>
+                    <?= e(strtoupper($userNivel)) ?>
                 </span>
 
                 <span class="badge badge-gray">
-                    <?= htmlspecialchars($userEmail) ?>
+                    <?= e($userEmail) ?>
                 </span>
             </div>
         </div>
@@ -216,27 +216,27 @@ if ($conn && $userId > 0) {
 
                 <div class="info-item">
                     <span>Nome:</span>
-                    <span><?= htmlspecialchars($userNome) ?></span>
+                    <span><?= e($userNome) ?></span>
                 </div>
 
                 <div class="info-item">
                     <span>Login:</span>
-                    <span><?= htmlspecialchars($userLogin) ?></span>
+                    <span><?= e($userLogin) ?></span>
                 </div>
 
                 <div class="info-item">
                     <span>Email:</span>
-                    <span><?= htmlspecialchars($userEmail) ?></span>
+                    <span><?= e($userEmail) ?></span>
                 </div>
 
                 <div class="info-item">
                     <span>Cargo:</span>
-                    <span><?= htmlspecialchars($userCargo) ?></span>
+                    <span><?= e($userCargo) ?></span>
                 </div>
 
                 <div class="info-item">
                     <span>Nível:</span>
-                    <span><?= htmlspecialchars($userNivel) ?></span>
+                    <span><?= e($userNivel) ?></span>
                 </div>
             </div>
 

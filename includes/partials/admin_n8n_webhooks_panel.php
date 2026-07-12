@@ -36,27 +36,27 @@ $n8wCfg = AppSettings::getMany($_perfConn, array(
             <div class="cfg-field-row">
                 <label style="flex:1">
                     URL base do n8n
-                    <input type="text" id="n8wBaseUrl" name="n8n_base_url" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_base_url']) ?>" placeholder="http://localhost:5678">
+                    <input type="text" id="n8wBaseUrl" name="n8n_base_url" maxlength="255" value="<?= e($n8wCfg['n8n_base_url']) ?>" placeholder="http://localhost:5678">
                 </label>
             </div>
             <div class="cfg-field-row">
                 <label style="flex:1">
                     Criar usuário
-                    <input type="text" id="n8wUserCreate" name="n8n_webhook_user_create" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_user_create']) ?>" placeholder="/webhook/criar-usuario">
+                    <input type="text" id="n8wUserCreate" name="n8n_webhook_user_create" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_user_create']) ?>" placeholder="/webhook/criar-usuario">
                 </label>
                 <label style="flex:1">
                     Liberar grupo/acesso
-                    <input type="text" id="n8wGroupAccess" name="n8n_webhook_group_access" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_group_access']) ?>" placeholder="/webhook/liberar-grupo">
+                    <input type="text" id="n8wGroupAccess" name="n8n_webhook_group_access" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_group_access']) ?>" placeholder="/webhook/liberar-grupo">
                 </label>
             </div>
             <div class="cfg-field-row">
                 <label style="flex:1">
                     Criar e-mail corporativo
-                    <input type="text" id="n8wEmail" name="n8n_webhook_email" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_email']) ?>" placeholder="/webhook/criar-email">
+                    <input type="text" id="n8wEmail" name="n8n_webhook_email" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_email']) ?>" placeholder="/webhook/criar-email">
                 </label>
                 <label style="flex:1">
                     Liberar VPN
-                    <input type="text" id="n8wVpn" name="n8n_webhook_vpn" maxlength="255" value="<?= htmlspecialchars($n8wCfg['n8n_webhook_vpn']) ?>" placeholder="/webhook/liberar-vpn">
+                    <input type="text" id="n8wVpn" name="n8n_webhook_vpn" maxlength="255" value="<?= e($n8wCfg['n8n_webhook_vpn']) ?>" placeholder="/webhook/liberar-vpn">
                 </label>
             </div>
 

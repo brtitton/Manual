@@ -106,7 +106,7 @@ $perPageOpts = array_map('intval', explode(',', CHAMADOS_V2_PER_PAGE_OPTIONS));
     </script>
 <script src="../includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
 
 <?php if (!empty($_SESSION['flash_message'])):
     $flashMessage = $_SESSION['flash_message'];
@@ -117,8 +117,8 @@ $perPageOpts = array_map('intval', explode(',', CHAMADOS_V2_PER_PAGE_OPTIONS));
 ?>
     <?php if ($hasPasswordResetLink): ?>
         <div class="flash-message flash-<?= $flashType === 'error' ? 'error' : 'success' ?>" id="flashMessage">
-            <?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?>
-            <a class="password-reset-flash-link" href="<?= htmlspecialchars($flashLink, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+            <?= e($flashMessage) ?>
+            <a class="password-reset-flash-link" href="<?= e($flashLink) ?>" target="_blank" rel="noopener noreferrer">
                 Abrir alteração de senha
             </a>
         </div>
@@ -234,7 +234,7 @@ $perPageOpts = array_map('intval', explode(',', CHAMADOS_V2_PER_PAGE_OPTIONS));
             <select id="v2FiltroTipo" onchange="v2Reload()">
                 <option value="">Todos os tipos</option>
                 <?php foreach ($tiposFiltro as $t): ?>
-                <option value="<?= (int)$t['id'] ?>"><?= htmlspecialchars($t['name'], ENT_QUOTES, 'UTF-8') ?></option>
+                <option value="<?= (int)$t['id'] ?>"><?= e($t['name']) ?></option>
                 <?php endforeach; ?>
             </select>
             <?php endif; ?>
@@ -243,7 +243,7 @@ $perPageOpts = array_map('intval', explode(',', CHAMADOS_V2_PER_PAGE_OPTIONS));
             <select id="v2FiltroAtendente" onchange="v2Reload()">
                 <option value="">Todos atendentes</option>
                 <?php foreach ($tecnicosFiltro as $tec): ?>
-                <option value="<?= (int)$tec['id'] ?>"><?= htmlspecialchars($tec['nome'], ENT_QUOTES, 'UTF-8') ?></option>
+                <option value="<?= (int)$tec['id'] ?>"><?= e($tec['nome']) ?></option>
                 <?php endforeach; ?>
             </select>
             <?php endif; ?>

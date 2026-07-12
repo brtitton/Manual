@@ -59,8 +59,8 @@ try {
         : rtrim(str_replace('\\', '/', dirname(dirname(dirname(dirname($_SERVER['SCRIPT_NAME'] ?? ''))))), '/');
     $link = $scheme . '://' . $host . $basePath . '/redefinir_senha.php?token=' . urlencode($token);
 
-    $nome     = htmlspecialchars((string)$usuario['nome'], ENT_QUOTES, 'UTF-8');
-    $linkHtml = htmlspecialchars($link, ENT_QUOTES, 'UTF-8');
+    $nome     = e((string)$usuario['nome']);
+    $linkHtml = e($link);
 
     $color = email_color_for_user($conn, (int)$usuario['id']);
 
@@ -121,9 +121,9 @@ try {
                 $auditBody = '<p style="margin:0 0 12px;">Esta é uma <strong>notificação de auditoria</strong> — o link de redefinição foi enviado apenas ao usuário.</p>'
                            . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0;font-size:14px;">'
                            . '<tr><td style="padding:6px 0;color:#64748b;width:120px;">Usuário</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . $nome . '</td></tr>'
-                           . '<tr><td style="padding:6px 0;color:#64748b;">E-mail</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . htmlspecialchars($usuario['email'], ENT_QUOTES, 'UTF-8') . '</td></tr>'
+                           . '<tr><td style="padding:6px 0;color:#64748b;">E-mail</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . e($usuario['email']) . '</td></tr>'
                            . '<tr><td style="padding:6px 0;color:#64748b;">Solicitado em</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . date('d/m/Y H:i') . '</td></tr>'
-                           . '<tr><td style="padding:6px 0;color:#64748b;">IP de origem</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . htmlspecialchars($_SERVER['REMOTE_ADDR'] ?? '-', ENT_QUOTES, 'UTF-8') . '</td></tr>'
+                           . '<tr><td style="padding:6px 0;color:#64748b;">IP de origem</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . e($_SERVER['REMOTE_ADDR'] ?? '-') . '</td></tr>'
                            . '</table>'
                            . '<p style="margin:14px 0 0;color:#64748b;font-size:12px;">Se identificar atividade suspeita, contate o usuário para confirmar a solicitação.</p>';
                 $copyHtml = email_render_html(

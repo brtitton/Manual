@@ -108,9 +108,9 @@ if ($action === 'send_request') {
         $stars .= '<a href="'.$link.'&nota='.$n.'" style="display:inline-block;text-decoration:none;font-size:38px;margin:0 5px;" title="'.$n.' estrela(s)">⭐</a>';
     }
 
-    $assuntoSafe = htmlspecialchars($chamado['assunto'], ENT_QUOTES, 'UTF-8');
-    $nomeSafe    = htmlspecialchars($chamado['sol_nome'], ENT_QUOTES, 'UTF-8');
-    $linkSafe    = htmlspecialchars($link, ENT_QUOTES, 'UTF-8');
+    $assuntoSafe = e($chamado['assunto']);
+    $nomeSafe    = e($chamado['sol_nome']);
+    $linkSafe    = e($link);
 
     $body = '<p style="margin:0 0 12px;">Olá <strong>' . $nomeSafe . '</strong>,</p>'
           . '<p style="margin:0 0 8px;">Seu chamado <strong>#' . (int)$chamado['id'] . '</strong> — ' . $assuntoSafe . ' — foi concluído.</p>'

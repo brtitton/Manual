@@ -1932,19 +1932,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                   . '<tr><td style="padding:20px;font-size:14px;color:#333;">'
                   . '<p>Você está recebendo esta mensagem porque foi indicado como destinatário de cópia para acompanhar este chamado.</p>'
                   . '<table width="100%" style="font-size:14px;margin-top:12px;">'
-                  . '<tr><td><strong>Solicitante:</strong> ' . htmlspecialchars($solicitante, ENT_QUOTES, 'UTF-8') . '</td></tr>'
-                  . '<tr><td><strong>E-mail:</strong> ' . htmlspecialchars($email, ENT_QUOTES, 'UTF-8') . '</td></tr>'
-                  . '<tr><td><strong>Assunto:</strong> ' . htmlspecialchars($assunto, ENT_QUOTES, 'UTF-8') . '</td></tr>'
-                  . '<tr><td><strong>Motivo:</strong> ' . htmlspecialchars($motivo, ENT_QUOTES, 'UTF-8') . '</td></tr>'
-                  . '<tr><td><strong>Urgência:</strong> ' . htmlspecialchars($urgencia, ENT_QUOTES, 'UTF-8') . '</td></tr>'
+                  . '<tr><td><strong>Solicitante:</strong> ' . e($solicitante) . '</td></tr>'
+                  . '<tr><td><strong>E-mail:</strong> ' . e($email) . '</td></tr>'
+                  . '<tr><td><strong>Assunto:</strong> ' . e($assunto) . '</td></tr>'
+                  . '<tr><td><strong>Motivo:</strong> ' . e($motivo) . '</td></tr>'
+                  . '<tr><td><strong>Urgência:</strong> ' . e($urgencia) . '</td></tr>'
                   . '<tr><td><strong>Aberto em:</strong> ' . date('d/m/Y H:i') . '</td></tr>'
                   . '</table>'
                   . '<h3 style="border-bottom:2px solid #eee;padding-bottom:5px;margin-top:18px;">Descrição</h3>'
                   . '<div style="background:#f9f9f9;padding:14px;border-radius:6px;line-height:1.5;">'
-                  . nl2br(htmlspecialchars($descricao, ENT_QUOTES, 'UTF-8'))
+                  . nl2br(e($descricao))
                   . '</div>'
                   . '<p style="margin-top:20px;text-align:center;">'
-                  . '<a href="' . htmlspecialchars($ccLink, ENT_QUOTES, 'UTF-8') . '" '
+                  . '<a href="' . e($ccLink) . '" '
                   . 'style="background:' . $primaryColor . ';color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;">Acompanhar chamado</a>'
                   . '</p></td></tr>'
                   . '<tr><td style="background:#f8fafc;padding:14px;text-align:center;font-size:12px;color:#94a3b8;">'
@@ -2299,7 +2299,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <script src="includes/js/toast.js" defer></script>
 <script src="includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
     <?php if (isset($_SESSION['flash_message'])):
         $flashMessage = $_SESSION['flash_message'];
         $flashType    = $_SESSION['flash_type'] ?? 'success';
@@ -2309,9 +2309,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ?>
         <?php if ($hasPasswordResetLink): ?>
         <!-- Flash com link de senha: mantém visível porque o usuário precisa clicar -->
-        <div class="alert alert-<?= htmlspecialchars($flashType, ENT_QUOTES) ?>" id="flash-message">
-            <?= htmlspecialchars($flashMessage) ?>
-            <a class="password-reset-flash-link" href="<?= htmlspecialchars($flashLink, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+        <div class="alert alert-<?= e($flashType) ?>" id="flash-message">
+            <?= e($flashMessage) ?>
+            <a class="password-reset-flash-link" href="<?= e($flashLink) ?>" target="_blank" rel="noopener noreferrer">
                 Abrir alteração de senha
             </a>
         </div>
@@ -2401,8 +2401,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <div
                                 class="produto-card"
                                 data-tipo-id="<?= (int)$t['id'] ?>"
-                                data-tipo-nome="<?= htmlspecialchars($t['name']) ?>"
-                                data-tipo-especial="<?= htmlspecialchars($t['form_type'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                                data-tipo-nome="<?= e($t['name']) ?>"
+                                data-tipo-especial="<?= e($t['form_type'] ?? '') ?>"
                             >
                                 <div 
                                     class="motivos-info-wrap"
@@ -2419,7 +2419,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         <?php if (!empty($t['motivos'])): ?>
                                             <ul>
                                                 <?php foreach ($t['motivos'] as $motivoItem): ?>
-                                                    <li><?= htmlspecialchars($motivoItem) ?></li>
+                                                    <li><?= e($motivoItem) ?></li>
                                                 <?php endforeach; ?>
                                             </ul>
                                         <?php else: ?>
@@ -2430,13 +2430,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                                 <span 
                                     class="material-symbols-outlined icon-large"
-                                    style="color: <?= htmlspecialchars($t['color'] ?? '#6c757d') ?>;"
+                                    style="color: <?= e($t['color'] ?? '#6c757d') ?>;"
                                 >
-                                    <?= htmlspecialchars($t['icon'] ?? 'help') ?>
+                                    <?= e($t['icon'] ?? 'help') ?>
                                 </span>
 
                                 <div class="produto-label">
-                                    <?= htmlspecialchars($t['name']) ?>
+                                    <?= e($t['name']) ?>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -2507,7 +2507,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <strong>E-mail corporativo</strong>
                             <small>
                                 <?php if (filter_var($userEmail ?? '', FILTER_VALIDATE_EMAIL)): ?>
-                                    <?= htmlspecialchars($userEmail, ENT_QUOTES, 'UTF-8') ?>
+                                    <?= e($userEmail) ?>
                                 <?php else: ?>
                                     Não cadastrado no perfil
                                 <?php endif; ?>
@@ -2525,7 +2525,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <strong>E-mail particular</strong>
                             <small>
                                 <?php if (!empty($userEmailParticular) && strtoupper((string)$userConcordaEmailParticular) === 'SIM'): ?>
-                                    <?= htmlspecialchars($userEmailParticular, ENT_QUOTES, 'UTF-8') ?>
+                                    <?= e($userEmailParticular) ?>
                                 <?php else: ?>
                                     Não cadastrado ou não autorizado no perfil
                                 <?php endif; ?>
@@ -2582,7 +2582,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
                 <input type="hidden" name="tipo_solicitacao" id="tipo_solicitacao_hidden">
                 <input type="hidden" name="status" value="ABERTO">
-                <input type="hidden" name="email" value="<?= htmlspecialchars($userEmail ?? '', ENT_QUOTES, 'UTF-8') ?>" id="hidden_email">
+                <input type="hidden" name="email" value="<?= e($userEmail ?? '') ?>" id="hidden_email">
                 <input type="hidden" name="password_email_access" id="password_email_access" value="sim">
                 <input type="hidden" name="password_email_destino" id="password_email_destino" value="corporativo">
                 <input type="hidden" name="motivo" id="hidden_motivo">
@@ -2822,7 +2822,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <div class="nu-acesso-main">
                                         <label class="nu-checkbox">
                                             <input type="checkbox" name="acessos[]" value="<?= (int)$ac['id'] ?>" class="nu-acesso-check" data-exige="<?= (int)$ac['exige_perfil'] ?>">
-                                            <span class="nu-acesso-nome"><?= htmlspecialchars($ac['nome']) ?></span>
+                                            <span class="nu-acesso-nome"><?= e($ac['nome']) ?></span>
                                         </label>
                                         <?php if (!$ac['exige_perfil']): ?>
                                             <small class="nu-acesso-hint">Acesso sem perfil específico.</small>

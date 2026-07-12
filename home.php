@@ -177,7 +177,7 @@ try {
 <script src="includes/js/sidebar.js" defer></script>
 <script src="includes/js/performance-beacon.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
     <?php if (isset($_SESSION['flash_message'])):
         $flashMessage = $_SESSION['flash_message'];
         $flashType    = $_SESSION['flash_type'] ?? 'success';
@@ -187,12 +187,12 @@ try {
     ?>
         <?php if ($hasPasswordResetLink): ?>
         <!-- Flash com link: mantém visível porque usuário precisa clicar -->
-        <div class="home-flash home-flash-<?= htmlspecialchars($flashType, ENT_QUOTES, 'UTF-8') ?>" id="homeFlashMessage">
+        <div class="home-flash home-flash-<?= e($flashType) ?>" id="homeFlashMessage">
             <span class="material-icons">
                 <?= $flashType === 'warning' ? 'warning' : ($flashType === 'error' ? 'error' : 'check_circle') ?>
             </span>
-            <span><?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?></span>
-            <a class="password-reset-flash-link" href="<?= htmlspecialchars($flashLink, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+            <span><?= e($flashMessage) ?></span>
+            <a class="password-reset-flash-link" href="<?= e($flashLink) ?>" target="_blank" rel="noopener noreferrer">
                 Abrir alteração de senha
             </a>
         </div>
@@ -228,8 +228,8 @@ try {
                     Central de atendimento
                 </div>
 
-                <p class="hero-kicker"><?= htmlspecialchars($saudacao) ?>, <?= htmlspecialchars($primeiroNome) ?> 👋</p> 
-<!--                <p class="hero-kicker"><?= htmlspecialchars($saudacao) ?>, <?= htmlspecialchars($userEmail) ?> 👋</p>  -->
+                <p class="hero-kicker"><?= e($saudacao) ?>, <?= e($primeiroNome) ?> 👋</p> 
+<!--                <p class="hero-kicker"><?= e($saudacao) ?>, <?= e($userEmail) ?> 👋</p>  -->
                 <h1>Precisou? a <span class="nome-destaque">T.I</span> resolve</h1>
 
                 <p class="descricao">
@@ -256,17 +256,17 @@ try {
                 <div class="hero-meta">
                     <div class="hero-meta-item">
                         <span class="material-icons">calendar_month</span>
-                        <span><?= htmlspecialchars($dataFormatada) ?></span>
+                        <span><?= e($dataFormatada) ?></span>
                     </div>
 
                     <div class="hero-meta-item">
                         <span class="material-icons">badge</span>
-                        <span><?= htmlspecialchars($userCargo) ?></span>
+                        <span><?= e($userCargo) ?></span>
                     </div>
 
                     <div class="hero-meta-item">
                         <span class="material-icons">alternate_email</span>
-                        <span><?= htmlspecialchars($userLogin) ?></span>
+                        <span><?= e($userLogin) ?></span>
                     </div>
                 </div>
             </div>
@@ -313,7 +313,7 @@ try {
                 </div>
                 <div class="stat-info">
                     <small>Chamados abertos</small>
-                    <strong><?= htmlspecialchars($resumoAbertos) ?></strong>
+                    <strong><?= e($resumoAbertos) ?></strong>
                 </div>
             </article>
 
@@ -323,7 +323,7 @@ try {
                 </div>
                 <div class="stat-info">
                     <small>Em andamento</small>
-                    <strong><?= htmlspecialchars($resumoAndamento) ?></strong>
+                    <strong><?= e($resumoAndamento) ?></strong>
                 </div>
             </article>
 
@@ -333,7 +333,7 @@ try {
                 </div>
                 <div class="stat-info">
                     <small>Concluídos</small>
-                    <strong><?= htmlspecialchars($resumoConcluidos) ?></strong>
+                    <strong><?= e($resumoConcluidos) ?></strong>
                 </div>
             </article>
         </section>
@@ -350,10 +350,10 @@ try {
 
                     <div class="account-box">
                         <div class="account-top">
-                            <img src="<?= htmlspecialchars($userFoto) ?>" alt="Foto do usuário">
+                            <img src="<?= e($userFoto) ?>" alt="Foto do usuário">
                             <div>
-                                <strong><?= htmlspecialchars($userNome) ?></strong>
-                                <span><?= htmlspecialchars($userCargo) ?></span>
+                                <strong><?= e($userNome) ?></strong>
+                                <span><?= e($userCargo) ?></span>
                             </div>
                         </div>
 
@@ -362,7 +362,7 @@ try {
                                 <span class="material-icons">mail</span>
                                 <div>
                                     <label>E-mail</label>
-                                    <p><?= htmlspecialchars($userEmail) ?></p>
+                                    <p><?= e($userEmail) ?></p>
                                 </div>
                             </div>
 
@@ -370,7 +370,7 @@ try {
                                 <span class="material-icons">person</span>
                                 <div>
                                     <label>Login</label>
-                                    <p><?= htmlspecialchars($userLogin) ?></p>
+                                    <p><?= e($userLogin) ?></p>
                                 </div>
                             </div>
 
@@ -378,7 +378,7 @@ try {
                                 <span class="material-icons">verified_user</span>
                                 <div>
                                     <label>Nível</label>
-                                    <p><?= htmlspecialchars($userNivel) ?></p>
+                                    <p><?= e($userNivel) ?></p>
                                 </div>
                             </div>
                         </div>
@@ -459,7 +459,7 @@ try {
 
             <div class="qr-image-wrap">
                 <?php if ($qrChamadoExiste): ?>
-                    <img src="<?= htmlspecialchars($qrChamadoPath) ?>?v=20260509" alt="QR Code para abrir chamado pelo celular">
+                    <img src="<?= e($qrChamadoPath) ?>?v=20260509" alt="QR Code para abrir chamado pelo celular">
                 <?php else: ?>
                     <div class="qr-placeholder">
                         <span class="material-icons">image</span>

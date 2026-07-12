@@ -48,7 +48,7 @@ try {
                 <select id="tplTicketType" class="modal-form-input" style="background:var(--color-surface-muted,#f8fafc);">
                     <option value="">Todos (chip global)</option>
                     <?php foreach ($_tplTicketTypes as $_tt): ?>
-                    <option value="<?= (int)$_tt['id'] ?>"><?= htmlspecialchars($_tt['name']) ?></option>
+                    <option value="<?= (int)$_tt['id'] ?>"><?= e($_tt['name']) ?></option>
                     <?php endforeach; ?>
                 </select>
             </div>

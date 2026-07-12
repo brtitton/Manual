@@ -37,9 +37,9 @@ $mzTabLabels = [
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem" id="mzTabFilter">
             <button type="button" class="mz-tab-btn active" data-tab="all" onclick="mzFilterTab('all',this)">Todos</button>
             <?php foreach (array_keys($mzTabs) as $tabKey): ?>
-                <button type="button" class="mz-tab-btn" data-tab="<?= htmlspecialchars($tabKey, ENT_QUOTES) ?>"
+                <button type="button" class="mz-tab-btn" data-tab="<?= e($tabKey) ?>"
                         onclick="mzFilterTab(<?= json_encode($tabKey) ?>,this)">
-                    <?= htmlspecialchars($mzTabLabels[$tabKey] ?? ucfirst($tabKey), ENT_QUOTES) ?>
+                    <?= e($mzTabLabels[$tabKey] ?? ucfirst($tabKey)) ?>
                 </button>
             <?php endforeach; ?>
         </div>
@@ -48,12 +48,12 @@ $mzTabLabels = [
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:1.5rem" id="mzGrid">
             <?php foreach ($mzModulos as $m): ?>
                 <?php $nArq = count($m['arquivos'] ?? []); ?>
-                <div class="mz-card" data-tab="<?= htmlspecialchars($m['tab'] ?? 'geral', ENT_QUOTES) ?>">
+                <div class="mz-card" data-tab="<?= e($m['tab'] ?? 'geral') ?>">
                     <div class="mz-card-top">
                         <div>
-                            <p class="mz-card-tab"><?= htmlspecialchars($mzTabLabels[$m['tab'] ?? 'geral'] ?? ($m['tab'] ?? ''), ENT_QUOTES) ?></p>
-                            <p class="mz-card-name"><?= htmlspecialchars($m['nome'], ENT_QUOTES) ?></p>
-                            <p class="mz-card-desc"><?= htmlspecialchars($m['descricao'] ?? '', ENT_QUOTES) ?></p>
+                            <p class="mz-card-tab"><?= e($mzTabLabels[$m['tab'] ?? 'geral'] ?? ($m['tab'] ?? '')) ?></p>
+                            <p class="mz-card-name"><?= e($m['nome']) ?></p>
+                            <p class="mz-card-desc"><?= e($m['descricao'] ?? '') ?></p>
                         </div>
                     </div>
                     <div class="mz-card-footer">
@@ -94,8 +94,7 @@ $mzTabLabels = [
                 <p style="font-size:12px;color:#64748b;margin:0 0 .75rem">
                     Edite o JSON e clique em <strong>Salvar catálogo</strong>. Arquivos ausentes serão reportados sem cancelar o salvamento.
                 </p>
-                <textarea id="mzJsonEditor" spellcheck="false"><?= htmlspecialchars(
-                    json_encode($mzManifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+                <textarea id="mzJsonEditor" spellcheck="false"><?= e(json_encode($mzManifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
                     ENT_QUOTES, 'UTF-8'
                 ) ?></textarea>
                 <div id="mzAusentes" style="display:none;margin-top:.75rem;padding:.75rem 1rem;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:12.5px;color:#991b1b"></div>

@@ -51,7 +51,7 @@ textarea { width: 100%; margin-top: 15px; }
 </style>
     <link rel="stylesheet" href="<?= css_min('includes/css/app.css') ?>" />
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
 
 <h2>Gerador de Hash Bcrypt</h2>
 

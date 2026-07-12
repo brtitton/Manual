@@ -159,7 +159,7 @@ class Auth {
             $primaryDark   = '#266aa7';
 
             // ─── Helpers de escape ───
-            $esc = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); };
+            $esc = function ($s) { return e((string)$s); };
 
             // ═════════════════════════════════════════════════════════════════
             // TEMPLATE 1 — para o USUÁRIO BLOQUEADO (amigável, sem dados técnicos

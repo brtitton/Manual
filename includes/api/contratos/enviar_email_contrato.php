@@ -127,7 +127,7 @@ foreach ($contatos as $c) {
     // e-mail de validação com link — não envia o principal e NÃO marca retido.
     if (!EmailConfirmados::jaConfirmado($conn, $email)) {
         $linkValidacao = validacao_email_gerar_link($email, boleto_parse_date($c['link_exp_date'] ?? ''));
-        $nomeHtml = htmlspecialchars($c['nome_titular'] ?? 'Titular');
+        $nomeHtml = e($c['nome_titular'] ?? 'Titular');
         $corpoVal = '<!DOCTYPE html>'
             . '<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
             . '<title>Confirme seu e-mail</title></head>'
@@ -142,7 +142,7 @@ foreach ($contatos as $c) {
             . '<p style="margin-top:0;">Olá, <strong>' . $nomeHtml . '</strong>.</p>'
             . '<p>Para começar a receber as comunicações da COHAB neste endereço de e-mail, confirme que ele pertence a você.</p>'
             . '<p style="text-align:center;margin:32px 0;">'
-            . '<a href="' . htmlspecialchars($linkValidacao) . '" style="display:inline-block;background:#2563eb;color:#ffffff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Confirmar meu e-mail</a>'
+            . '<a href="' . e($linkValidacao) . '" style="display:inline-block;background:#2563eb;color:#ffffff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">Confirmar meu e-mail</a>'
             . '</p>'
             . '<p style="font-size:13px;color:#64748b;margin-bottom:0;">Se você não reconhece este contato, ignore esta mensagem. O link expira em 60 dias.</p>'
             . '</td></tr>'
@@ -155,7 +155,7 @@ foreach ($contatos as $c) {
         if ($tplConfirmacao) {
             $corpoVal = str_replace(
                 ['{nome}', '{link_validacao}'],
-                [$nomeHtml, htmlspecialchars($linkValidacao)],
+                [$nomeHtml, e($linkValidacao)],
                 $tplConfirmacao['corpo_html']
             );
         }
@@ -203,16 +203,16 @@ foreach ($contatos as $c) {
     $corpo   = str_replace(
         ['{nome}', '{contrato}', '{protocolo}', '{whatsapp}', '{cpf}', '{email}', '{telefone}', '{link_pdf}', '{link_externo}', '{link_confirmacao}'],
         [
-            htmlspecialchars($c['nome_titular']),
-            htmlspecialchars($c['numero_contrato']),
-            htmlspecialchars($c['protocolo']),
-            htmlspecialchars($c['whatsapp']),
-            htmlspecialchars($c['cpf'] ?? ''),
-            htmlspecialchars($email),
-            htmlspecialchars($c['telefone'] ?? ''),
-            htmlspecialchars($linkPdf),
-            htmlspecialchars($tpl['link_externo']),
-            htmlspecialchars($linkConfirmacao),
+            e($c['nome_titular']),
+            e($c['numero_contrato']),
+            e($c['protocolo']),
+            e($c['whatsapp']),
+            e($c['cpf'] ?? ''),
+            e($email),
+            e($c['telefone'] ?? ''),
+            e($linkPdf),
+            e($tpl['link_externo']),
+            e($linkConfirmacao),
         ],
         $tpl['corpo_html']
     );

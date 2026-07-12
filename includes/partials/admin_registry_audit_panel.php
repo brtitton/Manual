@@ -218,7 +218,7 @@
 
 <script>
 (function () {
-    const CSRF = '<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>';
+    const CSRF = '<?= e($_SESSION['csrf_token'] ?? '') ?>';
     let auditData = null;
     let moduleMap  = {};
 
@@ -469,7 +469,7 @@
 
 // ── Auto-corrigir Registry ─────────────────────────────────────────────────
 (function () {
-    const CSRF = '<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>';
+    const CSRF = '<?= e($_SESSION['csrf_token'] ?? '') ?>';
 
     document.getElementById('registryAutoFixBtn').addEventListener('click', async function () {
         this.disabled = true;

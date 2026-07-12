@@ -12,7 +12,7 @@
  *   $html  = email_render_html(
  *       'Atualização do chamado',                                  // pré-título / header
  *       'Chamado #538 resolvido',                                  // título principal
- *       '<p>Olá ' . htmlspecialchars($nome) . ',</p>...',           // corpo HTML
+ *       '<p>Olá ' . e($nome) . ',</p>...',           // corpo HTML
  *       $color,
  *       [
  *           'status_badge' => ['label' => 'Resolvido', 'kind' => 'success'],
@@ -116,13 +116,13 @@ if (!function_exists('email_render_html')) {
                 'info'    => [$soft,     $dark],
             ];
             [$bg, $fg] = $bgMap[$bk] ?? $bgMap['info'];
-            $label = htmlspecialchars($opts['status_badge']['label'], ENT_QUOTES, 'UTF-8');
+            $label = e($opts['status_badge']['label']);
             $badgeHtml = '<span style="display:inline-block;padding:4px 12px;background:' . $bg . ';color:' . $fg . ';border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.2px;">' . $label . '</span>';
         }
 
-        $preheaderSafe = htmlspecialchars($preheader, ENT_QUOTES, 'UTF-8');
-        $titleSafe     = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
-        $brandSafe     = htmlspecialchars($brand, ENT_QUOTES, 'UTF-8');
+        $preheaderSafe = e($preheader);
+        $titleSafe     = e($title);
+        $brandSafe     = e($brand);
 
         // SVG inline (check-circle) — compatível com a maioria dos clientes modernos.
         $icon = '<svg width="32" height="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display:block">'
@@ -154,7 +154,7 @@ if (!function_exists('email_render_html')) {
         . '<tr><td style="padding:0 28px;"><div style="border-top:1px solid #e2e8f0;"></div></td></tr>'
         // Rodapé
         . '<tr><td style="padding:14px 28px 22px;font-size:12px;color:#64748b;line-height:1.55;">'
-        . ($footer ? '<div style="margin-bottom:6px;">' . htmlspecialchars($footer, ENT_QUOTES, 'UTF-8') . '</div>' : '')
+        . ($footer ? '<div style="margin-bottom:6px;">' . e($footer) . '</div>' : '')
         . 'Este é um e-mail automático — não responda diretamente. Em caso de dúvidas, acesse o sistema para abrir um novo chamado.'
         . '</td></tr>'
         . '</table>'

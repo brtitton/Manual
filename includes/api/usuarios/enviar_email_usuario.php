@@ -93,9 +93,9 @@ foreach ($usuarios as $u) {
     // Double opt-in: e-mail nunca validado → envia validação primeiro.
     if (!EmailConfirmados::jaConfirmado($conn, $email)) {
         $linkValidacao = validacao_email_gerar_link($email);
-        $corpoVal = '<p>Olá, ' . htmlspecialchars($u['nome'] ?? '') . '.</p>'
+        $corpoVal = '<p>Olá, ' . e($u['nome'] ?? '') . '.</p>'
             . '<p>Confirme que este endereço de e-mail é seu para receber as comunicações do sistema, clicando abaixo:</p>'
-            . '<p style="text-align:center;margin:1.5rem 0"><a href="' . htmlspecialchars($linkValidacao) . '" '
+            . '<p style="text-align:center;margin:1.5rem 0"><a href="' . e($linkValidacao) . '" '
             . 'style="background:#16a34a;color:#fff;padding:.7rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:600">Confirmar meu e-mail</a></p>'
             . '<p style="font-size:.85rem;color:#64748b">Se você não reconhece este contato, ignore esta mensagem.</p>';
         $rv = SystemMailer::send([$email => $u['nome']], 'Confirme seu e-mail', $corpoVal, '', [], $conn);
@@ -112,15 +112,15 @@ foreach ($usuarios as $u) {
     }
 
     $variaveis = [
-        '{nome}'               => htmlspecialchars($u['nome'] ?? ''),
-        '{cpf}'                => htmlspecialchars($u['cpf'] ?? ''),
-        '{matricula}'          => htmlspecialchars($u['matricula'] ?? ''),
-        '{email}'              => htmlspecialchars($u['email'] ?? ''),
-        '{email_particular}'   => htmlspecialchars($u['email_particular'] ?? ''),
-        '{telefone}'           => htmlspecialchars($u['telefone'] ?? ''),
-        '{telefone_particular}' => htmlspecialchars($u['telefone_particular'] ?? ''),
-        '{cargo}'              => htmlspecialchars($u['cargo'] ?? ''),
-        '{setor}'              => htmlspecialchars($u['setor'] ?? ''),
+        '{nome}'               => e($u['nome'] ?? ''),
+        '{cpf}'                => e($u['cpf'] ?? ''),
+        '{matricula}'          => e($u['matricula'] ?? ''),
+        '{email}'              => e($u['email'] ?? ''),
+        '{email_particular}'   => e($u['email_particular'] ?? ''),
+        '{telefone}'           => e($u['telefone'] ?? ''),
+        '{telefone_particular}' => e($u['telefone_particular'] ?? ''),
+        '{cargo}'              => e($u['cargo'] ?? ''),
+        '{setor}'              => e($u['setor'] ?? ''),
     ];
 
     $corpo   = str_replace(array_keys($variaveis), array_values($variaveis), $tpl['corpo_html']);

@@ -760,8 +760,8 @@ class ScheduledTasks {
 
         $taskName = (string)($task['name'] ?? 'Tarefa agendada');
         $subject = '[GLPI] ' . $taskName;
-        $message = htmlspecialchars((string)($result['message'] ?? ''), ENT_QUOTES, 'UTF-8');
-        $generatedFile = $path !== '' ? htmlspecialchars(basename($path), ENT_QUOTES, 'UTF-8') : 'Nenhum arquivo gerado';
+        $message = e((string)($result['message'] ?? ''));
+        $generatedFile = $path !== '' ? e(basename($path)) : 'Nenhum arquivo gerado';
 
         $html = "
             <h2>{$taskName}</h2>

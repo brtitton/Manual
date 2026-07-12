@@ -117,7 +117,7 @@ $canViewAll = Permissions::canManageTicketsFor($userNivel, $userCargo);
     </script>
 <script src="../includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class')?app_environment_body_class():'',ENT_QUOTES,'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class')?app_environment_body_class():'') ?>">
 
 <?php $basePath = '../'; require_once '../includes/components/sidebar.php'; ?>
 

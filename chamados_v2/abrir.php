@@ -266,7 +266,7 @@ try {
     </script>
 <script src="../includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class')?app_environment_body_class():'',ENT_QUOTES,'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class')?app_environment_body_class():'') ?>">
 
 <?php $basePath = '../'; require_once '../includes/components/sidebar.php'; ?>
 
@@ -286,7 +286,7 @@ try {
 
     <form id="openForm" method="POST" action="../openticket.php" enctype="multipart/form-data" novalidate>
         <!-- Campos ocultos -->
-        <input type="hidden" name="csrf_token"       value="<?= htmlspecialchars($csrfToken,ENT_QUOTES,'UTF-8') ?>">
+        <input type="hidden" name="csrf_token"       value="<?= e($csrfToken) ?>">
         <input type="hidden" name="redirect_after"   value="v2">
         <input type="hidden" name="status"           value="ABERTO">
         <input type="hidden" name="flow_type"        id="hidFlowType" value="normal">
@@ -296,7 +296,7 @@ try {
         <input type="hidden" name="ticket_motive_id" id="hidMotiveId">
         <input type="hidden" name="urgencia"         id="hidUrgencia">
         <input type="hidden" name="is_confidential"  id="hidConfidencial" value="0">
-        <input type="hidden" name="solicitante"      value="<?= htmlspecialchars($userNome,ENT_QUOTES,'UTF-8') ?>">
+        <input type="hidden" name="solicitante"      value="<?= e($userNome) ?>">
         <input type="hidden" name="dynamic_form_id"      id="hidDynFormId" value="0">
         <input type="hidden" name="dynamic_form_answers" id="hidDynAnswers" value="[]">
 
@@ -454,7 +454,7 @@ try {
                             <div class="nu-acesso-header">
                                 <input type="checkbox" name="acessos[]" value="<?= (int)$ac['id'] ?>" id="ac<?= (int)$ac['id'] ?>"
                                     <?= $ac['exige_perfil'] ? 'onchange="otv2ToggleAcessoPerfil(this)"' : '' ?>>
-                                <label for="ac<?= (int)$ac['id'] ?>"><?= htmlspecialchars($ac['nome'],ENT_QUOTES,'UTF-8') ?></label>
+                                <label for="ac<?= (int)$ac['id'] ?>"><?= e($ac['nome']) ?></label>
                             </div>
                             <?php if ($ac['exige_perfil']): ?>
                             <div class="nu-acesso-perfil" id="perfil_wrap_<?= (int)$ac['id'] ?>">
@@ -522,7 +522,7 @@ try {
                     <label for="fEmail">E-mail para contato</label>
                     <input type="email" id="fEmail" name="email" class="fc"
                         placeholder="email@dominio.com"
-                        value="<?= htmlspecialchars($userEmail,ENT_QUOTES,'UTF-8') ?>"/>
+                        value="<?= e($userEmail) ?>"/>
                 </div>
 
                 <!-- Botões -->

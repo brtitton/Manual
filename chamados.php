@@ -216,8 +216,8 @@ function anexoUrlVisualizacao(string $caminho): string {
 }
 
 function renderAnexoChamado(string $caminho, string $titulo = 'Anexo'): void {
-    $href = htmlspecialchars(anexoUrlVisualizacao($caminho), ENT_QUOTES, 'UTF-8');
-    $nome = htmlspecialchars(basename(parse_url($caminho, PHP_URL_PATH) ?: $caminho), ENT_QUOTES, 'UTF-8');
+    $href = e(anexoUrlVisualizacao($caminho));
+    $nome = e(basename(parse_url($caminho, PHP_URL_PATH) ?: $caminho), ENT_QUOTES, 'UTF-8');
     $arquivoLocal = realpath(__DIR__ . '/' . ltrim(str_replace('\\', '/', $caminho), '/'));
     $baseUploads = realpath(__DIR__ . '/uploads/chamados');
 
@@ -234,7 +234,7 @@ function renderAnexoChamado(string $caminho, string $titulo = 'Anexo'): void {
 
     if (anexoEhImagem($caminho)) {
         echo '<a href="' . $href . '" target="_blank" rel="noopener noreferrer">';
-        echo '<img src="' . $href . '" alt="' . htmlspecialchars($titulo, ENT_QUOTES, 'UTF-8') . '" class="chat-anexo-img">';
+        echo '<img src="' . $href . '" alt="' . e($titulo) . '" class="chat-anexo-img">';
         echo '</a>';
         return;
     }
@@ -450,13 +450,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['chamado_id'])) {
 		$prioridadeEmail = $prioridadeEmail !== '' ? $prioridadeEmail : 'Não informada';
 		$responsavelEmail = $responsavelEmail !== '' ? $responsavelEmail : 'Não atribuído';
 
-		$nomeSolicitanteHtml = htmlspecialchars($nomeSolicitante, ENT_QUOTES, 'UTF-8');
-		$assuntoChamadoHtml = htmlspecialchars((string)($chamadoEmail['assunto'] ?? ''), ENT_QUOTES, 'UTF-8');
-		$statusEmailHtml = htmlspecialchars($statusEmail, ENT_QUOTES, 'UTF-8');
-		$prioridadeEmailHtml = htmlspecialchars($prioridadeEmail, ENT_QUOTES, 'UTF-8');
-		$responsavelEmailHtml = htmlspecialchars($responsavelEmail, ENT_QUOTES, 'UTF-8');
-		$dataCriacaoEmailHtml = htmlspecialchars((string)($chamadoEmail['data_criacao'] ?? ''), ENT_QUOTES, 'UTF-8');
-		$autorEmailHtml = htmlspecialchars((string)$autor, ENT_QUOTES, 'UTF-8');
+		$nomeSolicitanteHtml = e($nomeSolicitante);
+		$assuntoChamadoHtml = e((string)($chamadoEmail['assunto'] ?? ''));
+		$statusEmailHtml = e($statusEmail);
+		$prioridadeEmailHtml = e($prioridadeEmail);
+		$responsavelEmailHtml = e($responsavelEmail);
+		$dataCriacaoEmailHtml = e((string)($chamadoEmail['data_criacao'] ?? ''));
+		$autorEmailHtml = e((string)$autor);
 		$stmtHistorico = $conn->prepare("
 		    SELECT autor, mensagem, data
 		    FROM atualizacoes_chamado
@@ -474,8 +474,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['chamado_id'])) {
 		foreach ($historico as $h) {
 		    $historicoHTML .= "
 		        <div style='margin-bottom:10px;padding:8px;border-left:3px solid #ccc;'>
-		            <strong>" . htmlspecialchars((string)$h['autor'], ENT_QUOTES, 'UTF-8') . "</strong> <small>(" . htmlspecialchars((string)$h['data'], ENT_QUOTES, 'UTF-8') . ")</small><br>
-		            " . nl2br(htmlspecialchars($h['mensagem'])) . "
+		            <strong>" . e((string)$h['autor']) . "</strong> <small>(" . e((string)$h['data']) . ")</small><br>
+		            " . nl2br(e($h['mensagem'])) . "
 		        </div>
 		    ";
 		}		
@@ -533,8 +533,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['chamado_id'])) {
 			require_once __DIR__ . '/includes/helpers/email_template.php';
 			$colorChat = email_color_for_user($conn, (int)($chamadoEmail['usuario_id'] ?? 0));
 
-			$descricaoChat = nl2br(htmlspecialchars((string)($chamadoEmail['descricao'] ?? ''), ENT_QUOTES, 'UTF-8'));
-			$mensagemChat  = nl2br(htmlspecialchars((string)$mensagem, ENT_QUOTES, 'UTF-8'));
+			$descricaoChat = nl2br(e((string)($chamadoEmail['descricao'] ?? '')));
+			$mensagemChat  = nl2br(e((string)$mensagem));
 
 			$bodyChat = '<p style="margin:0 0 14px;">Há uma nova atualização no seu chamado.</p>'
 			          . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0 14px;font-size:14px;">'
@@ -550,7 +550,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['chamado_id'])) {
 			          . '<div style="font-size:14px;color:#1e293b;line-height:1.6;">' . $descricaoChat . '</div>'
 			          . '</div>'
 			          . '<div style="margin-top:14px;padding:12px 14px;background:' . $colorChat['soft'] . ';border:1px solid ' . $colorChat['primary'] . ';border-left-width:4px;border-radius:8px;">'
-			          . '<div style="font-size:12px;color:' . $colorChat['dark'] . ';text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px;">Nova atualização — ' . htmlspecialchars($autorEmailHtml, ENT_QUOTES, 'UTF-8') . ' · ' . date('d/m/Y H:i') . '</div>'
+			          . '<div style="font-size:12px;color:' . $colorChat['dark'] . ';text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px;">Nova atualização — ' . e($autorEmailHtml) . ' · ' . date('d/m/Y H:i') . '</div>'
 			          . '<div style="font-size:14px;color:#1e293b;line-height:1.6;">' . $mensagemChat . '</div>'
 			          . '</div>'
 			          . ($historicoHTML ? '<div style="margin-top:14px;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;"><div style="font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.3px;margin-bottom:6px;">Histórico</div><div style="font-size:13px;color:#475569;line-height:1.5;">' . $historicoHTML . '</div></div>' : '');
@@ -992,7 +992,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
     </script>
 <script src="includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
 
 <?php if (!empty($_SESSION['flash_message'])):
     $flashMessage = $_SESSION['flash_message'];
@@ -1003,8 +1003,8 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
 ?>
     <?php if ($hasPasswordResetLink): ?>
         <div class="flash-message flash-<?= $flashType === 'error' ? 'error' : 'success' ?>" id="flashMessage">
-            <?= htmlspecialchars($flashMessage, ENT_QUOTES, 'UTF-8') ?>
-            <a class="password-reset-flash-link" href="<?= htmlspecialchars($flashLink, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer">
+            <?= e($flashMessage) ?>
+            <a class="password-reset-flash-link" href="<?= e($flashLink) ?>" target="_blank" rel="noopener noreferrer">
                 Abrir alteração de senha
             </a>
         </div>
@@ -1084,8 +1084,8 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
             <select id="filtroTipoChamado">
                 <option value="">Todos os tipos</option>
                 <?php foreach ($tiposUnicos as $tipo): ?>
-                    <option value="<?= htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8') ?>">
-                        <?= htmlspecialchars($tipo, ENT_QUOTES, 'UTF-8') ?>
+                    <option value="<?= e($tipo) ?>">
+                        <?= e($tipo) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -1156,7 +1156,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                     $podeVerSigiloso = ConfidentialTickets::currentUserCanViewTicket($conn, $chamado);
                     $linhaRestrita = $isSigiloso && !$podeVerSigiloso;
                     $avatar = (!empty($chamado['solicitante_foto']))
-                        ? htmlspecialchars($chamado['solicitante_foto'], ENT_QUOTES, 'UTF-8')
+                        ? e($chamado['solicitante_foto'])
                         : 'includes/logos/profile-img.png';
                     $urgClass = normalizaUrgenciaClasse($chamado['urgencia'] ?? 'media');
                     $st = str_replace(' ', '-', strtolower((string)($chamado['status'] ?? 'aberto')));
@@ -1173,21 +1173,21 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                         $avatar = 'includes/logos/profile-img.png';
                     }
                     $slaHours = sla_resolve_hours($chamado, $slaRulesMap);
-					//$chamado['email'] = htmlspecialchars($solicitanteEmailLista, ENT_QUOTES, 'UTF-8');
+					//$chamado['email'] = e($solicitanteEmailLista);
                     ?>
                     <div class="ticket-row<?= $isSigiloso ? ' ticket-row-confidential' : '' ?><?= $linhaRestrita ? ' ticket-row-restricted' : '' ?>"
                          data-ticket-id="<?= $ticketId ?>"
                          data-confidential="<?= $isSigiloso ? '1' : '0' ?>"
                          data-restricted="<?= $linhaRestrita ? '1' : '0' ?>"
-                         data-tipo="<?= htmlspecialchars($linhaTipo, ENT_QUOTES, 'UTF-8') ?>"
-                         data-status="<?= htmlspecialchars($chamado['status'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                         data-urgencia="<?= htmlspecialchars($chamado['urgencia'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
-                         data-motivo="<?= htmlspecialchars($linhaMotivo, ENT_QUOTES, 'UTF-8') ?>"
-                         data-afetado="<?= htmlspecialchars($linhaQuem, ENT_QUOTES, 'UTF-8') ?>"
-                         data-assunto="<?= htmlspecialchars($linhaAssunto, ENT_QUOTES, 'UTF-8') ?>"
-                         data-descricao="<?= htmlspecialchars($linhaDescricao, ENT_QUOTES, 'UTF-8') ?>"
-                         data-solicitante="<?= htmlspecialchars($linhaSolicitanteNome, ENT_QUOTES, 'UTF-8') ?>"
-                         data-email="<?= htmlspecialchars($linhaSolicitanteEmail, ENT_QUOTES, 'UTF-8') ?>">
+                         data-tipo="<?= e($linhaTipo) ?>"
+                         data-status="<?= e($chamado['status'] ?? '') ?>"
+                         data-urgencia="<?= e($chamado['urgencia'] ?? '') ?>"
+                         data-motivo="<?= e($linhaMotivo) ?>"
+                         data-afetado="<?= e($linhaQuem) ?>"
+                         data-assunto="<?= e($linhaAssunto) ?>"
+                         data-descricao="<?= e($linhaDescricao) ?>"
+                         data-solicitante="<?= e($linhaSolicitanteNome) ?>"
+                         data-email="<?= e($linhaSolicitanteEmail) ?>">
 
                         <span class="ticket-checkbox-cell" style="flex: 0 0 32px; margin-left: 8px;">
                             <input type="checkbox" class="ticket-checkbox" />
@@ -1200,17 +1200,17 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                                     <?php if ($isSigiloso): ?>
                                         <span class="material-symbols-outlined confidential-inline-icon" aria-hidden="true">lock</span>
                                     <?php endif; ?>
-                                    <?= htmlspecialchars($linhaSolicitanteNome, ENT_QUOTES, 'UTF-8') ?>
+                                    <?= e($linhaSolicitanteNome) ?>
                                 </strong>
-                                <span class="user-email"><?= htmlspecialchars($linhaSolicitanteEmail, ENT_QUOTES, 'UTF-8') ?></span>
+                                <span class="user-email"><?= e($linhaSolicitanteEmail) ?></span>
                             </div>
                         </span>
 
                         <span class="ticket-title-cell">
-                            <span class="ticket-assunto"><?= htmlspecialchars($linhaAssunto, ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="ticket-assunto"><?= e($linhaAssunto) ?></span>
                             <span class="ticket-meta-info">
                                 <?php if ($linhaTipo !== ''): ?>
-                                    <span class="ticket-meta-tipo"><?= htmlspecialchars($linhaTipo, ENT_QUOTES, 'UTF-8') ?></span>
+                                    <span class="ticket-meta-tipo"><?= e($linhaTipo) ?></span>
                                 <?php endif; ?>
                                 <?php
                                 $dtCriacao = $chamado['data_criacao'] ?? '';
@@ -1226,29 +1226,29 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                                 ?>
                                     <span class="ticket-meta-atendente">
                                         <span class="material-symbols-outlined" style="font-size:11px;vertical-align:middle;">person_check</span>
-                                        <?= htmlspecialchars($metaAtendente, ENT_QUOTES, 'UTF-8') ?>
+                                        <?= e($metaAtendente) ?>
                                     </span>
                                 <?php endif; ?>
                             </span>
                         </span>
 
                         <span class="ticket-importance-cell">
-                            <span class="ticket-priority priority-<?= htmlspecialchars($urgClass, ENT_QUOTES, 'UTF-8') ?>">
+                            <span class="ticket-priority priority-<?= e($urgClass) ?>">
                                 <?= strtoupper((string)($chamado['urgencia'] ?? 'NORMAL')) ?>
                             </span>
                         </span>
 
                         <span class="ticket-status-cell status-col">
-                            <span class="ticket-status status-<?= htmlspecialchars($st, ENT_QUOTES, 'UTF-8') ?>">
+                            <span class="ticket-status status-<?= e($st) ?>">
                                 <?= strtoupper((string)($chamado['status'] ?? 'ABERTO')) ?>
                             </span>
                         </span>
 
                         <span class="ticket-changed-cell"
                             data-id="<?= $ticketId ?>"
-                            data-criacao="<?= htmlspecialchars($chamado['data_criacao'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
+                            data-criacao="<?= e($chamado['data_criacao'] ?? '') ?>"
                             data-sla-hours="<?= (int)$slaHours ?>"
-                            data-status="<?= htmlspecialchars(strtolower((string)($chamado['status'] ?? 'aberto')), ENT_QUOTES, 'UTF-8') ?>">
+                            data-status="<?= e(strtolower((string)($chamado['status'] ?? 'aberto'))) ?>">
                             <div class="ticket-sla-card" id="timer-card-<?= $ticketId ?>">
                                 <div class="ticket-sla-topline">
                                     <span class="material-symbols-outlined ticket-sla-icon" id="timer-icon-<?= $ticketId ?>">schedule</span>
@@ -1287,7 +1287,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
         </span>
         <div class="ch-perpage">
             <label for="chPerPage">Itens por página:</label>
-            <select id="chPerPage" class="ch-perpage-select" onchange="window.location.href='<?= htmlspecialchars($queryPerPage, ENT_QUOTES, 'UTF-8') ?>'+this.value+'&page=1'">
+            <select id="chPerPage" class="ch-perpage-select" onchange="window.location.href='<?= e($queryPerPage) ?>'+this.value+'&page=1'">
                 <?php foreach ([20 => '20', 40 => '40', 50 => '50', 0 => 'Todos'] as $val => $label): ?>
                     <option value="<?= $val ?>" <?= $perPage === $val ? 'selected' : '' ?>><?= $label ?></option>
                 <?php endforeach; ?>
@@ -1340,7 +1340,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
         $detalheRestrito = $isSigiloso && !$podeVerSigiloso;
         $podeGerenciarChamado = $canManageTickets && (!$isSigiloso || ConfidentialTickets::currentUserCanHandleTicket($conn, $chamado));
         $avatar = (!empty($chamado['solicitante_foto']))
-            ? htmlspecialchars($chamado['solicitante_foto'], ENT_QUOTES, 'UTF-8')
+            ? e($chamado['solicitante_foto'])
             : 'includes/logos/profile-img.png';
 
         $chamadoAtualizacoes = $atualizacoesPorChamado[$ticketId] ?? [];
@@ -1350,7 +1350,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
         $atendenteEmail = $chamado['atendente_email'] ?? '';
         $atendenteFoto  = $chamado['atendente_foto'] ?? 'includes/logos/profile-img.png';
         $atendenteFoto  = !empty($atendenteFoto)
-            ? htmlspecialchars($atendenteFoto, ENT_QUOTES, 'UTF-8')
+            ? e($atendenteFoto)
             : 'includes/logos/profile-img.png';
 
         $badgeUrg = badgeUrgenciaClasse($chamado['urgencia'] ?? '');
@@ -1473,8 +1473,8 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                     <img src="<?= $avatar ?>" class="avatar-grande" alt="Foto do usuário">
 
                     <div class="usuario-info">
-                        <strong><?= htmlspecialchars($solicitanteNomeDetalhe, ENT_QUOTES, 'UTF-8') ?></strong>
-                        <span><?= htmlspecialchars($solicitanteEmailDetalhe, ENT_QUOTES, 'UTF-8') ?></span>
+                        <strong><?= e($solicitanteNomeDetalhe) ?></strong>
+                        <span><?= e($solicitanteEmailDetalhe) ?></span>
                     </div>
                 </div>
 
@@ -1483,8 +1483,8 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                         <div class="card-atendente" id="responsavel-box-<?= $ticketId ?>">
                             <img src="<?= $atendenteFoto ?>" class="avatar-grande" alt="Foto do atendente">
                             <div class="usuario-info">
-                                <strong><?= htmlspecialchars($atendenteNome ?: 'Atendente', ENT_QUOTES, 'UTF-8') ?></strong>
-                                <span><?= htmlspecialchars($atendenteEmail, ENT_QUOTES, 'UTF-8') ?></span>
+                                <strong><?= e($atendenteNome ?: 'Atendente') ?></strong>
+                                <span><?= e($atendenteEmail) ?></span>
                             </div>
                         </div>
                     <?php else: ?>
@@ -1507,21 +1507,21 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                 <span>
                     <strong>Data de abertura:</strong>
                     <span class="detalheDataAbertura">
-                        <?= !empty($chamado['data_criacao']) ? htmlspecialchars(date('d/m/Y H:i', strtotime((string)$chamado['data_criacao'])), ENT_QUOTES, 'UTF-8') : 'Não informada' ?>
+                        <?= !empty($chamado['data_criacao']) ? e(date('d/m/Y H:i', strtotime((string)$chamado['data_criacao'])), ENT_QUOTES, 'UTF-8') : 'Não informada' ?>
                     </span>
                 </span>
 
                 <span>
                     <strong>Tipo:</strong>
                     <span class="detalheTipo">
-                        <?= htmlspecialchars($chamado['tipo_solicitacao'] ?? 'TIPO NÃO ENCONTRADO', ENT_QUOTES, 'UTF-8') ?>
+                        <?= e($chamado['tipo_solicitacao'] ?? 'TIPO NÃO ENCONTRADO') ?>
                     </span>
                 </span>
 
                 <span>
                 <span style="position:relative;">
                     <strong>Status:</strong>
-                    <span class="detalheStatus status-badge status-<?= htmlspecialchars(str_replace(' ', '-', strtolower((string)($chamado['status'] ?? 'aberto'))), ENT_QUOTES, 'UTF-8') ?>"
+                    <span class="detalheStatus status-badge status-<?= e(str_replace(' ', '-', strtolower((string)($chamado['status'] ?? 'aberto'))), ENT_QUOTES, 'UTF-8') ?>"
                         id="detalheStatus-<?= $ticketId ?>"
                         data-admin="<?= $podeGerenciarChamado ? '1' : '0' ?>"
                         <?= $podeGerenciarChamado ? 'onclick="abrirMenuStatus(' . $ticketId . ')"' : '' ?>>
@@ -1529,7 +1529,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                     </span>
                     <?php if (strtoupper((string)($chamado['status'] ?? '')) === 'AGENDADO' && !empty($chamado['data_agendamento'])): ?>
                         <small class="scheduled-ticket-date">
-                            <?= htmlspecialchars(date('d/m/Y H:i', strtotime((string)$chamado['data_agendamento'])), ENT_QUOTES, 'UTF-8') ?>
+                            <?= e(date('d/m/Y H:i', strtotime((string)$chamado['data_agendamento'])), ENT_QUOTES, 'UTF-8') ?>
                         </small>
                     <?php endif; ?>
 
@@ -1546,11 +1546,11 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
 
                 <span style="position:relative;">
                     <strong>Urgência:</strong>
-                    <span class="badge-urgencia detalheUrgencia <?= htmlspecialchars($badgeUrg, ENT_QUOTES, 'UTF-8') ?>"
+                    <span class="badge-urgencia detalheUrgencia <?= e($badgeUrg) ?>"
                         id="detalheUrgencia-<?= $ticketId ?>"
                         data-admin="<?= $podeGerenciarChamado ? '1' : '0' ?>"
                         <?= $podeGerenciarChamado ? 'onclick="abrirMenuUrgencia(' . $ticketId . ')"' : '' ?>>
-                        <?= htmlspecialchars($chamado['urgencia'] ?? '', ENT_QUOTES, 'UTF-8') ?><?= $podeGerenciarChamado ? ' ▼' : '' ?>
+                        <?= e($chamado['urgencia'] ?? '') ?><?= $podeGerenciarChamado ? ' ▼' : '' ?>
                     </span>
 
                     <?php if ($podeGerenciarChamado): ?>
@@ -1563,7 +1563,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                 </span>
                 <span>
                     <strong>Assunto:</strong>
-                    <span class="detalheAssunto"><?= htmlspecialchars($chamado['assunto'] ?? '', ENT_QUOTES, 'UTF-8') ?></span>
+                    <span class="detalheAssunto"><?= e($chamado['assunto'] ?? '') ?></span>
                 </span>
             </div>
 
@@ -1571,14 +1571,14 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                 <div class="form-linha">
                     <label>Motivo da Solicitação:</label>
                     <select disabled>
-                        <option><?= htmlspecialchars($chamado['motivo'] ?? '', ENT_QUOTES, 'UTF-8') ?></option>
+                        <option><?= e($chamado['motivo'] ?? '') ?></option>
                     </select>
                 </div>
 
                 <div class="form-linha">
                     <label>Quem está sendo afetado?</label>
                     <select disabled>
-                        <option><?= htmlspecialchars($chamado['quem'] ?? '', ENT_QUOTES, 'UTF-8') ?></option>
+                        <option><?= e($chamado['quem'] ?? '') ?></option>
                     </select>
                 </div>
             </div>
@@ -1598,7 +1598,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
 
                     if ($temDescricao || $temAnexo || !empty($formAnswers) || $temCamposFormulario || $temGridUsuariosPeriodo || $temGridEquipamentoRede) {
                         echo '<div class="chat-msg chat-msg-inicial">';
-                        echo '<strong style="color:var(--custom-primary-text,#7c4a01)">' . htmlspecialchars($solicitanteNomeDetalhe, ENT_QUOTES, 'UTF-8') . '</strong> ';
+                        echo '<strong style="color:var(--custom-primary-text,#7c4a01)">' . e($solicitanteNomeDetalhe) . '</strong> ';
                         echo '<span style="color:#888; font-size:0.93em;">(descrição inicial)</span>';
 
                         if (!empty($formAnswers) || $temCamposFormulario || $temGridUsuariosPeriodo || $temGridEquipamentoRede) {
@@ -1620,8 +1620,8 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                                 }
 
                                 echo '<div style="margin-bottom:10px;padding:12px 14px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;">';
-                                echo '<div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . '</div>';
-                                echo '<div class="dynamic-answer-value">' . nl2br(htmlspecialchars($valor, ENT_QUOTES, 'UTF-8')) . '</div>';
+                                echo '<div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">' . e($label) . '</div>';
+                                echo '<div class="dynamic-answer-value">' . nl2br(e($valor)) . '</div>';
                                 echo '</div>';
 
                                 if (!empty($dynamicGridRowsPorChamado[$ticketId][$fieldId])) {
@@ -1643,15 +1643,15 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                                         $dataInicioGrid = !empty($gridRow['data_inicio']) ? date('d/m/Y', strtotime((string)$gridRow['data_inicio'])) : '-';
                                         $dataFinalGrid = !empty($gridRow['data_final']) ? date('d/m/Y', strtotime((string)$gridRow['data_final'])) : '-';
                                         echo '<tr style="border-top:1px solid #e5e7eb;">';
-                                        echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . htmlspecialchars((string)$gridRow['usuario_acesso'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['usuario_email'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['usuario_nome'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['tipo_registro'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars($dataInicioGrid, ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['quantidade_dias'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars($dataFinalGrid, ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['usuario_setor'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['observacao'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                                        echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . e((string)$gridRow['usuario_acesso']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['usuario_email'] ?? '')) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['usuario_nome']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['tipo_registro']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e($dataInicioGrid) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['quantidade_dias']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e($dataFinalGrid) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['usuario_setor'] ?? '')) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['observacao'] ?? '')) . '</td>';
                                         echo '</tr>';
                                     }
                                     echo '</tbody></table></div>';
@@ -1675,16 +1675,16 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                                     echo '</tr></thead><tbody>';
                                     foreach ($dynamicAssetGridRowsPorChamado[$ticketId][$fieldId] as $gridRow) {
                                         echo '<tr style="border-top:1px solid #e5e7eb;">';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['usuario_nome'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . htmlspecialchars((string)$gridRow['usuario_acesso'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['usuario_email'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . htmlspecialchars((string)$gridRow['patrimonio'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['mac_address'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['estacao_origem'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['ponto_rede_origem'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['estacao_destino'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['ponto_rede_destino'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                        echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['telefone'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['usuario_nome']) . '</td>';
+                                        echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . e((string)$gridRow['usuario_acesso']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['usuario_email'] ?? '')) . '</td>';
+                                        echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . e((string)$gridRow['patrimonio']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['mac_address'] ?? '')) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['estacao_origem']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['ponto_rede_origem'] ?? '')) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['estacao_destino']) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['ponto_rede_destino'] ?? '')) . '</td>';
+                                        echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['telefone'] ?? '')) . '</td>';
                                         echo '</tr>';
                                     }
                                     echo '</tbody></table></div>';
@@ -1698,7 +1698,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
 
                                 echo '<div style="margin-bottom:10px;padding:12px 14px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;">';
                                 $gridLabel = $fieldLabels[(int)$fieldId] ?? 'Grid de usuários/período';
-                                echo '<div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">' . htmlspecialchars((string)$gridLabel, ENT_QUOTES, 'UTF-8') . '</div>';
+                                echo '<div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">' . e((string)$gridLabel) . '</div>';
                                 echo '<div style="font-size:14px;color:#111827;line-height:1.5;">' . count($periodGridRows) . ' registro(s)</div>';
                                 echo '</div>';
                                 echo '<div class="dynamic-grid-detail-table" style="margin:-4px 0 14px;overflow-x:auto;border:1px solid var(--custom-primary-border,#dbeafe);border-radius:12px;background:#fff;">';
@@ -1718,15 +1718,15 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                                     $dataInicioGrid = !empty($gridRow['data_inicio']) ? date('d/m/Y', strtotime((string)$gridRow['data_inicio'])) : '-';
                                     $dataFinalGrid = !empty($gridRow['data_final']) ? date('d/m/Y', strtotime((string)$gridRow['data_final'])) : '-';
                                     echo '<tr style="border-top:1px solid #e5e7eb;">';
-                                    echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . htmlspecialchars((string)$gridRow['usuario_acesso'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['usuario_email'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['usuario_nome'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['tipo_registro'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars($dataInicioGrid, ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['quantidade_dias'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars($dataFinalGrid, ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['usuario_setor'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['observacao'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                                    echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . e((string)$gridRow['usuario_acesso']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['usuario_email'] ?? '')) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['usuario_nome']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['tipo_registro']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e($dataInicioGrid) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['quantidade_dias']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e($dataFinalGrid) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['usuario_setor'] ?? '')) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['observacao'] ?? '')) . '</td>';
                                     echo '</tr>';
                                 }
                                 echo '</tbody></table></div>';
@@ -1739,7 +1739,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
 
                                 echo '<div style="margin-bottom:10px;padding:12px 14px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;">';
                                 $gridLabel = $fieldLabels[(int)$fieldId] ?? 'Grid de usuários/equipamento/rede';
-                                echo '<div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">' . htmlspecialchars((string)$gridLabel, ENT_QUOTES, 'UTF-8') . '</div>';
+                                echo '<div style="font-size:13px;font-weight:700;color:#334155;margin-bottom:6px;">' . e((string)$gridLabel) . '</div>';
                                 echo '<div style="font-size:14px;color:#111827;line-height:1.5;">' . count($assetGridRows) . ' registro(s)</div>';
                                 echo '</div>';
                                 echo '<div class="dynamic-grid-detail-table" style="margin:-4px 0 14px;overflow-x:auto;border:1px solid var(--custom-primary-border,#dbeafe);border-radius:12px;background:#fff;">';
@@ -1758,16 +1758,16 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                                 echo '</tr></thead><tbody>';
                                 foreach ($assetGridRows as $gridRow) {
                                     echo '<tr style="border-top:1px solid #e5e7eb;">';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['usuario_nome'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . htmlspecialchars((string)$gridRow['usuario_acesso'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['usuario_email'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . htmlspecialchars((string)$gridRow['patrimonio'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['mac_address'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['estacao_origem'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['ponto_rede_origem'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)$gridRow['estacao_destino'], ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['ponto_rede_destino'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
-                                    echo '<td style="padding:10px;color:#111827;">' . htmlspecialchars((string)($gridRow['telefone'] ?? ''), ENT_QUOTES, 'UTF-8') . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['usuario_nome']) . '</td>';
+                                    echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . e((string)$gridRow['usuario_acesso']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['usuario_email'] ?? '')) . '</td>';
+                                    echo '<td style="padding:10px;font-weight:800;color:#0f172a;">' . e((string)$gridRow['patrimonio']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['mac_address'] ?? '')) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['estacao_origem']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['ponto_rede_origem'] ?? '')) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)$gridRow['estacao_destino']) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['ponto_rede_destino'] ?? '')) . '</td>';
+                                    echo '<td style="padding:10px;color:#111827;">' . e((string)($gridRow['telefone'] ?? '')) . '</td>';
                                     echo '</tr>';
                                 }
                                 echo '</tbody></table></div>';
@@ -1776,7 +1776,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                             echo '</div>';
                             } elseif ($temDescricao) {
                                 $descricaoBruta = trim((string)$chamado['descricao']);
-                                echo '<div class="ticket-description-text">' . htmlspecialchars($descricaoBruta, ENT_QUOTES, 'UTF-8') . '</div>';
+                                echo '<div class="ticket-description-text">' . e($descricaoBruta) . '</div>';
                             }
 
                         if ($temAnexo) {
@@ -1791,14 +1791,14 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
 
                     if ($temAtualizacoes) {
                         foreach ($chamadoAtualizacoes as $atualizacao) {
-                            $autor = htmlspecialchars($atualizacao['autor'] ?? '', ENT_QUOTES, 'UTF-8');
+                            $autor = e($atualizacao['autor'] ?? '');
                             $isUser = ($userSessionName && $autor === $userSessionName);
                             $msgClass = $isUser ? 'chat-msg chat-msg-direita' : 'chat-msg chat-msg-esquerda';
                             $anexoAtualizacao = !empty($atualizacao['anexo']) ? (string)$atualizacao['anexo'] : '';
 
                             echo '<div class="' . $msgClass . '">';
                             echo '<strong>' . ($isUser ? 'Você' : $autor) . '</strong> ';
-                            echo '<span style="color:#888; font-size:0.93em; float:right;">' . htmlspecialchars($atualizacao['data'] ?? '', ENT_QUOTES, 'UTF-8') . '</span>';
+                            echo '<span style="color:#888; font-size:0.93em; float:right;">' . e($atualizacao['data'] ?? '') . '</span>';
 
                             if (!empty($atualizacao['mensagem'])) {
                                 echo '<div style="margin-top:5px;">' . nl2br(e($atualizacao['mensagem'])) . '</div>';
@@ -1821,7 +1821,7 @@ $userSessionName = $_SESSION['user_name'] ?? $_SESSION['username'] ?? $_SESSION[
                 </div>
 
                 <form method="post" enctype="multipart/form-data" class="form-chat-atualizacao" data-ticket="<?= $ticketId ?>">
-                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
                     <input type="hidden" name="chamado_id" value="<?= $ticketId ?>">
 					
 					<input type="hidden" name="data_reagendamento" id="data-reagendamento-<?= $ticketId ?>">

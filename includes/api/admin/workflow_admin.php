@@ -130,7 +130,7 @@ try {
 
         default:
             http_response_code(400);
-            echo json_encode(array('success' => false, 'message' => 'Ação inválida: ' . htmlspecialchars($action)), JSON_UNESCAPED_UNICODE);
+            echo json_encode(array('success' => false, 'message' => 'Ação inválida: ' . e($action)), JSON_UNESCAPED_UNICODE);
     }
 } catch (Throwable $e) {
     error_log('[workflow_admin] ' . $e->getMessage());

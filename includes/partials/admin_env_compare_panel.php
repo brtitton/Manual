@@ -13,7 +13,7 @@
 
         <div class="num-accordion-body">
             <form id="envCompareForm">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>">
+                <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token'] ?? '') ?>">
 
                 <!-- Linha 1: seleção do arquivo -->
                 <div class="env-form-row">
@@ -40,7 +40,7 @@
                         <?php foreach (EnvComparator::$groups as $key => $exts): ?>
                         <label style="display:flex;align-items:center;gap:4px;font-size:0.8rem;cursor:pointer;white-space:nowrap;">
                             <input type="checkbox" name="groups[]" value="<?= $key ?>" checked>
-                            <strong><?= htmlspecialchars($key) ?></strong>
+                            <strong><?= e($key) ?></strong>
                             <span style="color:var(--color-text-subtle,#9ca3af);">(<?= implode(', ', array_map(fn($e) => '.'.$e, $exts)) ?>)</span>
                         </label>
                         <?php endforeach; ?>
@@ -145,7 +145,7 @@
 
         <div class="num-accordion-body">
             <form id="envSqlForm">
-                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'] ?? '', ENT_QUOTES) ?>">
+                <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token'] ?? '') ?>">
 
                 <div class="env-form-row">
                     <div class="fu-card fu-card--blue" id="envSqlCard">

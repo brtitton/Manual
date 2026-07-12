@@ -146,11 +146,11 @@ try {
             'type'    => 'userinfo',
             'data'    => [
                 'id'      => (int)$user['id'],
-                'nome'    => htmlspecialchars((string)$user['nome'],   ENT_QUOTES, 'UTF-8'),
-                'usuario' => htmlspecialchars((string)$user['usuario'], ENT_QUOTES, 'UTF-8'),
-                'email'   => htmlspecialchars((string)$user['email'],   ENT_QUOTES, 'UTF-8'),
-                'nivel'   => htmlspecialchars((string)$user['nivel'],   ENT_QUOTES, 'UTF-8'),
-                'cargo'   => htmlspecialchars((string)$user['cargo'],   ENT_QUOTES, 'UTF-8'),
+                'nome'    => e((string)$user['nome']),
+                'usuario' => e((string)$user['usuario']),
+                'email'   => e((string)$user['email']),
+                'nivel'   => e((string)$user['nivel']),
+                'cargo'   => e((string)$user['cargo']),
             ],
         ], JSON_UNESCAPED_UNICODE);
         exit;
@@ -206,8 +206,8 @@ try {
         }
 
         responder(true,
-            'Insígnia <b>' . htmlspecialchars($badge) . '</b> adicionada ao usuário <b>' .
-            htmlspecialchars($user['usuario']) . '</b> ID ' . $userId . '.'
+            'Insígnia <b>' . e($badge) . '</b> adicionada ao usuário <b>' .
+            e($user['usuario']) . '</b> ID ' . $userId . '.'
         );
     }
 
@@ -239,8 +239,8 @@ try {
         ]);
 
         responder(true,
-            'Insígnia <b>' . htmlspecialchars($badge) . '</b> removida do usuário <b>' .
-            htmlspecialchars($user['usuario']) . '</b> ID ' . $userId . '.'
+            'Insígnia <b>' . e($badge) . '</b> removida do usuário <b>' .
+            e($user['usuario']) . '</b> ID ' . $userId . '.'
         );
     }
 
@@ -249,7 +249,7 @@ try {
 } catch (Throwable $e) {
     responder(
         false,
-        'Erro interno na API:<br><br>' . htmlspecialchars($e->getMessage()),
+        'Erro interno na API:<br><br>' . e($e->getMessage()),
         500
     );
 }

@@ -181,7 +181,7 @@ class PerformanceProfiler
                 $slowList = '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:10px 0;font-size:12px;border-collapse:collapse;">';
                 $slowList .= '<thead><tr><th align="left" style="padding:6px;border-bottom:1px solid #e2e8f0;color:#64748b;">Query (ms)</th><th align="left" style="padding:6px;border-bottom:1px solid #e2e8f0;color:#64748b;">SQL (resumo)</th></tr></thead><tbody>';
                 foreach (array_slice($slowQueries, 0, 5) as $q) {
-                    $sqlShort = htmlspecialchars(substr((string)($q['sql'] ?? ''), 0, 180), ENT_QUOTES, 'UTF-8');
+                    $sqlShort = e(substr((string)($q['sql'] ?? ''), 0, 180), ENT_QUOTES, 'UTF-8');
                     $ms = (int)($q['ms'] ?? 0);
                     $slowList .= '<tr><td style="padding:6px;border-bottom:1px solid #f1f5f9;color:#dc2626;font-weight:600;">' . $ms . ' ms</td><td style="padding:6px;border-bottom:1px solid #f1f5f9;font-family:monospace;color:#1e293b;">' . $sqlShort . '</td></tr>';
                 }
@@ -190,9 +190,9 @@ class PerformanceProfiler
 
             $body = '<p style="margin:0 0 12px;"><strong>Alerta de performance:</strong> uma request passou de ' . self::ALERT_DURATION_MS . ' ms.</p>'
                   . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin:6px 0;font-size:14px;">'
-                  . '<tr><td style="padding:6px 0;color:#64748b;width:120px;">Rota</td><td style="padding:6px 0;color:#1e293b;font-weight:600;font-family:monospace;">' . htmlspecialchars((string)$route, ENT_QUOTES, 'UTF-8') . '</td></tr>'
-                  . '<tr><td style="padding:6px 0;color:#64748b;">URL</td><td style="padding:6px 0;color:#1e293b;font-family:monospace;font-size:12px;word-break:break-all;">' . htmlspecialchars((string)$url, ENT_QUOTES, 'UTF-8') . '</td></tr>'
-                  . '<tr><td style="padding:6px 0;color:#64748b;">Método</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . htmlspecialchars((string)$method, ENT_QUOTES, 'UTF-8') . '</td></tr>'
+                  . '<tr><td style="padding:6px 0;color:#64748b;width:120px;">Rota</td><td style="padding:6px 0;color:#1e293b;font-weight:600;font-family:monospace;">' . e((string)$route) . '</td></tr>'
+                  . '<tr><td style="padding:6px 0;color:#64748b;">URL</td><td style="padding:6px 0;color:#1e293b;font-family:monospace;font-size:12px;word-break:break-all;">' . e((string)$url) . '</td></tr>'
+                  . '<tr><td style="padding:6px 0;color:#64748b;">Método</td><td style="padding:6px 0;color:#1e293b;font-weight:600;">' . e((string)$method) . '</td></tr>'
                   . '<tr><td style="padding:6px 0;color:#64748b;">Duração</td><td style="padding:6px 0;color:#dc2626;font-weight:700;">' . (int)$duration . ' ms</td></tr>'
                   . '<tr><td style="padding:6px 0;color:#64748b;">Usuário</td><td style="padding:6px 0;color:#1e293b;">#' . (int)$userId . '</td></tr>'
                   . '</table>'

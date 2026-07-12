@@ -129,7 +129,7 @@ try {
     </script>
 </head>
 
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
   <button type="button" class="theme-toggle theme-toggle-login" data-theme-toggle aria-label="Alternar tema">
     <span class="material-symbols-outlined" data-theme-icon>dark_mode</span>
     <span data-theme-label>Escuro</span>
@@ -157,7 +157,7 @@ try {
           <span class="material-symbols-outlined">shield</span>
           <div>
             <strong>Atualização programada em andamento</strong>
-            <span><?= htmlspecialchars($maintenanceMessage, ENT_QUOTES, 'UTF-8') ?></span>
+            <span><?= e($maintenanceMessage) ?></span>
             <button type="button" class="login-maintenance-refresh" onclick="window.location.reload()">
               Verificar novamente
             </button>
@@ -168,7 +168,7 @@ try {
       <div id="loginFeedback" class="login-feedback" role="alert" aria-live="polite" hidden></div>
 
       <form id="loginForm" action="#" method="post" novalidate>
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+        <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
         <div class="login-field">
           <span class="material-symbols-outlined login-field-icon">person</span>
@@ -217,7 +217,7 @@ try {
 
       <div class="qr-login-image">
         <?php if ($qrChamadoExiste): ?>
-          <img src="<?= htmlspecialchars($qrChamadoPath) ?>?v=20260509" alt="QR Code para abrir chamado pelo celular">
+          <img src="<?= e($qrChamadoPath) ?>?v=20260509" alt="QR Code para abrir chamado pelo celular">
         <?php else: ?>
           <div class="qr-login-placeholder">
             <span class="material-symbols-outlined">image</span>
@@ -249,7 +249,7 @@ try {
         <p>Digite seu e-mail corporativo para receber as instruções de recuperação.</p>
 
         <form id="forgotPasswordForm" action="#" method="post" novalidate>
-          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
+          <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
           <div class="input-wrapper-modal">
             <span class="material-symbols-outlined input-icon">mail</span>
@@ -283,7 +283,7 @@ try {
 
       <span class="footer-muted">
         © <span id="year"></span>
-        • <span class="footer-version"><?= htmlspecialchars(APP_VERSION_LABEL, ENT_QUOTES, 'UTF-8') ?></span>
+        • <span class="footer-version"><?= e(APP_VERSION_LABEL) ?></span>
         • Desenvolvido por
         <span class="footer-dev">xxxxxx xxxxx</span>
       </span>

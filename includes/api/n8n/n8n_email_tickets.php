@@ -612,13 +612,13 @@ try {
                 <h2 style="color:#fff;margin:0">Chamado recebido com sucesso</h2>
               </div>
               <div style="background:#f9fafb;padding:24px;border-radius:0 0 10px 10px;border:1px solid #e5e7eb">
-                <p>Olá, <strong>' . htmlspecialchars($solicitante) . '</strong>!</p>
+                <p>Olá, <strong>' . e($solicitante) . '</strong>!</p>
                 <p>Recebemos o seu e-mail e abrimos um chamado na nossa central de suporte:</p>
                 <div style="background:#fff;border:1px solid #d1d5db;border-radius:8px;padding:16px;margin:16px 0">
                   <strong>Chamado #' . $ticketId . '</strong><br>
-                  <strong>Assunto:</strong> ' . htmlspecialchars(n8n_email_substr($subject, 180)) . '<br>
+                  <strong>Assunto:</strong> ' . e(n8n_email_substr($subject, 180)) . '<br>
                   <strong>Status:</strong> Aberto<br>
-                  <strong>Tipo:</strong> ' . htmlspecialchars($type ? $type['name'] : $typeName) . '
+                  <strong>Tipo:</strong> ' . e($type ? $type['name'] : $typeName) . '
                 </div>
                 <p>Você receberá atualizações neste endereço de e-mail conforme o chamado for atendido.</p>
                 <p style="color:#6b7280;font-size:12px">

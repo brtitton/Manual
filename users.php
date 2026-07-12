@@ -71,7 +71,7 @@ if ($isAdmin) {
     </script>
 <script src="includes/js/sidebar.js" defer></script>
 </head>
-<body class="<?= htmlspecialchars(function_exists('app_environment_body_class') ? app_environment_body_class() : '', ENT_QUOTES, 'UTF-8') ?>">
+<body class="<?= e(function_exists('app_environment_body_class') ? app_environment_body_class() : '') ?>">
 
 <!-- ===================== SIDEBAR ===================== -->
 <?php require_once 'includes/components/sidebar.php'; ?>
@@ -276,7 +276,7 @@ if ($isAdmin) {
                         </div>
                         <?php else: ?>
                         <input type="hidden" id="user-nivel" name="nivel"
-                               value="<?= htmlspecialchars($_SESSION['user_level'] ?? 'usuário') ?>">
+                               value="<?= e($_SESSION['user_level'] ?? 'usuário') ?>">
                         <?php endif; ?>
 
                         <?php if ($isAdmin): ?>
@@ -374,19 +374,19 @@ if ($isAdmin) {
             <tbody id="usersTableBody">
             <?php while ($row = $stmt->fetch()): ?>
                 <tr data-id="<?= $row['id'] ?>"
-                    data-nome="<?= htmlspecialchars($row['nome']) ?>"
-                    data-email="<?= htmlspecialchars($row['email']) ?>"
-                    data-email_particular="<?= htmlspecialchars($row['email_particular'] ?? '') ?>"
-                    data-concorda_email_particular="<?= htmlspecialchars($row['concorda_email_particular'] ?? '') ?>"
-                    data-usuario="<?= htmlspecialchars($row['usuario']) ?>"
-                    data-cpf="<?= htmlspecialchars($row['cpf'] ?? '') ?>"
-                    data-nivel="<?= htmlspecialchars($row['nivel']) ?>"
-                    data-grupo="<?= htmlspecialchars($row['grupo'] ?? '') ?>"
-					data-matricula="<?= htmlspecialchars($row['matricula']) ?>"
-                    data-cargo="<?= htmlspecialchars($row['cargo'] ?? '') ?>"
-                    data-setor="<?= htmlspecialchars($row['setor'] ?? '') ?>"
-                    data-telefone="<?= htmlspecialchars($row['telefone'] ?? '') ?>"
-                    data-concorda-tel-particular="<?= htmlspecialchars($row['concorda_tel_particular'] ?? '') ?>"
+                    data-nome="<?= e($row['nome']) ?>"
+                    data-email="<?= e($row['email']) ?>"
+                    data-email_particular="<?= e($row['email_particular'] ?? '') ?>"
+                    data-concorda_email_particular="<?= e($row['concorda_email_particular'] ?? '') ?>"
+                    data-usuario="<?= e($row['usuario']) ?>"
+                    data-cpf="<?= e($row['cpf'] ?? '') ?>"
+                    data-nivel="<?= e($row['nivel']) ?>"
+                    data-grupo="<?= e($row['grupo'] ?? '') ?>"
+					data-matricula="<?= e($row['matricula']) ?>"
+                    data-cargo="<?= e($row['cargo'] ?? '') ?>"
+                    data-setor="<?= e($row['setor'] ?? '') ?>"
+                    data-telefone="<?= e($row['telefone'] ?? '') ?>"
+                    data-concorda-tel-particular="<?= e($row['concorda_tel_particular'] ?? '') ?>"
                     data-ativo="<?= $row['ativo'] ?>">
 
                     <td>
@@ -397,19 +397,19 @@ if ($isAdmin) {
                         <?php endif; ?>
                     </td>
                     <td>
-                        <img src="<?= htmlspecialchars($row['foto'] ?: 'includes/logos/profile-img.png') ?>"
+                        <img src="<?= e($row['foto'] ?: 'includes/logos/profile-img.png') ?>"
                              alt="Foto" class="user-photo" />
-                        <?= htmlspecialchars($row['usuario']) ?>
+                        <?= e($row['usuario']) ?>
                     </td>
-                    <td><?= htmlspecialchars($row['nome']) ?></td>
-                    <td><?= htmlspecialchars($row['email']) ?></td>
+                    <td><?= e($row['nome']) ?></td>
+                    <td><?= e($row['email']) ?></td>
                     <td>
                         <span class="nivel-badge nivel-<?= strtolower($row['nivel']) ?>">
-                            <?= htmlspecialchars($row['nivel']) ?>
+                            <?= e($row['nivel']) ?>
                         </span>
                     </td>
-                    <td><?= htmlspecialchars($row['cargo'] ?? '-') ?></td>
-                    <td><?= htmlspecialchars($row['setor'] ?? '-') ?></td>
+                    <td><?= e($row['cargo'] ?? '-') ?></td>
+                    <td><?= e($row['setor'] ?? '-') ?></td>
 
                     <?php if ($isAdmin || $isOwnUser): ?>
                     <td>
@@ -429,7 +429,7 @@ if ($isAdmin) {
                             <?php if ($isAdmin): ?>
                             <button class="action-btn toggle-status btn-toggle-state"
                                     data-id="<?= $row['id'] ?>"
-                                    data-nome="<?= htmlspecialchars($row['nome']) ?>"
+                                    data-nome="<?= e($row['nome']) ?>"
                                     data-status="<?= $row['ativo'] ? 'ativo' : 'inativo' ?>"
                                     data-state="<?= $row['ativo'] ? 'active' : 'inactive' ?>"
                                     title="<?= $row['ativo'] ? 'Desativar' : 'Ativar' ?> usuário">
@@ -442,7 +442,7 @@ if ($isAdmin) {
                             <?php if ($row['id'] != $userId): ?>
                             <button class="action-btn delete-user"
                                     data-id="<?= $row['id'] ?>"
-                                    data-nome="<?= htmlspecialchars($row['nome']) ?>"
+                                    data-nome="<?= e($row['nome']) ?>"
                                     title="Excluir permanentemente">
                                 <span class="material-symbols-outlined">delete</span>
                             </button>

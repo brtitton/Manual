@@ -218,7 +218,7 @@ if ($action === 'save') {
             try {
                 new DateTimeZone($tz);
             } catch (Exception $e) {
-                $errors[] = 'Timezone inválido: ' . htmlspecialchars($tz, ENT_QUOTES, 'UTF-8');
+                $errors[] = 'Timezone inválido: ' . e($tz);
             }
         }
     }
@@ -256,10 +256,10 @@ if ($action === 'save') {
         foreach ($incoming as $k => $v) {
             $prefixOk = (strpos($k, 'admin_vis_') === 0) || (strpos($k, 'sidebar_') === 0);
             if (!$prefixOk) {
-                $errors[] = 'Chave de visibilidade inválida: ' . htmlspecialchars($k, ENT_QUOTES, 'UTF-8');
+                $errors[] = 'Chave de visibilidade inválida: ' . e($k);
             }
             if (!in_array((string)$v, array('0', '1'), true)) {
-                $errors[] = 'Valor inválido para ' . htmlspecialchars($k, ENT_QUOTES, 'UTF-8') . ': use 0 ou 1.';
+                $errors[] = 'Valor inválido para ' . e($k) . ': use 0 ou 1.';
             }
         }
     }

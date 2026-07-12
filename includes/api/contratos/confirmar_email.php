@@ -21,13 +21,13 @@ function pagina_email(string $titulo, string $mensagem, bool $ok): void {
     $icone = $ok ? '✓' : '✕';
     echo '<!DOCTYPE html><html lang="pt-br"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<title>' . htmlspecialchars($titulo) . '</title>'
+        . '<title>' . e($titulo) . '</title>'
         . '<style>body{font-family:system-ui,sans-serif;background:#f8fafc;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0}'
         . '.card{background:#fff;border-radius:16px;box-shadow:0 8px 32px rgba(15,23,42,.12);padding:2.5rem 2rem;text-align:center;max-width:420px}'
         . '.icone{width:64px;height:64px;border-radius:50%;background:' . $cor . '1a;color:' . $cor . ';display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1rem}'
         . 'h1{font-size:1.15rem;color:#0f172a;margin:0 0 .5rem}p{color:#64748b;font-size:.9rem;line-height:1.5;margin:0}</style>'
         . '</head><body><div class="card"><div class="icone">' . $icone . '</div>'
-        . '<h1>' . htmlspecialchars($titulo) . '</h1><p>' . htmlspecialchars($mensagem) . '</p></div></body></html>';
+        . '<h1>' . e($titulo) . '</h1><p>' . e($mensagem) . '</p></div></body></html>';
     exit;
 }
 

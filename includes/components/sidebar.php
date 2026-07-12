@@ -198,10 +198,10 @@ function _sb_active($condition) { return $condition ? ' class="active"' : ''; }
 
     <div class="user-account">
         <div class="user-profile">
-            <img src="<?= htmlspecialchars($userFoto, ENT_QUOTES, 'UTF-8') ?>" alt="Foto" />
+            <img src="<?= e($userFoto) ?>" alt="Foto" />
             <div class="user-detail">
-                <h3><?= htmlspecialchars($userNome, ENT_QUOTES, 'UTF-8') ?></h3>
-                <span><?= htmlspecialchars($userCargo, ENT_QUOTES, 'UTF-8') ?></span>
+                <h3><?= e($userNome) ?></h3>
+                <span><?= e($userCargo) ?></span>
             </div>
         </div>
     </div>
