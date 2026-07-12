@@ -65,30 +65,28 @@ if (isset($_GET['download_plan'])) {
 security_require_post_json();
 security_require_csrf_json($_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null);
 
-function ensureSystemUpdateAnalyses(PDO $conn): void
+function requireSystemUpdateAnalysesSchema(PDO $conn): void
 {
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS system_update_analyses (
-            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            package_name VARCHAR(255) NOT NULL,
-            package_path VARCHAR(500) NOT NULL,
-            staging_path VARCHAR(500) NOT NULL,
-            schema_path VARCHAR(500) DEFAULT NULL,
-            report_path VARCHAR(500) DEFAULT NULL,
-            confidence_score TINYINT UNSIGNED NOT NULL DEFAULT 0,
-            confidence_label VARCHAR(80) DEFAULT NULL,
-            status ENUM('analyzed','approved','applied','rejected','rolled_back') NOT NULL DEFAULT 'analyzed',
-            created_by INT DEFAULT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY idx_system_update_analyses_status (status),
-            KEY idx_system_update_analyses_created_at (created_at)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+    $stmt = $conn->prepare("
+        SELECT COUNT(*)
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = :table_name
     ");
+    $stmt->execute([':table_name' => 'system_update_analyses']);
+    if ((int)$stmt->fetchColumn() === 0) {
+        throw new RuntimeException(
+            'Tabela system_update_analyses não existe. Aplique a migration 20260712_system_update_analyses.sql.'
+        );
+    }
 
     $columns = $conn->query("SHOW COLUMNS FROM system_update_analyses")->fetchAll(PDO::FETCH_COLUMN, 0);
-    if (!in_array('schema_path', $columns, true)) {
-        $conn->exec("ALTER TABLE system_update_analyses ADD COLUMN schema_path VARCHAR(500) DEFAULT NULL AFTER staging_path");
+    $required = ['schema_path'];
+    $missing = array_diff($required, $columns);
+    if ($missing) {
+        throw new RuntimeException(
+            'Schema de system_update_analyses desatualizado. Aplique a migration 20260712_system_update_analyses.sql. Colunas ausentes: ' . implode(', ', $missing)
+        );
     }
 }
 
@@ -105,7 +103,7 @@ try {
         $db = new Database();
         $conn = $db->getConnection();
         if ($conn instanceof PDO) {
-            ensureSystemUpdateAnalyses($conn);
+            requireSystemUpdateAnalysesSchema($conn);
             $stmt = $conn->prepare("
                 INSERT INTO system_update_analyses
                     (package_name, package_path, staging_path, schema_path, report_path, confidence_score, confidence_label, status, created_by)

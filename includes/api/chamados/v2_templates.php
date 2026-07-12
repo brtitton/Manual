@@ -30,19 +30,29 @@ $conn = $db->getConnection();
 
 $action = $_GET['action'] ?? $_POST['action'] ?? 'list';
 
-// Garante tabela
+function require_ticket_response_templates_schema(PDO $conn): void
+{
+    $stmt = $conn->prepare("
+        SELECT COUNT(*)
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = :table_name
+    ");
+    $stmt->execute([':table_name' => 'ticket_response_templates']);
+    if ((int)$stmt->fetchColumn() === 0) {
+        throw new RuntimeException(
+            'Tabela ticket_response_templates não existe. Aplique a migration 20260712_ticket_response_templates.sql.'
+        );
+    }
+}
+
 try {
-    $conn->exec("CREATE TABLE IF NOT EXISTS ticket_response_templates (
-        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-        titulo VARCHAR(120) NOT NULL,
-        conteudo TEXT NOT NULL,
-        tipo ENUM('geral','fechamento','aguardando','pendente') DEFAULT 'geral',
-        criado_por INT UNSIGNED NULL,
-        ativo TINYINT(1) NOT NULL DEFAULT 1,
-        created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-} catch (Throwable $e) {}
+    require_ticket_response_templates_schema($conn);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    exit;
+}
 
 if ($action === 'list') {
     // Qualquer usuário logado pode listar (para usar no chat)

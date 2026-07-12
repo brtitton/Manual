@@ -24,20 +24,29 @@ header('Content-Type: application/json; charset=UTF-8');
 $db   = new Database();
 $conn = $db->getConnection();
 
-// Garante tabela
+function require_ticket_satisfaction_schema(PDO $conn): void
+{
+    $stmt = $conn->prepare("
+        SELECT COUNT(*)
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = :table_name
+    ");
+    $stmt->execute([':table_name' => 'ticket_satisfaction']);
+    if ((int)$stmt->fetchColumn() === 0) {
+        throw new RuntimeException(
+            'Tabela ticket_satisfaction não existe. Aplique a migration 20260712_ticket_satisfaction.sql.'
+        );
+    }
+}
+
 try {
-    $conn->exec("CREATE TABLE IF NOT EXISTS ticket_satisfaction (
-        id            INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-        chamado_id    INT UNSIGNED NOT NULL,
-        nota          TINYINT UNSIGNED NOT NULL,
-        comentario    TEXT NULL,
-        token_hash    VARCHAR(128) NOT NULL,
-        respondido_em DATETIME NULL,
-        enviado_em    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        UNIQUE KEY uq_ts_token (token_hash),
-        INDEX idx_ts_chamado (chamado_id)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci");
-} catch (Throwable $e) {}
+    require_ticket_satisfaction_schema($conn);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    exit;
+}
 
 // ---- SEND REQUEST ----
 if ($action === 'send_request') {

@@ -20,39 +20,26 @@ function migration_input(): array
     return $_POST ?: array();
 }
 
-function migration_ensure_schema(PDO $conn): void
+function require_dynamic_form_schema(PDO $conn): void
 {
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS ticket_dynamic_answers (
-            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            chamado_id INT UNSIGNED NOT NULL,
-            form_id INT UNSIGNED NOT NULL,
-            field_id INT UNSIGNED NOT NULL,
-            field_key VARCHAR(120) NOT NULL,
-            value_text TEXT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            INDEX idx_ticket_dynamic_answers_chamado (chamado_id),
-            INDEX idx_ticket_dynamic_answers_form (form_id),
-            INDEX idx_ticket_dynamic_answers_field (field_id)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS ticket_dynamic_migrations (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            chamado_id INT UNSIGNED NOT NULL,
-            form_id INT UNSIGNED NOT NULL,
-            migrated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            migrated_by INT UNSIGNED DEFAULT NULL,
-            status VARCHAR(30) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'migrated',
-            notes TEXT COLLATE utf8mb4_general_ci DEFAULT NULL,
-            PRIMARY KEY (id),
-            UNIQUE KEY uq_ticket_form_migration (chamado_id, form_id),
-            KEY idx_ticket_dynamic_migrations_form (form_id),
-            KEY idx_ticket_dynamic_migrations_status (status)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
+    $requiredTables = [
+        'ticket_dynamic_answers',
+        'ticket_dynamic_migrations',
+    ];
+    foreach ($requiredTables as $table) {
+        $stmt = $conn->prepare("
+            SELECT COUNT(*)
+            FROM INFORMATION_SCHEMA.TABLES
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME = :table_name
+        ");
+        $stmt->execute([':table_name' => $table]);
+        if ((int)$stmt->fetchColumn() === 0) {
+            throw new RuntimeException(
+                "Tabela {$table} não existe. Aplique a migration 20260712_dynamic_form_answers_and_migrations.sql."
+            );
+        }
+    }
 }
 
 function migration_chamados_columns(PDO $conn): array
@@ -230,7 +217,7 @@ try {
         ), 403);
     }
 
-    migration_ensure_schema($conn);
+    require_dynamic_form_schema($conn);
     [$form, $fields] = migration_load_form($conn, $formId);
     $columns = migration_chamados_columns($conn);
 

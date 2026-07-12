@@ -18,245 +18,59 @@ function dynamic_forms_input()
     return $_POST ?: $_GET;
 }
 
-function dynamic_forms_schema(PDO $conn)
+function require_dynamic_forms_schema(PDO $conn): void
 {
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS dynamic_forms (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            name VARCHAR(160) NOT NULL,
-            description TEXT NULL,
-            ticket_type_id INT NULL,
-            ticket_motive_id INT NULL,
-            is_active TINYINT(1) NOT NULL DEFAULT 1,
-            show_standard_subject TINYINT(1) NOT NULL DEFAULT 1,
-            show_standard_description TINYINT(1) NOT NULL DEFAULT 1,
-            show_standard_attachment TINYINT(1) NOT NULL DEFAULT 1,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at DATETIME NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            INDEX idx_dynamic_forms_type (ticket_type_id),
-            INDEX idx_dynamic_forms_motive (ticket_motive_id),
-            INDEX idx_dynamic_forms_active (is_active)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
+    $requiredTables = [
+        'dynamic_forms',
+        'dynamic_form_fields',
+        'dynamic_form_field_options',
+        'dynamic_form_motives',
+        'ticket_dynamic_answers',
+        'ticket_dynamic_grid_rows',
+        'ticket_dynamic_asset_grid_rows',
+        'asset_inventory',
+        'network_points',
+    ];
 
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS dynamic_form_fields (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            form_id INT UNSIGNED NOT NULL,
-            label VARCHAR(160) NOT NULL,
-            field_key VARCHAR(120) NOT NULL,
-            field_type VARCHAR(40) NOT NULL DEFAULT 'text',
-            placeholder VARCHAR(190) NULL,
-            help_text VARCHAR(255) NULL,
-            is_required TINYINT(1) NOT NULL DEFAULT 0,
-            sort_order INT NOT NULL DEFAULT 0,
-            show_if_field_id INT UNSIGNED NULL,
-            show_if_value VARCHAR(190) NULL,
-            is_active TINYINT(1) NOT NULL DEFAULT 1,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at DATETIME NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            UNIQUE KEY uq_dynamic_field_key (form_id, field_key),
-            INDEX idx_dynamic_fields_form (form_id, sort_order),
-            CONSTRAINT fk_dynamic_fields_form
-                FOREIGN KEY (form_id) REFERENCES dynamic_forms(id)
-                ON DELETE CASCADE
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
+    foreach ($requiredTables as $table) {
+        $stmt = $conn->prepare("
+            SELECT COUNT(*)
+            FROM INFORMATION_SCHEMA.TABLES
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND TABLE_NAME = :table_name
+        ");
+        $stmt->execute([':table_name' => $table]);
+        if ((int)$stmt->fetchColumn() === 0) {
+            throw new RuntimeException(
+                "Tabela {$table} não existe. Aplique as migrations de formulários dinâmicos de 20260712."
+            );
+        }
+    }
 
-    $columns = $conn->query("SHOW COLUMNS FROM dynamic_form_fields")->fetchAll(PDO::FETCH_COLUMN);
     $formColumns = $conn->query("SHOW COLUMNS FROM dynamic_forms")->fetchAll(PDO::FETCH_COLUMN);
-    if (!in_array('show_standard_subject', $formColumns, true)) {
-        $conn->exec("
-            ALTER TABLE dynamic_forms
-            ADD COLUMN show_standard_subject TINYINT(1) NOT NULL DEFAULT 1
-            AFTER is_active
-        ");
+    $requiredFormColumns = [
+        'show_standard_subject',
+        'show_standard_description',
+        'show_standard_attachment',
+    ];
+    $missingFormColumns = array_diff($requiredFormColumns, $formColumns);
+    if ($missingFormColumns) {
+        throw new RuntimeException(
+            'Schema de dynamic_forms desatualizado. Aplique a migration 20260712_dynamic_forms_schema.sql. Colunas ausentes: ' . implode(', ', $missingFormColumns)
+        );
     }
 
-    if (!in_array('show_standard_description', $formColumns, true)) {
-        $conn->exec("
-            ALTER TABLE dynamic_forms
-            ADD COLUMN show_standard_description TINYINT(1) NOT NULL DEFAULT 1
-            AFTER show_standard_subject
-        ");
+    $fieldColumns = $conn->query("SHOW COLUMNS FROM dynamic_form_fields")->fetchAll(PDO::FETCH_COLUMN);
+    $requiredFieldColumns = [
+        'input_mask',
+        'layout_width',
+    ];
+    $missingFieldColumns = array_diff($requiredFieldColumns, $fieldColumns);
+    if ($missingFieldColumns) {
+        throw new RuntimeException(
+            'Schema de dynamic_form_fields desatualizado. Aplique a migration 20260712_dynamic_forms_schema.sql. Colunas ausentes: ' . implode(', ', $missingFieldColumns)
+        );
     }
-
-    if (!in_array('show_standard_attachment', $formColumns, true)) {
-        $conn->exec("
-            ALTER TABLE dynamic_forms
-            ADD COLUMN show_standard_attachment TINYINT(1) NOT NULL DEFAULT 1
-            AFTER show_standard_description
-        ");
-    }
-
-    if (!in_array('input_mask', $columns, true)) {
-        $conn->exec("
-            ALTER TABLE dynamic_form_fields
-            ADD COLUMN input_mask VARCHAR(120) COLLATE utf8mb4_general_ci DEFAULT NULL
-            AFTER placeholder
-        ");
-    }
-
-    if (!in_array('layout_width', $columns, true)) {
-        $conn->exec("
-            ALTER TABLE dynamic_form_fields
-            ADD COLUMN layout_width VARCHAR(20) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'half'
-            AFTER input_mask
-        ");
-    }
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS dynamic_form_field_options (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            field_id INT UNSIGNED NOT NULL,
-            option_label VARCHAR(160) NOT NULL,
-            option_value VARCHAR(160) NOT NULL,
-            sort_order INT NOT NULL DEFAULT 0,
-            is_active TINYINT(1) NOT NULL DEFAULT 1,
-            PRIMARY KEY (id),
-            INDEX idx_dynamic_options_field (field_id, sort_order),
-            CONSTRAINT fk_dynamic_options_field
-                FOREIGN KEY (field_id) REFERENCES dynamic_form_fields(id)
-                ON DELETE CASCADE
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS dynamic_form_motives (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            form_id INT UNSIGNED NOT NULL,
-            ticket_motive_id INT NOT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            UNIQUE KEY uq_dynamic_form_motive (form_id, ticket_motive_id),
-            KEY idx_dynamic_form_motives_form (form_id),
-            KEY idx_dynamic_form_motives_motive (ticket_motive_id),
-            CONSTRAINT fk_dynamic_form_motives_form
-                FOREIGN KEY (form_id) REFERENCES dynamic_forms(id)
-                ON DELETE CASCADE
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
-
-    $conn->exec("
-        INSERT IGNORE INTO dynamic_form_motives (form_id, ticket_motive_id)
-        SELECT id, ticket_motive_id
-        FROM dynamic_forms
-        WHERE ticket_motive_id IS NOT NULL
-          AND ticket_motive_id > 0
-    ");
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS ticket_dynamic_answers (
-            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            chamado_id INT UNSIGNED NOT NULL,
-            form_id INT UNSIGNED NOT NULL,
-            field_id INT UNSIGNED NOT NULL,
-            field_key VARCHAR(120) NOT NULL,
-            value_text TEXT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            INDEX idx_ticket_dynamic_answers_chamado (chamado_id),
-            INDEX idx_ticket_dynamic_answers_form (form_id),
-            INDEX idx_ticket_dynamic_answers_field (field_id)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS ticket_dynamic_grid_rows (
-            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            chamado_id INT UNSIGNED NOT NULL,
-            form_id INT UNSIGNED NOT NULL,
-            field_id INT UNSIGNED NOT NULL,
-            field_key VARCHAR(120) COLLATE utf8mb4_general_ci NOT NULL,
-            row_index INT UNSIGNED NOT NULL DEFAULT 0,
-            usuario_id INT UNSIGNED NULL,
-            usuario_acesso VARCHAR(80) COLLATE utf8mb4_general_ci NOT NULL,
-            usuario_nome VARCHAR(150) COLLATE utf8mb4_general_ci NOT NULL,
-            usuario_email VARCHAR(180) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            usuario_matricula VARCHAR(50) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            usuario_setor VARCHAR(120) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            tipo_registro VARCHAR(50) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'OUTRO',
-            data_inicio DATE NOT NULL,
-            quantidade_dias INT UNSIGNED NOT NULL,
-            data_final DATE NOT NULL,
-            observacao TEXT COLLATE utf8mb4_general_ci DEFAULT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY idx_ticket_dynamic_grid_chamado (chamado_id),
-            KEY idx_ticket_dynamic_grid_form (form_id),
-            KEY idx_ticket_dynamic_grid_field (field_id),
-            KEY idx_ticket_dynamic_grid_usuario_id (usuario_id),
-            KEY idx_ticket_dynamic_grid_usuario_acesso (usuario_acesso),
-            KEY idx_ticket_dynamic_grid_periodo (data_inicio, data_final),
-            KEY idx_ticket_dynamic_grid_tipo_periodo (tipo_registro, data_inicio, data_final)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS ticket_dynamic_asset_grid_rows (
-            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            chamado_id INT UNSIGNED NOT NULL,
-            form_id INT UNSIGNED NOT NULL,
-            field_id INT UNSIGNED NOT NULL,
-            field_key VARCHAR(120) COLLATE utf8mb4_general_ci NOT NULL,
-            row_index INT UNSIGNED NOT NULL DEFAULT 0,
-            usuario_id INT UNSIGNED NULL,
-            usuario_nome VARCHAR(150) COLLATE utf8mb4_general_ci NOT NULL,
-            usuario_acesso VARCHAR(80) COLLATE utf8mb4_general_ci NOT NULL,
-            usuario_email VARCHAR(180) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            patrimonio VARCHAR(60) COLLATE utf8mb4_general_ci NOT NULL,
-            mac_address VARCHAR(40) COLLATE utf8mb4_general_ci NOT NULL,
-            estacao_origem VARCHAR(20) COLLATE utf8mb4_general_ci NOT NULL,
-            ponto_rede_origem VARCHAR(80) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            estacao_destino VARCHAR(20) COLLATE utf8mb4_general_ci NOT NULL,
-            ponto_rede_destino VARCHAR(80) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            telefone VARCHAR(30) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            KEY idx_ticket_asset_grid_chamado (chamado_id),
-            KEY idx_ticket_asset_grid_form (form_id),
-            KEY idx_ticket_asset_grid_field (field_id),
-            KEY idx_ticket_asset_grid_usuario_id (usuario_id),
-            KEY idx_ticket_asset_grid_usuario_acesso (usuario_acesso),
-            KEY idx_ticket_asset_grid_patrimonio (patrimonio),
-            KEY idx_ticket_asset_grid_origem_destino (estacao_origem, estacao_destino)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS asset_inventory (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            patrimonio VARCHAR(60) COLLATE utf8mb4_general_ci NOT NULL,
-            mac_address VARCHAR(40) COLLATE utf8mb4_general_ci NOT NULL,
-            descricao VARCHAR(190) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            tipo_equipamento VARCHAR(80) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            ativo TINYINT(1) NOT NULL DEFAULT 1,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at DATETIME NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            UNIQUE KEY uq_asset_inventory_patrimonio (patrimonio),
-            KEY idx_asset_inventory_mac (mac_address),
-            KEY idx_asset_inventory_ativo (ativo)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
-
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS network_points (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            estacao VARCHAR(20) COLLATE utf8mb4_general_ci NOT NULL,
-            ponto_rede VARCHAR(80) COLLATE utf8mb4_general_ci NOT NULL,
-            descricao VARCHAR(190) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            ativo TINYINT(1) NOT NULL DEFAULT 1,
-            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            updated_at DATETIME NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            UNIQUE KEY uq_network_points_estacao (estacao),
-            KEY idx_network_points_ponto (ponto_rede),
-            KEY idx_network_points_ativo (ativo)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
-    ");
 }
 
 function dynamic_forms_json($data, $status = 200)
@@ -624,7 +438,7 @@ try {
     if (!$conn instanceof PDO) {
         throw new RuntimeException('Falha ao conectar ao banco.');
     }
-    dynamic_forms_schema($conn);
+    require_dynamic_forms_schema($conn);
     AppSettings::ensureSchema($conn);
 
     $method = isset($_SERVER['REQUEST_METHOD']) ? $_SERVER['REQUEST_METHOD'] : 'GET';

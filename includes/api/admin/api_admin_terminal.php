@@ -57,21 +57,20 @@ function buscarUsuarioPorIdOuLogin($conn, $target)
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-function garantirTabelaInsignias(PDO $conn): void
+function requireTabelaInsignias(PDO $conn): void
 {
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS usuario_insignias (
-            id INT UNSIGNED NOT NULL AUTO_INCREMENT,
-            usuario_id INT UNSIGNED NOT NULL,
-            insignia VARCHAR(80) NOT NULL,
-            criado_por INT UNSIGNED DEFAULT NULL,
-            criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (id),
-            UNIQUE KEY uq_usuario_insignia (usuario_id, insignia),
-            KEY idx_usuario_insignias_usuario (usuario_id),
-            KEY idx_usuario_insignias_insignia (insignia)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+    $stmt = $conn->prepare("
+        SELECT COUNT(*)
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = :table_name
     ");
+    $stmt->execute([':table_name' => 'usuario_insignias']);
+    if ((int)$stmt->fetchColumn() === 0) {
+        throw new RuntimeException(
+            'Tabela usuario_insignias não existe. Aplique a migration 20260712_usuario_insignias.sql.'
+        );
+    }
 }
 
 $rawInput = file_get_contents('php://input');
@@ -126,7 +125,7 @@ try {
         responder(false, 'Erro ao conectar no banco de dados.', 500);
     }
 
-    garantirTabelaInsignias($conn);
+    requireTabelaInsignias($conn);
 
     if ($main === '/userinfo') {
         $target = trim($parts[1] ?? '');

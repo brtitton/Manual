@@ -99,29 +99,20 @@ function n8n_email_input(): array
     return $_POST ?: array();
 }
 
-function n8n_email_ensure_schema(PDO $conn): void
+function n8n_email_require_schema(PDO $conn): void
 {
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS email_ticket_imports (
-            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-            message_id VARCHAR(255) COLLATE utf8mb4_general_ci NOT NULL,
-            chamado_id INT UNSIGNED DEFAULT NULL,
-            sender_email VARCHAR(190) COLLATE utf8mb4_general_ci NOT NULL,
-            sender_name VARCHAR(190) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            subject VARCHAR(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            received_at DATETIME DEFAULT NULL,
-            processed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            status VARCHAR(30) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'created',
-            payload_hash VARCHAR(64) COLLATE utf8mb4_general_ci DEFAULT NULL,
-            error_message TEXT COLLATE utf8mb4_general_ci DEFAULT NULL,
-            PRIMARY KEY (id),
-            UNIQUE KEY uq_email_ticket_imports_message (message_id),
-            KEY idx_email_ticket_imports_chamado (chamado_id),
-            KEY idx_email_ticket_imports_sender (sender_email),
-            KEY idx_email_ticket_imports_status (status),
-            KEY idx_email_ticket_imports_processed (processed_at)
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+    $stmt = $conn->prepare("
+        SELECT COUNT(*)
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = :table_name
     ");
+    $stmt->execute([':table_name' => 'email_ticket_imports']);
+    if ((int)$stmt->fetchColumn() === 0) {
+        throw new RuntimeException(
+            'Tabela email_ticket_imports não existe. Aplique a migration 20260712_email_ticket_imports.sql.'
+        );
+    }
 }
 
 function n8n_email_table_columns(PDO $conn, string $table): array
@@ -411,7 +402,7 @@ try {
         security_json(array('success' => false, 'message' => 'Erro de conexão com o banco.'), 500);
     }
 
-    n8n_email_ensure_schema($conn);
+    n8n_email_require_schema($conn);
 
     $existing = $conn->prepare("SELECT chamado_id, status FROM email_ticket_imports WHERE message_id = :message_id LIMIT 1");
     $existing->execute(array(':message_id' => $messageId));

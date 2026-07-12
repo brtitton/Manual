@@ -22,18 +22,29 @@ if (!$conn) {
     exit;
 }
 
-try {
-    $conn->exec("
-        CREATE TABLE IF NOT EXISTS novo_usuario_acessos (
-            id INT AUTO_INCREMENT PRIMARY KEY,
-            nome VARCHAR(100) NOT NULL,
-            exige_perfil TINYINT(1) NOT NULL DEFAULT 0,
-            ativo TINYINT(1) NOT NULL DEFAULT 1,
-            ordem INT NOT NULL DEFAULT 0,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci
+function require_novo_usuario_acessos_schema(PDO $conn): void
+{
+    $stmt = $conn->prepare("
+        SELECT COUNT(*)
+        FROM INFORMATION_SCHEMA.TABLES
+        WHERE TABLE_SCHEMA = DATABASE()
+          AND TABLE_NAME = :table_name
     ");
-} catch (Throwable $e) {}
+    $stmt->execute([':table_name' => 'novo_usuario_acessos']);
+    if ((int)$stmt->fetchColumn() === 0) {
+        throw new RuntimeException(
+            'Tabela novo_usuario_acessos não existe. Aplique a migration 20260712_novo_usuario_acessos.sql.'
+        );
+    }
+}
+
+try {
+    require_novo_usuario_acessos_schema($conn);
+} catch (Throwable $e) {
+    http_response_code(500);
+    echo json_encode(['ok' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+    exit;
+}
 
 switch ($method) {
     case 'GET':

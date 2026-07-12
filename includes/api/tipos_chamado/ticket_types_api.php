@@ -65,53 +65,29 @@ function normalize_color(?string $color, string $default = '#6c757d'): string {
   return preg_match('/^#[a-fA-F0-9]{6}$/', $color) ? $color : $default;
 }
 
-function ensure_ticket_type_catalog_schema(PDO $conn): void {
+function require_ticket_type_schema(PDO $conn): void {
     $columns = $conn->query("SHOW COLUMNS FROM ticket_types")->fetchAll(PDO::FETCH_COLUMN);
-    if (!in_array('description', $columns, true)) {
-        $conn->exec("ALTER TABLE ticket_types ADD COLUMN description TEXT DEFAULT NULL AFTER name");
-    }
-    if (!in_array('responsible_group', $columns, true)) {
-        $conn->exec("ALTER TABLE ticket_types ADD COLUMN responsible_group VARCHAR(100) DEFAULT NULL AFTER color");
-    }
-    if (!in_array('form_type', $columns, true)) {
-        $conn->exec("ALTER TABLE ticket_types ADD COLUMN form_type VARCHAR(20) NOT NULL DEFAULT 'standard' AFTER responsible_group");
-    }
-    if (!in_array('dynamic_form_id', $columns, true)) {
-        $conn->exec("ALTER TABLE ticket_types ADD COLUMN dynamic_form_id INT DEFAULT NULL AFTER form_type");
-    }
-    if (!in_array('allow_confidential', $columns, true)) {
-        $conn->exec("ALTER TABLE ticket_types ADD COLUMN allow_confidential TINYINT(1) NOT NULL DEFAULT 1 AFTER dynamic_form_id");
+    $required = [
+        'description',
+        'responsible_group',
+        'form_type',
+        'dynamic_form_id',
+        'allow_confidential',
+        'visibility_mode',
+        'visibility_groups',
+        'visibility_users',
+    ];
+    $missing = array_diff($required, $columns);
+    if ($missing) {
+        throw new RuntimeException(
+            'Schema de ticket_types desatualizado. Aplique a migration 20260712_ticket_types_catalog_and_visibility.sql. Colunas ausentes: ' . implode(', ', $missing)
+        );
     }
 }
 
 function normalize_form_type(?string $value): string {
     $v = strtolower(trim((string)$value));
     return in_array($v, ['standard', 'dynamic', 'novo_usuario'], true) ? $v : 'standard';
-}
-
-function ensure_ticket_type_visibility_schema(PDO $conn): void {
-  $columns = $conn->query("SHOW COLUMNS FROM ticket_types")->fetchAll(PDO::FETCH_COLUMN);
-  if (!in_array('visibility_mode', $columns, true)) {
-    $conn->exec("
-      ALTER TABLE ticket_types
-      ADD COLUMN visibility_mode VARCHAR(20) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'all'
-      AFTER color
-    ");
-  }
-  if (!in_array('visibility_groups', $columns, true)) {
-    $conn->exec("
-      ALTER TABLE ticket_types
-      ADD COLUMN visibility_groups VARCHAR(255) COLLATE utf8mb4_general_ci DEFAULT NULL
-      AFTER visibility_mode
-    ");
-  }
-  if (!in_array('visibility_users', $columns, true)) {
-    $conn->exec("
-      ALTER TABLE ticket_types
-      ADD COLUMN visibility_users TEXT COLLATE utf8mb4_general_ci DEFAULT NULL
-      AFTER visibility_groups
-    ");
-  }
 }
 
 function normalize_visibility_mode($value): string {
@@ -156,8 +132,7 @@ function normalize_visibility_users($value): string {
 try {
   $db = new Database();
   $conn = $db->getConnection();
-  ensure_ticket_type_visibility_schema($conn);
-  ensure_ticket_type_catalog_schema($conn);
+  require_ticket_type_schema($conn);
 } catch (Throwable $e) {
   json_out(['ok' => false, 'error' => 'Falha ao conectar no banco', 'detail' => $e->getMessage()], 500);
 }
