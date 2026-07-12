@@ -27,6 +27,7 @@ Ponto de parada da sessão de desenvolvimento. Último status registrado antes d
   - `docs/procedimentos/solicitacao_recuperacao_senha.md`
   - `docs/procedimentos/chamado_solicitacao_senha.md`
   - `docs/procedimentos/envio_email_contratos_importados.md`
+  - `docs/procedimentos/fluxo_git.md`
 
 ### Versionamento
 - Commit local realizado: `95e92f9`.
